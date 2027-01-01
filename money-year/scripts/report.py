@@ -91,6 +91,8 @@ def check(obj):
                            "stages":Counter(),"verified":True,"included":0}
     need(isinstance(obj["rows"],list),"rows нужен список")
     monthly_by_account=defaultdict(lambda:[0]*12)
+    # Each pair holds confirmed and estimated totals, without transaction identifiers.
+    daily_totals=defaultdict(lambda:[0]*6)
     seenid, bankids, pairs, same, possible = set(),set(),defaultdict(list),defaultdict(list),defaultdict(list)
     audit={"year":year,"accounts":[],"review":[],"possible_duplicates":[],"possible_transfers":[],"limits":[]}
     aliases={"income_refund":"income","refund":"expense","tax_refund":"tax","work_refund":"work"}
@@ -155,6 +157,10 @@ def check(obj):
                 label=""
             # Keep opposite signs separate for gross flows, even if the net is zero.
             cur["cells"][(d.month-1,flow,label,project,flag,v>0)] += v
+            if flow in {"expense","income"}:
+                # Gross purchases and refunds are positive. Income includes signed reversals.
+                offset=4 if flow=="income" else 2 if v>0 else 0
+                daily_totals[c,d.toordinal()][offset+int(flag)] += v if flow=="income" else abs(v)
             cur["included"]+=abs(v)
             need(cur["included"]<=MAX,"Переполнение точного диапазона, разделите контур")
             cur["stages"][flow]+=v
@@ -219,15 +225,27 @@ def check(obj):
                 cur["positions"]=positions
         need(s==sum(cur["stages"].values())==sum(cur["cells"].values()),"Не сходится свод")
         cur["months"]=[]
+        cur["daily"]=[]
         days=set().union(*(accts[k][1] for k in keyset))
+        active_days=set()
+        missing_days=set()
+        for key in keyset:
+            _,cover,live=accts[key]
+            active_days.update(live)
+            missing_days.update(live-cover)
         for i in range(12):
             marks=[a["months"][i] for a in cur["accounts"] if a["months"][i]!="-"]
             cur["months"].append("gap" if not marks or all(v=="gap" for v in marks) else "ok" if monthsets[i]<=days and all(v=="ok" for v in marks) else "partial")
+            for n,ordinal in enumerate(sorted(monthsets[i]),1):
+                status=("-" if ordinal not in active_days else "gap" if ordinal not in days
+                        else "partial" if ordinal in missing_days else "ok")
+                amounts=daily_totals.get((c,ordinal),(0,0,0,0,0,0))
+                cur["daily"].append([i,n,status,*amounts])
         cur["net"]=s
         cur["cells"]=[[*k,v] for k,v in sorted(cur["cells"].items())]
         del cur["included"],cur["stages"]
         ed=narrative.get(c,{})
-        fields(ed,"","headline deck notes lead focus annotation chapters account", "editorial")
+        fields(ed,"","headline deck notes lead focus annotation chapters account cover emphasis", "editorial")
         cur["editorial"]={k:safe(ed[k],"editorial",95 if k=="headline" else 370) for k in ["headline","deck"] if k in ed}
         notes=ed.get("notes",[])
         need(isinstance(notes,list) and len(notes)<=4,"editorial нужен список до четырёх заметок")
@@ -236,6 +254,13 @@ def check(obj):
         lead=ed.get("lead","auto")
         need(lead in ("auto","spending","earnings","margin","projects","balance","accounts"),"editorial.lead проверьте тип")
         art["lead"]=lead
+        cover=ed.get("cover","auto")
+        need(cover in ("auto","calendar","story"),"editorial.cover check format")
+        art["cover"]=cover
+        if "emphasis" in ed:
+            phrase=safe(ed["emphasis"],"emphasis",54)
+            need(art.get("headline","").count(phrase)==1,"emphasis must occur once in headline")
+            art["emphasis"]=phrase
         need(("account" in ed)==(lead=="accounts"),"editorial.account требует lead=accounts")
         if lead=="accounts":
             item=ed["account"]
@@ -283,7 +308,7 @@ def page(data, locale="ru-RU", strings=None, direction="auto"):
         safe(v,k,350)
         need(sorted(re.findall(r"\{[a-z]+\}",v))==sorted(re.findall(r"\{[a-z]+\}",base[k])),k+" check placeholders")
     template=(assets/"report.html").read_text(encoding="utf-8-sig")
-    for key,name in [("__STYLE__","paper.css"),("__SCRIPT__","paper.js")]:
+    for key,name in [("__STYLE__","paper.css"),("__SCRIPT__","paper.js"),("__FEATURE__","feature.js"),("__SPECIAL__","special.css")]:
         need(template.count(key)==1,"Bad asset marker")
         template=template.replace(key,(assets/name).read_text(encoding="utf-8-sig"))
     marker="__REPORT_INPUT__"

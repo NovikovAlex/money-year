@@ -74,7 +74,33 @@ def compare(monthly, categories, sources):
             "income_peak": scenario}
 
 
-def view(panel, months, strict):
+def day_concentration(daily, strict, year):
+    """Match feature.js: rank calendar days by personal purchases before refunds."""
+    order = []
+    for month, day, status, confirmed, estimated, *_ in daily:
+        if status != "ok":
+            return None
+        amount = confirmed + (0 if strict else estimated)
+        if amount > 0:
+            order.append((amount, month + 1, day))
+    if not order:
+        return None
+    # The earlier date wins ties. Stop at the first day reaching each target.
+    order.sort(key=lambda x: (-x[0], x[1], x[2]))
+    total = sum(v for v, _, _ in order)
+    thresholds = {}
+    amount = count = 0
+    for share in (25, 50, 75, 90):
+        while amount * 100 < total * share:
+            amount += order[count][0]
+            count += 1
+        thresholds[str(share)] = {"days": count, "amount": amount}
+    return {"active_days": len(order), "gross": total, "thresholds": thresholds,
+            "top_days": [{"date": f"{year}-{m:02}-{d:02}", "amount": v}
+                         for v, m, d in order[:10]]}
+
+
+def view(panel, months, strict, year):
     totals, sources = Counter(), Counter()
     monthly = {m: Counter() for m in months}
     categories, projects = defaultdict(Counter), defaultdict(Counter)
@@ -104,6 +130,7 @@ def view(panel, months, strict):
               "other_net": other_net, "net": panel["net"]}
     unassigned = projects.pop("", Counter())
     return {"period": period, "full": compare(monthly, categories, sources),
+            "day_concentration": day_concentration(panel["daily"], strict, year),
             "projects": [{"project": k, **project_totals(v)} for k, v in sorted(projects.items())],
             "unassigned": project_totals(unassigned)}
 
@@ -121,8 +148,8 @@ def build(ledger):
         summary = {k: panel[k] for k in ("currency", "digits", "months", "verified", "positions")
                    if k in panel}
         summary.update(full_months=months, estimated=estimated,
-                       with_estimates=view(panel, months, False),
-                       without_estimates=view(panel, months, True))
+                       with_estimates=view(panel, months, False, data["year"]),
+                       without_estimates=view(panel, months, True, data["year"]))
         panels.append(summary)
     return {"year": data["year"], "scope": data["scope"], "demo": data["demo"],
             "has_omissions": bool(data["omissions"]),

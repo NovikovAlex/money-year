@@ -262,12 +262,332 @@ nav a{white-space:nowrap}
  #projectcal button{padding:7px 3px;line-height:1.24;font-size:12px}
 }
 @media print{#projectcal{margin-top:7px}}
+
+/* Numbered spreads and direct labels. Templates stay entirely self-contained. */
+:root{--ink:#221f1b;--teal:#006b70;--wine:#a32145;--tint:#f4dfce;--line:#c8b3a0;--night:#112c32;--sheet:#fff1e5}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{max-width:1516px;padding:0 clamp(20px,5vw,86px) 42px;overflow-wrap:break-word}
+header{border-top:0}
+.mast{display:grid;grid-template-columns:1fr auto 1fr;border-bottom:1px solid var(--ink);gap:10px;padding:13px 0 15px}
+.edition{display:flex;align-items:center;gap:12px;color:var(--wine);font:700 11px/1.3 var(--sans);text-transform:uppercase;letter-spacing:1.9px}
+.edition svg{width:37px;flex-shrink:0}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,3.8vw,57px);font-weight:bold;letter-spacing:-.06em;line-height:1;text-align:center}
+#issue{justify-self:end;justify-content:flex-end;font-style:normal;text-align:end;gap:4px 14px;max-width:300px;display:grid;grid-template-columns:1fr auto;font-size:15px;line-height:1.1}
+#issue span{font-size:9.5px;letter-spacing:1.3px;grid-column:1;align-self:end}
+#issue strong{font-size:31px;border-inline-start:1px solid #a68f7a;grid-column:2;grid-row:1/3;align-self:center}
+.toolbar{border-bottom:3px double var(--ink);padding:9px 0 10px;display:flex;gap:8px 14px}
+nav a,.tools{font-size:14px}
+nav{column-gap:clamp(12px,1.9vw,29px)}
+nav a:hover,nav a.active{color:var(--wine)}
+.tools select{padding-block:3px}
+#overview{padding-top:0}
+.hero{display:grid;grid-template-columns:minmax(0, .93fr) minmax(0,1.07fr);align-items:center;gap:4%;padding:40px 0 42px;min-height:440px}
+.hero.circular{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3%;padding:18px 0 21px}
+.opening{padding-top:3px;min-width:0}
+.opening .eyebrow,.micro,.chapter{font-size:12px;font-weight:700;letter-spacing:1.5px;line-height:1.3;color:var(--wine);text-transform:uppercase}
+.opening .eyebrow:before{display:inline-block;content:'';width:30px;border-top:2px solid currentColor;vertical-align:middle;margin-inline-end:11px}
+.opening h1{font-size:clamp(44px,4.35vw,69px);line-height:1;letter-spacing:-.052em;margin:19px 0 21px;text-wrap:pretty;overflow-wrap:anywhere}
+.circular .opening h1{font-size:clamp(46px,5.25vw,80px);line-height:.99;max-width:9.6em}
+.opening h1 em{font-weight:400;font-style:italic;color:var(--wine)}
+.opening .deck{font-family:var(--serif);font-size:clamp(18px,1.52vw,22px);line-height:1.42;max-width:29em;letter-spacing:-.01em}
+.heroArt{min-width:0;position:relative}
+.straight .heroArt{border-block-start:2px solid var(--teal);padding-top:16px}
+.straight .heroArt h3{font-size:24px;margin-top:0}
+.lens{margin-top:27px;border-top:1px solid var(--line);padding-top:16px;max-width:440px}
+.lens .micro{font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:600}
+.thresholds{display:grid;grid-template-columns:repeat(4,1fr);margin:10px 0}
+.thresholds button{border:1px solid var(--teal);border-inline-end:0;color:var(--teal);padding:7px 0;font:600 15px/1.35 var(--sans)}
+.thresholds button:last-child{border-inline-end:1px solid var(--teal)}
+.thresholds button[aria-pressed=true]{background:var(--teal);color:var(--paper)}
+.thresholds button:hover{background:#e5d6c6;text-decoration:none;color:var(--ink)}
+.captionArt{font-size:14px;color:var(--muted);max-width:37em}
+.captionArt strong{color:var(--wine);font-weight:700}
+#wheelArt{margin:auto;max-width:min(100%,585px)}
+.wheel{font-family:var(--sans);overflow:visible}
+.wheel .dialnum{font:italic 79px var(--serif);letter-spacing:-3px}
+.wheel [data-day]{cursor:crosshair}
+.wheel .centre{user-select:none;pointer-events:none}
+.wheelCaption,.wheelExplain{text-align:center}
+.wheelCaption{font:600 13px var(--sans);padding:1px 0 4px}
+.wheelExplain{font-size:12px}
+.dotkey{display:inline-block;width:10px;height:10px;border-radius:50%;background:#b12245;margin-inline-end:5px}
+.dotkey.rest{background:#00787d;margin-inline-start:14px}
+.daylist{padding-block:11px 5px}
+.daylist summary{font-size:15px}
+.daylist .scroll{max-height:360px}
+.daylist thead th{position:sticky;top:0;background:var(--paper)}
+.no-data{padding:42px 0}
+.newsline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:18px 0 20px;align-items:stretch}
+.newsline .ticker{padding-inline:clamp(12px,2.4vw,36px);border-inline-start:1px dotted #968270;display:flex;flex-direction:column;justify-content:space-between}
+.ticker:first-child{border-inline-start:0;padding-inline-start:0}
+.ticker:last-child{padding-inline-end:0}
+.ticker span{font-size:14px;font-weight:550;line-height:1.25;color:var(--muted)}
+.ticker bdi{font:normal clamp(27px,3.1vw,48px)/1.1 var(--serif);letter-spacing:-.04em;margin-top:7px;overflow-wrap:anywhere}
+.crimson{color:var(--wine)}.marine{color:var(--teal)}
+#overview>.small{margin-top:8px;display:inline-block;padding-inline-end:20px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.quote{padding:10px 0;border-bottom:1px solid var(--rule)}
+.quote p{font-size:18px;margin:0}
+.lead{margin-top:32px}
+.lead aside{padding-top:17px}
+.lead .large{font-family:var(--sans);font-size:16px;padding:14px 0}
+.lead .large bdi{font:normal clamp(24px,2.5vw,42px)/1.1 var(--serif)}
+.lead .asideNote{font:italic clamp(18px,1.6vw,24px)/1.38 var(--serif);border-inline-start:3px solid var(--wine);padding-inline-start:15px;margin-top:20px}
+.seasons{margin-top:28px;max-width:510px}
+.seasons .row{padding-top:12px;border-top:1px solid var(--line);border-bottom:0;font-size:13px}
+.seasons .row span{color:var(--muted);text-align:end}
+.months{display:flex;direction:ltr}
+.months button{flex:1;min-width:0;font-size:12px;color:var(--ink);font-weight:400}
+.months button:hover{background:var(--tint)}
+.months button span:last-child{display:block;white-space:nowrap;overflow:hidden}
+.monthbar{height:56px;display:block;position:relative}
+.monthbar:after{content:'';position:absolute;inset:50% 0 auto;border-top:1px solid var(--ink)}
+.monthbar i{position:absolute;left:15%;width:70%}
+.seasons .small{margin-top:8px;font-size:12px}
+.featureFlow{background:var(--night);color:var(--paper);margin:55px -3.2% 55px;padding:34px 3.2% 28px;break-inside:avoid}
+.featureFlow .micro{color:#8eddd1}
+.flowhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:11px 0 20px}
+.flowhead h2{flex:1 1 540px;max-width:19em;margin:0;font-size:clamp(32px,3.2vw,55px)}
+.flowhead .switcher{border-color:#94c2be}
+.flowhead .switcher button{color:#b4e2dc}
+.flowhead .switcher [aria-pressed=true]{background:#e3f0e9;color:#122d33}
+.flowhead .switcher button:focus-visible,.stream button:focus-visible{outline-color:#ffca91}
+.flowline{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #567170;margin:23px 0 7px;padding-top:12px;gap:8px;direction:ltr}
+.flowline span{font:600 12px var(--sans);color:#b2ccc7;letter-spacing:1.2px;text-transform:uppercase;flex-basis:26%}
+.flowline span:last-child{text-align:right}
+.flowline bdi{font:normal 26px/1.3 var(--serif);letter-spacing:-.025em;text-align:center}
+.stream{display:grid;grid-template-columns:22% 56% 22%;position:relative;direction:ltr;height:var(--h)}
+.stream svg{height:100%;width:100%;overflow:visible}
+.sources,.uses{position:relative}
+.flowlabel{display:block;width:100%;position:absolute;top:var(--pct);transform:translateY(-50%);color:var(--paper);text-align:right;padding-inline:0 12px;font-weight:500;line-height:1.22}
+.uses .flowlabel{text-align:left;padding-inline:12px 0}
+.flowlabel span{display:block;font:500 clamp(13px,1vw,16px)/1.22 var(--sans);text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.flowlabel bdi{color:var(--paint);font:normal clamp(18px,1.6vw,23px)/1.2 var(--serif)}
+.flowlabel:hover{text-decoration:none}
+.streamfoot{border-block-start:1px solid #567170;padding-top:12px;color:#c3d6d1;font:13px/1.5 var(--sans);margin-top:20px}
+[data-rank],[data-stream]{transition:opacity .22s}
+.dimmed{opacity:.25}
+.rankbox{color:var(--ink);border-block:1px solid var(--line);padding-block:16px 14px;margin-top:15px;break-inside:avoid}
+.rankbox .small{margin-top:13px}
+.ranktitle{display:flex;justify-content:space-between;font-size:13px;font-weight:bold;margin:16px 0 4px;direction:ltr}
+.ranks{display:grid;grid-template-columns:32% 36% 32%;direction:ltr}
+.ranks svg{width:100%;height:100%;overflow:visible}
+.rank-end{display:flex;flex-direction:column;justify-content:center;position:relative;padding-inline-end:12px;min-width:0;color:var(--tone);height:clamp(69px,6.6vw,88px);line-height:1.14;border-top:1px solid var(--rule)}
+.rank-end span{font:500 14px/1.25 var(--sans);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.rank-end bdi{font:normal clamp(17px,1.6vw,24px)/1.22 var(--serif);margin-top:2px}
+.ranks>div:last-child .rank-end{text-align:end;padding-inline:12px 0}
+.rank-end:after{position:absolute;display:block;content:'';width:9px;height:9px;border-radius:50%;background:var(--tone);right:-4.5px;top:calc(50% - 4.5px)}
+.ranks>div:last-child .rank-end:after{left:-4.5px}
+section{margin-top:54px;padding-top:17px;border-top:2px solid var(--ink)}
+section>.chapter{font-size:13px;letter-spacing:1.6px}
+section h2{margin-bottom:20px;font-size:clamp(34px,4vw,61px);line-height:1.05}
+section .intro{font-size:clamp(19px,1.55vw,24px);max-width:43em}
+section .duo {margin-block-start:25px}
+.trajectory{margin:25px 0 24px}
+#balance>.cascade{max-width:none}
+.extra{border-top:1px solid var(--ink);margin-top:26px}
+#tip{max-height:94vh;overflow-y:auto}
+@media (prefers-reduced-motion:no-preference){
+ .ray{animation:rise .45s cubic-bezier(.19,.84,.42,1) both;transform-origin:280px 280px;animation-delay:calc(var(--step)*1.6ms)}
+ @keyframes rise{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+@media screen and (max-width:1080px){
+ .toolbar{gap:7px;flex-wrap:wrap}
+ .mast{padding-block:14px}
+ .brand{font-size:37px}
+ nav{column-gap:13px}
+ nav a,.tools{font-size:13px}
+ #issue{font-size:14px}
+ #issue strong{font-size:24px;padding-inline-start:8px}
+ #issue span{font-size:9px}
+ .hero.circular .opening h1{font-size:5.15vw}
+}
+@media screen and (max-width:900px){
+ .hero,.hero.circular{grid-template-columns:1fr;gap:22px;padding:24px 0}
+ .hero.circular .opening h1,.hero .opening h1{font-size:clamp(42px,7vw,68px);max-width:13em}
+ .opening .deck{max-width:38em}
+ .circular .opening{display:contents}
+ .circular .opening>.eyebrow{grid-row:1}
+ .circular .opening>h1,.circular .opening>h2{grid-row:2;margin:0}
+ .circular .opening>.deck,.circular .opening>.intro{grid-row:3}
+ .circular .heroArt{grid-row:4}
+ .circular .opening>#lens{grid-row:5}
+ .circular .opening>.micro{grid-row:1}
+ .circular .lens{max-width:none;margin:0}
+ #wheelArt{max-width:480px}
+ .featureFlow{margin-block:36px}
+ .stream{grid-template-columns:26% 48% 26%}
+ .flowline bdi{font-size:22px}
+ .ranks .rank-end{height:73px}
+ .ticker bdi{font-size:clamp(22px,3.55vw,31px)}
+ .newsline{padding-block:15px}
+ .newsline .ticker{padding-inline:12px}
+ .ticker span{font-size:13px}
+ .seasons{max-width:none}
+ .lead>div{min-width:0}
+ nav{width:auto;display:flex;justify-content:flex-start;gap:6px 15px}
+ .tools{margin:0}
+}
+@media screen and (max-width:670px){
+ .mast{grid-template-columns:auto 1fr auto;gap:9px}
+ .edition{gap:0}
+ .edition span{display:none}
+ .edition svg{width:26px;height:26px}
+ .brand{font-size:clamp(23px,5.9vw,34px);letter-spacing:-.055em}
+ .brand strong{white-space:nowrap}
+ #issue{display:flex;min-width:0;font-size:0;gap:3px;flex-direction:column-reverse;align-items:end}
+ #issue span{font-size:8px;letter-spacing:0}
+ #issue strong{padding:0;font-size:18px;border:0;align-self:end}
+ .toolbar{padding:6px 0;gap:5px}
+ nav{display:flex;flex-wrap:nowrap;justify-content:flex-start;white-space:nowrap;max-width:100%;overflow-x:auto;gap:16px;scrollbar-width:thin}
+ nav a{white-space:nowrap;font-size:12px}
+ .tools{display:flex;gap:10px;font-size:13px}
+ .hero,.hero.circular{padding-top:23px;gap:13px}
+ .hero.circular .opening h1,.hero .opening h1{font-size:clamp(36px,9.95vw,56px);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+ .opening .eyebrow{font-size:10px;letter-spacing:1.1px}
+ .opening .deck{font-size:17px;text-wrap:pretty}
+ #wheelArt{width:100%;max-width:390px}
+ .wheelCaption,.wheelExplain{font-size:12px}
+ .newsline{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+ .newsline .ticker:nth-child(odd){padding-inline-start:0;border-inline-start:0}
+ .ticker bdi{font-size:clamp(22px,6.65vw,31px)}
+ .ticker span{font-size:12px}
+ .sides{display:block}
+ .lead{margin-top:24px}
+ .seasons .row{font-size:12px}
+ .seasons .monthbar{height:44px}
+ .months button{font-size:10px}
+ .featureFlow{padding:23px 15px;margin-inline:-16px}
+ .flowhead{margin-block:11px 15px}
+ .flowhead .switcher{width:100%}
+ .flowhead .switcher button{font-size:12px;width:50%;min-height:44px}
+ .stream{grid-template-columns:32% 36% 32%}
+ .flowlabel span{font-size:11.5px;line-height:1.2;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+ .flowlabel bdi{font-size:15px;overflow-wrap:anywhere}
+ .sources .flowlabel{padding-inline-end:6px}
+ .uses .flowlabel{padding-inline-start:6px}
+ .flowline{gap:4px;flex-wrap:wrap}
+ .flowline bdi{font-size:17px}
+ .flowline span{font-size:10px;letter-spacing:0;flex-basis:25%}
+ .streamfoot{font-size:12px}
+ .rank-end span{font-size:12px;overflow-wrap:anywhere}
+ .rank-end bdi{font-size:16px}
+ .ranks{grid-template-columns:37% 26% 37%}
+ section{margin-top:33px;padding-top:12px}
+ .hero.straight .heroArt{margin-top:12px}
+}
+@media print{
+ body{margin:0;padding:0}
+ .edition svg{width:26px;height:26px}.edition{font-size:9px}
+ .mast{padding-block:6px}.brand{font-size:30px}
+ #issue{font-size:12px}#issue strong{font-size:21px}
+ .hero,.hero.circular{padding-block:17px;min-height:0;grid-template-columns:.94fr 1.06fr;gap:18px}
+ .opening h1,.circular .opening h1{font-size:37px;line-height:1.03;margin-block:10px}
+ .opening .deck{font-size:14px}.opening .eyebrow,.micro{font-size:9px}
+ .lens{margin-top:12px;padding-top:8px}
+ .captionArt,.wheelCaption,.wheelExplain{font-size:10px}
+ .lens .micro,.thresholds,.daylist,.seasons .small{display:none}
+ .newsline{padding-block:10px}
+ .newsline .ticker{padding-inline:14px}
+ .ticker span{font-size:10px}.ticker bdi{font-size:21px}
+ .lead{margin-top:12px;grid-template-columns:1.9fr 1fr}
+ .lead .large{font-size:12px;padding:7px 0}.lead .large bdi{font-size:18px}
+ .lead .asideNote,.quote .asideNote{font-size:13px}
+ .featureFlow{padding:18px;margin:17px 0 0}
+ .flowhead{margin-block:6px}.flowhead h2{font-size:25px;max-width:none}
+ .flowline{margin:9px 0 0;padding-top:5px}
+ .flowline span{font-size:10px}.flowline bdi{font-size:18px}
+ .flowlabel span{font-size:11px}.flowlabel bdi{font-size:15px}
+ .stream{height:calc(var(--h)*.82)}
+ .streamfoot{font-size:10px;margin-top:8px;padding-top:6px}
+ .rank-end span{font-size:10px}.rank-end bdi{font-size:12px}
+ .ranktitle{font-size:11px}
+ .rank-end{height:50px}
+ section{margin-top:17px;padding-top:10px}
+ section .intro{font-size:14px}section h2{font-size:27px}
+ section .duo{margin-block-start:12px}
+ section>.chapter{font-size:11px}
+ .lead .plot svg{max-height:210px}
+ .trajectory{margin:8px 0 11px;padding-top:8px}
+ .extra{break-inside:avoid}
+ .dimmed{opacity:1}
+ .ray{animation:none}
+}
+
+
+.ranks{position:relative}
+.ranks svg{position:absolute;inset:0 32%;width:36%;height:100%}
+.ranks>div:last-child{grid-column:3}
+.flowdata{font-size:14px;color:#e5f4ed;padding-block-start:13px}
+.flowdata summary{color:#acf1e0;text-align:start}
+.flowdata th,.flowdata td{color:#effaf8;border-color:#41636a;background:transparent}
+.flowdata .scroll{max-height:370px}
+.pulse{margin:0 auto 34px;break-inside:avoid}
+.pulse h2{margin-block:10px 18px;font-size:clamp(29px,3vw,49px)}
+.pulse .key{display:flex;gap:7px 17px;font-size:13px;flex-wrap:wrap}
+.key span{display:inline-flex;align-items:center;gap:5px}
+.key i{display:inline-block;width:14px;height:13px}
+.daygrid{display:grid;grid-template-columns:52px repeat(31,minmax(0,1fr));gap:3px;direction:ltr;margin:16px 0}
+.daygrid>*{grid-column:var(--col);grid-row:var(--row);position:relative;display:grid;place-items:center;min-width:0}
+.daygrid b{font:500 13px var(--sans);color:#4b453f}
+.daygrid button{height:clamp(19px,2.1vw,33px);padding:0}
+.daygrid button:hover,.daygrid button:focus-visible{outline:2px solid #25201c;z-index:1;outline-offset:0}
+.pulse .pay{display:block;width:clamp(7px,1vw,12px);height:auto;aspect-ratio:1;border-radius:50%;background:#151715;border:1.5px solid #fff1e5;box-shadow:0 0 0 .6px #151715}
+@media screen and (max-width:680px){
+ .ranks svg{inset-inline:37%;width:26%}
+ .daygrid{grid-template-columns:20px repeat(var(--rows),minmax(0,1fr));gap:2px}
+ .daygrid>*{grid-row:var(--col);grid-column:var(--row)}
+ .daygrid b{font-size:10px;overflow:hidden;text-overflow:clip;white-space:nowrap}
+ .daygrid button{height:19px}
+ .pulse .key{font-size:12px}
+}
+@media print{
+ .flowdata{display:none}
+ .pulse{margin:24px 0 0}
+ .pulse h2{font-size:24px;margin:6px 0 9px}
+ .pulse .key,.daygrid b{font-size:10px}
+ .daygrid{gap:2px;margin:9px 0}
+ .daygrid button{height:17px}
+ .pulse .pay{width:7px}
+ #balance .trajectory svg{max-height:133px}
+ #balance .notes{margin-top:8px;padding-block:2px}
+ #balance .trajectory{margin-block:6px}
+ #balance .intro{margin-bottom:5px}
+ #balance h2{margin-bottom:7px}
+ footer#coverage{margin-top:9px;padding-top:6px}
+ #coverage .small,#coverage .scroll{margin-top:3px}
+ #coverage h3{margin:0}
+}
+
+.barrow span,.mini,.mini .row>*,.barrow bdi,.row span,.row bdi,.driver .stat,.ticker bdi{min-width:0;overflow-wrap:anywhere}
+.duo>*,.driver>*,.experiment>*,.lead>*{min-width:0}
+.repeats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;margin-block:22px;border-block:1px solid var(--line);padding-block:14px}
+.repeats p{display:flex;align-items:center;gap:14px;margin:0;font:normal clamp(17px,1.5vw,24px)/1.22 var(--serif)}
+.repeats bdi{font:italic 59px/1 var(--serif);color:var(--teal);min-width:1em;text-align:center}
+.repeats p:last-of-type:not(:first-child) bdi{color:var(--wine)}
+@media print{
+ @page{margin:10mm 12mm}
+ .repeats{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:8px;margin-block:12px}
+ .repeats p{font-size:14px}.repeats bdi{font-size:34px}
+ #balance .cascade .barrow{padding-block:2px}
+ #balance .cascade .track{height:13px}
+ #balance th,#balance td,#coverage th,#coverage td{padding-block:2px}
+ #balance .notes h3{margin-block:5px}
+ #balance .notes p{margin-block:3px}
+ #coverage p{margin-block:3px}
+ .bestdates{margin-top:20px;break-inside:avoid}
+ .bestdates .scroll{margin-top:6px}
+ .bestdates td,.bestdates th{font-size:11px;padding-block:4px}
+}
 </style>
 </head>
 <body>
 <header>
  <div class="mast">
-  <div class="brand"><svg aria-hidden="true" viewBox="0 0 34 31" width="32" height="31"><path fill="currentColor" d="M1 30V17h6v13zM10 30V8h6v22zM19 30V12h6v18zM28 30V0h6v30z"/></svg><strong id="name"></strong></div>
+  <div class="edition"><svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true" stroke="currentColor" stroke-width="2"><path transform="rotate(0 22 22)" d="M22 15V0" /><path transform="rotate(15 22 22)" d="M22 15V4" /><path transform="rotate(30 22 22)" d="M22 15V4" /><path transform="rotate(45 22 22)" d="M22 15V0" /><path transform="rotate(60 22 22)" d="M22 15V4" /><path transform="rotate(75 22 22)" d="M22 15V4" /><path transform="rotate(90 22 22)" d="M22 15V0" /><path transform="rotate(105 22 22)" d="M22 15V4" /><path transform="rotate(120 22 22)" d="M22 15V4" /><path transform="rotate(135 22 22)" d="M22 15V0" /><path transform="rotate(150 22 22)" d="M22 15V4" /><path transform="rotate(165 22 22)" d="M22 15V4" /><path transform="rotate(180 22 22)" d="M22 15V0" /><path transform="rotate(195 22 22)" d="M22 15V4" /><path transform="rotate(210 22 22)" d="M22 15V4" /><path transform="rotate(225 22 22)" d="M22 15V0" /><path transform="rotate(240 22 22)" d="M22 15V4" /><path transform="rotate(255 22 22)" d="M22 15V4" /><path transform="rotate(270 22 22)" d="M22 15V0" /><path transform="rotate(285 22 22)" d="M22 15V4" /><path transform="rotate(300 22 22)" d="M22 15V4" /><path transform="rotate(315 22 22)" d="M22 15V0" /><path transform="rotate(330 22 22)" d="M22 15V4" /><path transform="rotate(345 22 22)" d="M22 15V4" /></svg><span id="special"></span></div>
+  <div class="brand"><strong id="name"></strong></div>
   <div id="issue"></div>
  </div>
  <div class="toolbar">
@@ -281,8 +601,356 @@ nav a{white-space:nowrap}
 </header>
 <main id="paper"></main>
 <div id="tip" hidden role="tooltip"></div>
-<script id="data" type="application/json">{"year":2025,"scope":"personal","demo":true,"omissions":["\u041d\u0435\u0442 \u0432\u044b\u043f\u0438\u0441\u043a\u0438 \u043f\u043e \u0441\u0447\u0451\u0442\u0443, \u043d\u0430 \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u0432 \u0441\u0435\u043d\u0442\u044f\u0431\u0440\u0435 \u0443\u0448\u043b\u0438 640 \u20ac."],"suspects":0,"panels":[{"currency":"EUR","digits":2,"accounts":[{"months":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"],"checked":true,"count":95,"full":true},{"months":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"],"checked":true,"count":24,"full":true}],"cells":[[0,"capital","","",false,false,-40000],[0,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[0,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-32000],[0,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-12400],[0,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-8400],[0,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[0,"internal","","",false,false,-33000],[0,"internal","","",false,true,33000],[1,"capital","","",false,false,-40000],[1,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[1,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-29500],[1,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-16800],[1,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6000],[1,"income","\u0413\u043e\u043d\u043e\u0440\u0430\u0440\u044b \u0437\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,true,80000],[1,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[1,"internal","","",false,false,-33000],[1,"internal","","",false,true,33000],[1,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,false,-9500],[2,"capital","","",false,false,-40000],[2,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[2,"expense","\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430","",false,false,-210000],[2,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-34000],[2,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-25000],[2,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-5500],[2,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[2,"internal","","",false,false,-33000],[2,"internal","","",false,true,33000],[3,"capital","","",false,false,-40000],[3,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[3,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-31500],[3,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-10400],[3,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-9000],[3,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[3,"income","\u041f\u0440\u0435\u043f\u043e\u0434\u0430\u0432\u0430\u043d\u0438\u0435","\u041a\u0443\u0440\u0441 \u043f\u043e \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044e",false,true,95000],[3,"internal","","",false,false,-33000],[3,"internal","","",false,true,33000],[3,"tax","\u041d\u0430\u043b\u043e\u0433 \u0441 \u0433\u043e\u043d\u043e\u0440\u0430\u0440\u043e\u0432","",false,false,-28000],[3,"work","\u0410\u0440\u0435\u043d\u0434\u0430 \u0441\u0442\u0443\u0434\u0438\u0438","\u041a\u0443\u0440\u0441 \u043f\u043e \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044e",false,false,-21500],[4,"capital","","",false,false,-40000],[4,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[4,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-28500],[4,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-22000],[4,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-4500],[4,"income","\u0413\u043e\u043d\u043e\u0440\u0430\u0440\u044b \u0437\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,true,110000],[4,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[4,"internal","","",false,false,-33000],[4,"internal","","",false,true,33000],[4,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,false,-9500],[5,"capital","","",false,false,-40000],[5,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[5,"expense","\u041f\u043e\u0435\u0437\u0434\u043a\u0438","",false,false,-168000],[5,"expense","\u041f\u043e\u0435\u0437\u0434\u043a\u0438","",false,true,32000],[5,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-30100],[5,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-12200],[5,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6800],[5,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[5,"internal","","",false,false,-33000],[5,"internal","","",false,true,33000],[6,"capital","","",false,false,-40000],[6,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[6,"expense","\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430","",true,false,-199000],[6,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-35700],[6,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-13400],[6,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6000],[6,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[6,"internal","","",false,false,-33000],[6,"internal","","",false,true,33000],[7,"capital","","",false,false,-40000],[7,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[7,"expense","\u041f\u043e\u0435\u0437\u0434\u043a\u0438","",false,false,-92000],[7,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-35500],[7,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-9100],[7,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-7600],[7,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[7,"internal","","",false,false,-33000],[7,"internal","","",false,true,33000],[8,"capital","","",false,false,-40000],[8,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[8,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-34600],[8,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-20900],[8,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-7100],[8,"income","\u0413\u043e\u043d\u043e\u0440\u0430\u0440\u044b \u0437\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,true,135000],[8,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[8,"internal","","",false,false,-33000],[8,"internal","","",false,true,33000],[8,"outside","","",false,false,-64000],[8,"unknown","","",false,false,-24500],[8,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,false,-9500],[9,"capital","","",false,false,-40000],[9,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[9,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-34900],[9,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-11100],[9,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-8000],[9,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[9,"income","\u041f\u0440\u0435\u043f\u043e\u0434\u0430\u0432\u0430\u043d\u0438\u0435","\u041a\u0443\u0440\u0441 \u043f\u043e \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044e",false,true,95000],[9,"internal","","",false,false,-33000],[9,"internal","","",false,true,33000],[9,"tax","\u041d\u0430\u043b\u043e\u0433 \u0441 \u0433\u043e\u043d\u043e\u0440\u0430\u0440\u043e\u0432","",false,false,-28000],[9,"work","\u0410\u0440\u0435\u043d\u0434\u0430 \u0441\u0442\u0443\u0434\u0438\u0438","\u041a\u0443\u0440\u0441 \u043f\u043e \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044e",false,false,-21500],[10,"capital","","",false,false,-40000],[10,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[10,"expense","\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430","",false,false,-127000],[10,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-33000],[10,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-13300],[10,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-4000],[10,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[10,"internal","","",false,false,-33000],[10,"internal","","",false,true,33000],[11,"capital","","",false,false,-40000],[11,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[11,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-38800],[11,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-11700],[11,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6500],[11,"income","\u0413\u043e\u043d\u043e\u0440\u0430\u0440\u044b \u0437\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,true,67000],[11,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[11,"income","\u041f\u0440\u0435\u043c\u0438\u044f","",false,true,69000],[11,"internal","","",false,false,-33000],[11,"internal","","",false,true,33000],[11,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,false,-9500]],"verified":true,"positions":[[510000,13000],[1125800,15100]],"months":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"],"net":613700,"editorial":{"headline":"\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430 \u043e\u0431\u043e\u0448\u043b\u043e\u0441\u044c \u0434\u043e\u0440\u043e\u0436\u0435 \u0434\u0432\u0443\u0445 \u043f\u043e\u0435\u0437\u0434\u043e\u043a","deck":"\u0414\u0430\u0436\u0435 \u0431\u0435\u0437 \u0441\u043f\u043e\u0440\u043d\u043e\u0439 \u043f\u043e\u043a\u0443\u043f\u043a\u0438 \u0432 \u0438\u044e\u043b\u0435 \u0440\u0430\u0437\u043d\u0438\u0446\u0430 \u0441\u043e\u0441\u0442\u0430\u0432\u0438\u043b\u0430 1 090 \u20ac. \u041d\u0430 \u0434\u043e\u043c \u0443\u0448\u043b\u043e 3 370 \u20ac, \u0430 \u043d\u0430 \u043f\u043e\u0435\u0437\u0434\u043a\u0438 \u043f\u043e\u0441\u043b\u0435 \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u0430 2 280 \u20ac. \u0415\u0441\u043b\u0438 \u0438\u044e\u043b\u044c\u0441\u043a\u0438\u0439 \u043f\u043b\u0430\u0442\u0451\u0436 \u043d\u0430 1 990 \u20ac \u0431\u044b\u043b \u0437\u0430 \u043c\u0435\u0431\u0435\u043b\u044c, \u0440\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u043e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0432\u044b\u0440\u0430\u0441\u0442\u0443\u0442 \u0434\u043e 5 360 \u20ac.","notes":["\u041f\u043e\u043a\u0443\u043f\u043a\u0438 \u0434\u043b\u044f \u0434\u043e\u043c\u0430 \u043f\u0440\u0438\u0448\u043b\u0438\u0441\u044c \u043d\u0430 \u043c\u0430\u0440\u0442, \u0438\u044e\u043b\u044c \u0438 \u043d\u043e\u044f\u0431\u0440\u044c. \u0412 \u043a\u0430\u0436\u0434\u043e\u043c \u0438\u0437 \u044d\u0442\u0438\u0445 \u043c\u0435\u0441\u044f\u0446\u0435\u0432 \u0440\u0430\u0441\u0445\u043e\u0434\u044b \u043f\u0440\u0435\u0432\u044b\u0441\u0438\u043b\u0438 \u0434\u043e\u0445\u043e\u0434. \u0418\u044e\u043b\u044c\u0441\u043a\u0438\u0439 \u043f\u043b\u0430\u0442\u0451\u0436 \u0443\u0447\u0442\u0451\u043d \u043f\u0440\u0435\u0434\u043f\u043e\u043b\u043e\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e.","\u041d\u0430 \u043f\u043e\u043a\u0443\u043f\u043a\u0443 \u0430\u043a\u0442\u0438\u0432\u043e\u0432 \u0443\u0445\u043e\u0434\u0438\u043b\u043e \u043f\u043e 400 \u20ac \u0432 \u043c\u0435\u0441\u044f\u0446. \u0421\u043a\u043e\u043b\u044c\u043a\u043e \u044d\u0442\u0438 \u0430\u043a\u0442\u0438\u0432\u044b \u0441\u0442\u043e\u0438\u043b\u0438 \u0432 \u043a\u043e\u043d\u0446\u0435 \u0433\u043e\u0434\u0430, \u043f\u043e \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u043c \u043d\u0435 \u0432\u0438\u0434\u043d\u043e.","\u0412 \u0441\u0435\u043d\u0442\u044f\u0431\u0440\u0435 640 \u20ac \u0443\u0448\u043b\u0438 \u043d\u0430 \u0434\u0440\u0443\u0433\u043e\u0439 \u0441\u0432\u043e\u0439 \u0441\u0447\u0451\u0442. \u041d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u0435\u0449\u0451 \u043e\u0434\u043d\u043e\u0433\u043e \u043f\u043b\u0430\u0442\u0435\u0436\u0430 \u043d\u0430 245 \u20ac \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e."],"lead":"spending","focus":["\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430","\u041f\u043e\u0435\u0437\u0434\u043a\u0438"],"annotation":{"month":7,"text":"\u0418\u044e\u043b\u044c \u00b7 \u0432\u043e\u0437\u043c\u043e\u0436\u043d\u043e, 1 990 \u20ac \u0437\u0430 \u043c\u0435\u0431\u0435\u043b\u044c"},"chapters":{"spending":{"title":"\u041d\u0430 \u0436\u0438\u043b\u044c\u0451 \u0443\u0448\u043b\u043e 45% \u043b\u0438\u0447\u043d\u043e\u0433\u043e \u0431\u044e\u0434\u0436\u0435\u0442\u0430","body":"\u041a\u0430\u0436\u0434\u044b\u0439 \u043c\u0435\u0441\u044f\u0446 \u0437\u0430 \u0436\u0438\u043b\u044c\u0451 \u043f\u043b\u0430\u0442\u0438\u043b\u0438 960 \u20ac. \u0417\u0430 \u0433\u043e\u0434 \u043d\u0430\u0431\u0440\u0430\u043b\u043e\u0441\u044c 11 520 \u20ac. \u041e\u0441\u0442\u0430\u043b\u044c\u043d\u0430\u044f \u0447\u0430\u0441\u0442\u044c \u0431\u044e\u0434\u0436\u0435\u0442\u0430 \u043c\u0435\u043d\u044f\u043b\u0430\u0441\u044c \u0433\u043e\u0440\u0430\u0437\u0434\u043e \u0441\u0438\u043b\u044c\u043d\u0435\u0435."},"earnings":{"title":"\u041e\u043a\u043b\u0430\u0434 \u043e\u0431\u0435\u0441\u043f\u0435\u0447\u0438\u043b 83% \u0434\u043e\u0445\u043e\u0434\u0430","body":"\u041a\u0430\u0436\u0434\u044b\u0439 \u043c\u0435\u0441\u044f\u0446 \u043f\u0440\u0438\u0445\u043e\u0434\u0438\u043b\u043e \u043f\u043e 2 700 \u20ac. \u0412 \u0448\u0435\u0441\u0442\u0438 \u043c\u0435\u0441\u044f\u0446\u0430\u0445 \u043a \u043e\u043a\u043b\u0430\u0434\u0443 \u0434\u043e\u0431\u0430\u0432\u043b\u044f\u043b\u0438\u0441\u044c \u0433\u043e\u043d\u043e\u0440\u0430\u0440\u044b. \u0412 \u0434\u0435\u043a\u0430\u0431\u0440\u0435 \u043e\u0434\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e \u043f\u0440\u0438\u0448\u043b\u0438 \u043e\u043f\u043b\u0430\u0442\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u0430 \u0438 \u043f\u0440\u0435\u043c\u0438\u044f."},"projects":{"title":"\u041f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044c \u043f\u0440\u0438\u043d\u0451\u0441 \u043d\u0430 2 070 \u20ac \u0431\u043e\u043b\u044c\u0448\u0435, \u0447\u0435\u043c \u043a\u0443\u0440\u0441","body":"\u041f\u043e\u0441\u043b\u0435 \u043e\u043f\u043b\u0430\u0442\u044b \u0440\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u044b \u043e\u0442 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u0430 \u043e\u0441\u0442\u0430\u043b\u043e\u0441\u044c 3 540 \u20ac. \u041e\u0442 \u043f\u0440\u0435\u043f\u043e\u0434\u0430\u0432\u0430\u043d\u0438\u044f \u0437\u0430 \u0432\u044b\u0447\u0435\u0442\u043e\u043c \u0430\u0440\u0435\u043d\u0434\u044b \u0441\u0442\u0443\u0434\u0438\u0438 \u043e\u0441\u0442\u0430\u043b\u043e\u0441\u044c 1 470 \u20ac. \u0427\u0430\u0441\u043e\u0432 \u0440\u0430\u0431\u043e\u0442\u044b \u0432 \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u0445 \u043d\u0435\u0442."},"balance":{"title":"\u041f\u043e\u0447\u0435\u043c\u0443 \u043d\u0430 \u0441\u0447\u0435\u0442\u0430\u0445 \u043f\u0440\u0438\u0431\u0430\u0432\u0438\u043b\u043e\u0441\u044c \u0442\u043e\u043b\u044c\u043a\u043e 6 137 \u20ac","body":"\u041f\u043e\u0441\u043b\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432 \u0438 \u043d\u0430\u043b\u043e\u0433\u043e\u0432 \u043e\u0441\u0442\u0430\u0432\u0430\u043b\u043e\u0441\u044c 11 822 \u20ac. \u0418\u0437 \u043d\u0438\u0445 4 800 \u20ac \u0443\u0448\u043b\u0438 \u043d\u0430 \u043f\u043e\u043a\u0443\u043f\u043a\u0443 \u0430\u043a\u0442\u0438\u0432\u043e\u0432. \u0420\u0430\u0437\u043d\u0438\u0446\u0443 \u0432 885 \u20ac \u043e\u0431\u044a\u044f\u0441\u043d\u044f\u044e\u0442 \u0434\u0432\u0430 \u0441\u0435\u043d\u0442\u044f\u0431\u0440\u044c\u0441\u043a\u0438\u0445 \u0441\u043f\u0438\u0441\u0430\u043d\u0438\u044f."}}}}],"locale":"ru-RU","text":{"name":"\u0413\u043e\u0434 \u0432 \u0434\u0435\u043d\u044c\u0433\u0430\u0445","personal":"\u041b\u0438\u0447\u043d\u044b\u0435 \u0444\u0438\u043d\u0430\u043d\u0441\u044b","household":"\u0421\u0435\u043c\u0435\u0439\u043d\u044b\u0439 \u0431\u044e\u0434\u0436\u0435\u0442","combined":"\u041b\u0438\u0447\u043d\u044b\u0435 \u0444\u0438\u043d\u0430\u043d\u0441\u044b \u0438 \u0431\u0438\u0437\u043d\u0435\u0441","demo":"\u0412\u044b\u043c\u044b\u0448\u043b\u0435\u043d\u043d\u044b\u0439 \u043f\u0440\u0438\u043c\u0435\u0440","print":"\u041f\u0435\u0447\u0430\u0442\u044c","year":"\u0412\u0435\u0441\u044c \u0433\u043e\u0434","period":"\u041f\u0435\u0440\u0438\u043e\u0434","seen":"\u0412\u0441\u0435 \u0432\u044b\u043f\u0438\u0441\u043a\u0438","currency":"\u0412\u0430\u043b\u044e\u0442\u0430","strict":"\u0411\u0435\u0437 \u043e\u0446\u0435\u043d\u043e\u043a","included":"\u0421 \u043e\u0446\u0435\u043d\u043a\u0430\u043c\u0438","quarter":"\u041a\u0432\u0430\u0440\u0442\u0430\u043b {q}","overview":"\u0413\u043b\u0430\u0432\u043d\u043e\u0435","earnings":"\u0414\u043e\u0445\u043e\u0434\u044b","income":"\u0414\u043e\u0445\u043e\u0434","spending":"\u0420\u0430\u0441\u0445\u043e\u0434\u044b","expense":"\u041b\u0438\u0447\u043d\u044b\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","familycost":"\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u0441\u0435\u043c\u044c\u0438","projects":"\u041f\u0440\u043e\u0435\u043a\u0442\u044b","balance":"\u0421\u0432\u0435\u0440\u043a\u0430","coverage":"\u041e\u0445\u0432\u0430\u0442 \u0432\u044b\u043f\u0438\u0441\u043e\u043a","work":"\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0440\u0430\u0431\u043e\u0442\u0443","tax":"\u041d\u0430\u043b\u043e\u0433\u0438","internal":"\u041c\u0435\u0436\u0434\u0443 \u0441\u0432\u043e\u0438\u043c\u0438 \u0441\u0447\u0435\u0442\u0430\u043c\u0438","unknown":"\u0411\u0435\u0437 \u043e\u0431\u044a\u044f\u0441\u043d\u0435\u043d\u0438\u044f","outside":"\u0417\u0430 \u0433\u0440\u0430\u043d\u0438\u0446\u0430\u043c\u0438 \u043e\u0431\u0437\u043e\u0440\u0430","capital":"\u0414\u0432\u0438\u0436\u0435\u043d\u0438\u0435 \u043a\u0430\u043f\u0438\u0442\u0430\u043b\u0430","settlement":"\u0420\u0430\u0441\u0447\u0451\u0442\u044b \u0441 \u0434\u0440\u0443\u0433\u0438\u043c\u0438","financing":"\u0417\u0430\u0439\u043c\u044b \u0438 \u043f\u043e\u0433\u0430\u0448\u0435\u043d\u0438\u044f","net":"\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","margin":"\u0414\u043e\u0445\u043e\u0434 \u043c\u0438\u043d\u0443\u0441 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","after":"\u0414\u043e\u0445\u043e\u0434 \u0437\u0430 \u0432\u044b\u0447\u0435\u0442\u043e\u043c \u0440\u0430\u0431\u043e\u0447\u0438\u0445 \u0437\u0430\u0442\u0440\u0430\u0442 \u0438 \u043d\u0430\u043b\u043e\u0433\u043e\u0432","remaining":"\u041f\u043e\u0441\u043b\u0435 \u043f\u0440\u044f\u043c\u044b\u0445 \u0437\u0430\u0442\u0440\u0430\u0442","direct":"\u041f\u0440\u044f\u043c\u044b\u0435 \u0437\u0430\u0442\u0440\u0430\u0442\u044b","source":"\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a","sources":"\u041e\u0442\u043a\u0443\u0434\u0430 \u043f\u0440\u0438\u0448\u043b\u0438 \u0434\u0435\u043d\u044c\u0433\u0438","others":"\u041e\u0441\u0442\u0430\u043b\u044c\u043d\u044b\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","out":"\u0421\u043f\u0438\u0441\u0430\u043d\u0438\u044f","in":"\u041f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f","end":"\u041a\u043e\u043d\u0435\u0446","start":"\u041d\u0430\u0447\u0430\u043b\u043e","cash":"\u0414\u0435\u043d\u044c\u0433\u0438 \u043d\u0430 \u0441\u0447\u0435\u0442\u0430\u0445","debt":"\u0414\u043e\u043b\u0433 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","accounts":"\u0421\u0447\u0435\u0442\u0430","count":"\u041e\u043f\u0435\u0440\u0430\u0446\u0438\u0438","before":"\u0414\u043e \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u043e\u0432","returns":"\u0412\u043e\u0437\u0432\u0440\u0430\u0442\u044b","subtotal":"\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442","note":"\u0427\u0442\u043e \u0432\u0430\u0436\u043d\u043e \u0443\u0447\u0435\u0441\u0442\u044c","missing":"\u041d\u0435\u0442 \u0432\u044b\u043f\u0438\u0441\u043a\u0438","partial":"\u0427\u0430\u0441\u0442\u044c \u0434\u0430\u043d\u043d\u044b\u0445","checked":"\u041e\u0441\u0442\u0430\u0442\u043a\u0438 \u0441\u043e\u0448\u043b\u0438\u0441\u044c","unchecked":"\u0421\u0432\u0435\u0440\u043a\u0430 \u043e\u0441\u0442\u0430\u0442\u043a\u043e\u0432 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430","coverageKey":"\u2713 \u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0435 \u0434\u043d\u0438 \u043e\u0445\u0432\u0430\u0447\u0435\u043d\u044b   * \u0447\u0430\u0441\u0442\u044c \u043f\u0435\u0440\u0438\u043e\u0434\u0430   \u00d7 \u043d\u0435\u0442 \u0432\u044b\u043f\u0438\u0441\u043a\u0438   \u00b7 \u0441\u0447\u0451\u0442 \u043d\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u043e\u0432\u0430\u043b","noData":"\u0417\u0430 \u044d\u0442\u043e\u0442 \u043f\u0435\u0440\u0438\u043e\u0434 \u0432\u044b\u043f\u0438\u0441\u043e\u043a \u043d\u0435\u0442","zero":"\u041f\u043e \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u043c \u0437\u0430 \u044d\u0442\u043e\u0442 \u043f\u0435\u0440\u0438\u043e\u0434 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0439 \u043d\u0435\u0442","partialNote":"\u041f\u043e\u043a\u0430\u0437\u0430\u043d\u0430 \u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430\u044f \u0447\u0430\u0441\u0442\u044c \u043f\u0435\u0440\u0438\u043e\u0434\u0430. \u041f\u0440\u043e\u0431\u0435\u043b\u044b \u0432 \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u0445 \u043d\u0435 \u0440\u0430\u0432\u043d\u044b \u043d\u0443\u043b\u044e.","sumTitle":"\u041f\u043e \u0441\u0447\u0435\u0442\u0430\u043c \u0437\u0430 \u043f\u0435\u0440\u0438\u043e\u0434 {n}","squeeze":"\u0412 {n} \u0438\u0437 {total} \u043f\u043e\u043b\u043d\u044b\u0445 \u043c\u0435\u0441\u044f\u0446\u0435\u0432 \u0434\u043e\u0445\u043e\u0434 \u043d\u0435 \u043f\u043e\u043a\u0440\u044b\u043b \u0440\u0430\u0441\u0445\u043e\u0434\u044b","noIncome":"\u0412 \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u0445 \u043d\u0435\u0442 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d\u043d\u043e\u0433\u043e \u0434\u043e\u0445\u043e\u0434\u0430","openTitle":"\u041d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u0441\u043f\u0438\u0441\u0430\u043d\u0438\u0439 \u043d\u0430 {n} \u043e\u0441\u0442\u0430\u0451\u0442\u0441\u044f \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u044b\u043c","gapTitle":"\u041f\u043e\u043b\u043d\u044b\u0445 \u043c\u0435\u0441\u044f\u0446\u0435\u0432 \u0432 \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u0445 \u0432\u0441\u0435\u0433\u043e {n} \u0438\u0437 {total}","central":"\u041d\u0430 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a \u00ab{name}\u00bb \u043f\u0440\u0438\u0448\u043b\u043e\u0441\u044c {n} \u0434\u043e\u0445\u043e\u0434\u0430","topSpend":"\u0411\u043e\u043b\u044c\u0448\u0435 \u0432\u0441\u0435\u0433\u043e \u0443\u0448\u043b\u043e \u043d\u0430 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044e \u00ab{name}\u00bb","best":"\u0411\u043e\u043b\u044c\u0448\u0435 \u0432\u0441\u0435\u0433\u043e \u043f\u043e\u0441\u043b\u0435 \u043f\u0440\u044f\u043c\u044b\u0445 \u0437\u0430\u0442\u0440\u0430\u0442 \u043f\u0440\u0438\u043d\u0451\u0441 \u043f\u0440\u043e\u0435\u043a\u0442 \u00ab{name}\u00bb","known":"\u041f\u043e \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u043c \u0434\u043e\u0445\u043e\u0434 \u0441\u043e\u0441\u0442\u0430\u0432\u0438\u043b {inc}. \u041f\u043e\u0441\u043b\u0435 \u0432\u0441\u0435\u0445 \u0443\u0447\u0442\u0451\u043d\u043d\u044b\u0445 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432 \u043e\u0441\u0442\u0430\u043b\u043e\u0441\u044c {net}.","difference":"\u0420\u0430\u0437\u043d\u0438\u0446\u0430 \u043c\u0435\u0436\u0434\u0443 \u0434\u043e\u0445\u043e\u0434\u043e\u043c \u0438 \u0432\u0441\u0435\u043c\u0438 \u0443\u0447\u0442\u0451\u043d\u043d\u044b\u043c\u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u0430\u043c\u0438 \u0441\u043e\u0441\u0442\u0430\u0432\u0438\u043b\u0430 {net}. \u041d\u0430 \u043f\u0440\u043e\u0447\u0438\u0435 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u044f \u043f\u0440\u0438\u0448\u043b\u043e\u0441\u044c {other}.","flowNote":"\u0417\u0434\u0435\u0441\u044c \u0443\u0447\u0442\u0435\u043d\u044b \u0432\u0441\u0435 \u043f\u0440\u043e\u0432\u043e\u0434\u043a\u0438 \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0445 \u0441\u0447\u0435\u0442\u043e\u0432. \u041f\u0435\u0440\u0435\u0432\u043e\u0434\u044b \u0437\u0430 \u043f\u0440\u0435\u0434\u0435\u043b\u044b \u043e\u0431\u0437\u043e\u0440\u0430 \u0438 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0435 \u0434\u043e\u043b\u0433\u0430 \u043c\u043e\u0433\u0443\u0442 \u0437\u0430\u043c\u0435\u0442\u043d\u043e \u043c\u0435\u043d\u044f\u0442\u044c \u0438\u0442\u043e\u0433.","chartSpend":"\u041b\u0438\u0447\u043d\u044b\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u044b \u043f\u043e \u043c\u0435\u0441\u044f\u0446\u0430\u043c","chartEarn":"\u041a\u0430\u043a \u0441\u043e\u043e\u0442\u043d\u043e\u0441\u0438\u043b\u0438\u0441\u044c \u0434\u043e\u0445\u043e\u0434 \u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","chartMargin":"\u0427\u0442\u043e \u043e\u0441\u0442\u0430\u0432\u0430\u043b\u043e\u0441\u044c \u043a \u043a\u043e\u043d\u0446\u0443 \u043c\u0435\u0441\u044f\u0446\u0430","chartBalance":"\u041a\u0430\u043a \u043c\u0435\u043d\u044f\u043b\u0441\u044f \u0438\u0442\u043e\u0433 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","chartProjects":"\u041a\u0430\u043a\u0438\u0435 \u043f\u0440\u043e\u0435\u043a\u0442\u044b \u043f\u0440\u0438\u043d\u0435\u0441\u043b\u0438 \u0431\u043e\u043b\u044c\u0448\u0435","month":"\u041c\u0435\u0441\u044f\u0446","fullN":"\u041f\u043e\u043b\u043d\u044b\u0445 \u043c\u0435\u0441\u044f\u0446\u0435\u0432","legend":"\u00d7 \u043d\u0435\u0442 \u0434\u0430\u043d\u043d\u044b\u0445 \u00b7 * \u0447\u0430\u0441\u0442\u044c \u043c\u0435\u0441\u044f\u0446\u0430 \u0438\u043b\u0438 \u0441\u0447\u0435\u0442\u043e\u0432","typical":"\u041c\u0435\u0434\u0438\u0430\u043d\u0430","compare":"\u0421\u0440\u0430\u0432\u043d\u0438\u0442\u044c","inspect":"\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0447\u0438\u0441\u043b\u0430","onMonth":"\u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u043d\u0430 \u043c\u0435\u0441\u044f\u0446, \u0447\u0442\u043e\u0431\u044b \u0443\u0432\u0438\u0434\u0435\u0442\u044c \u0441\u0443\u043c\u043c\u044b.","change":"\u0414\u0438\u043d\u0430\u043c\u0438\u043a\u0430 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0439","shared":"\u041e\u0431\u0449\u0430\u044f \u0448\u043a\u0430\u043b\u0430","own":"\u0421\u0432\u043e\u044f \u0448\u043a\u0430\u043b\u0430","ownNote":"\u0421\u0440\u0430\u0432\u043d\u0438\u0432\u0430\u0439\u0442\u0435 \u0440\u0438\u0442\u043c \u0442\u0440\u0430\u0442. \u0423 \u043a\u0430\u0436\u0434\u043e\u0439 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438 \u0441\u0432\u043e\u0439 \u043c\u0430\u0441\u0448\u0442\u0430\u0431.","sharedNote":"\u0423 \u0432\u0441\u0435\u0445 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0439 \u043e\u0434\u043d\u0430 \u0448\u043a\u0430\u043b\u0430. \u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0432\u0435 \u0434\u043b\u044f \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f.","select":"\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u043e\u0434\u043d\u0443 \u0438\u043b\u0438 \u0434\u0432\u0435 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438 \u0434\u043b\u044f \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f","clear":"\u0421\u0431\u0440\u043e\u0441\u0438\u0442\u044c \u0432\u044b\u0431\u043e\u0440","peak":"\u041f\u0438\u043a","driver":"\u0427\u0442\u043e \u0438\u0437\u043c\u0435\u043d\u0438\u043b\u043e\u0441\u044c \u0432 \u0441\u0430\u043c\u043e\u043c \u0434\u043e\u0440\u043e\u0433\u043e\u043c \u043c\u0435\u0441\u044f\u0446\u0435","vs":"{month} \u043f\u043e \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044e \u0441\u043e \u0441\u0440\u0435\u0434\u043d\u0438\u043c \u0437\u0430 \u043e\u0441\u0442\u0430\u043b\u044c\u043d\u044b\u0435 \u043f\u043e\u043b\u043d\u044b\u0435 \u043c\u0435\u0441\u044f\u0446\u044b ({n})","costs":"\u041b\u0438\u0447\u043d\u044b\u0435 \u0442\u0440\u0430\u0442\u044b \u043f\u043e \u043c\u0435\u0441\u044f\u0446\u0430\u043c","negative":"\u041e\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043b\u044c\u043d\u0430\u044f \u0441\u0443\u043c\u043c\u0430 \u043e\u0437\u043d\u0430\u0447\u0430\u0435\u0442, \u0447\u0442\u043e \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u044b \u043f\u0440\u0435\u0432\u044b\u0441\u0438\u043b\u0438 \u0442\u0440\u0430\u0442\u044b.","single":"\u041a\u0430\u043a \u043c\u0435\u043d\u044f\u043b\u0441\u044f \u0434\u043e\u0445\u043e\u0434","earned":"\u0414\u043e\u0445\u043e\u0434\u044b \u043f\u043e \u043c\u0435\u0441\u044f\u0446\u0430\u043c","paid":"\u041f\u043e\u043b\u0443\u0447\u0435\u043d\u043e","singleNote":"\u041c\u0435\u0434\u0438\u0430\u043d\u0430 \u0434\u043e\u0445\u043e\u0434\u0430 \u0437\u0430 \u043f\u043e\u043b\u043d\u044b\u0435 \u043c\u0435\u0441\u044f\u0446\u044b ({n}) \u0441\u043e\u0441\u0442\u0430\u0432\u0438\u043b\u0430 {v}. \u0412 \u0440\u0430\u0441\u0447\u0451\u0442 \u0432\u0445\u043e\u0434\u044f\u0442 \u043c\u0435\u0441\u044f\u0446\u044b \u0431\u0435\u0437 \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u0439.","shortfall":"\u041c\u0435\u0441\u044f\u0446\u044b \u0441 \u0434\u0435\u0444\u0438\u0446\u0438\u0442\u043e\u043c","share":"\u0414\u043e\u043b\u044f \u043f\u0435\u0440\u0432\u043e\u0433\u043e \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430","incomeRows":"\u041f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f \u043f\u043e \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430\u043c","monthly":"\u041f\u043e\u043c\u0435\u0441\u044f\u0447\u043d\u043e","total":"\u0418\u0442\u043e\u0433\u043e","project":"\u041f\u0440\u043e\u0435\u043a\u0442","projectNote":"\u0423\u0447\u0438\u0442\u044b\u0432\u0430\u044e\u0442\u0441\u044f \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u043f\u0440\u044f\u043c\u044b\u0435 \u0437\u0430\u0442\u0440\u0430\u0442\u044b \u043f\u043e \u0434\u0430\u0442\u0435 \u043e\u043f\u043b\u0430\u0442\u044b. \u041e\u0431\u0449\u0438\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u044b, \u043d\u0430\u043b\u043e\u0433\u0438 \u0438 \u0441\u0442\u043e\u0438\u043c\u043e\u0441\u0442\u044c \u0441\u0432\u043e\u0435\u0433\u043e \u0432\u0440\u0435\u043c\u0435\u043d\u0438 \u043d\u0435 \u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u044b.","unassigned":"\u0411\u0435\u0437 \u043f\u0440\u0438\u0432\u044f\u0437\u043a\u0438 \u043a \u043f\u0440\u043e\u0435\u043a\u0442\u0443","proceeds":"\u041f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u043f\u0440\u043e\u0435\u043a\u0442\u043e\u0432","timeline":"\u041a\u043e\u0433\u0434\u0430 \u0448\u043b\u0438 \u0440\u0430\u0441\u0447\u0451\u0442\u044b \u043f\u043e \u043f\u0440\u043e\u0435\u043a\u0442\u0430\u043c","onePeriod":"\u0421\u0432\u043e\u0434\u043a\u0430 \u0437\u0430 \u043c\u0435\u0441\u044f\u0446","bridge":"\u041a\u0430\u043a \u0441\u043a\u043b\u0430\u0434\u044b\u0432\u0430\u0435\u0442\u0441\u044f \u0438\u0442\u043e\u0433 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","ledger":"\u0414\u0432\u0438\u0436\u0435\u043d\u0438\u044f \u0437\u0430 \u043f\u0440\u0435\u0434\u0435\u043b\u0430\u043c\u0438 \u0434\u043e\u0445\u043e\u0434\u043e\u0432 \u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432","diff":"\u0420\u0430\u0437\u043d\u0438\u0446\u0430","changeTotal":"\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u0437\u0430 \u043f\u0435\u0440\u0438\u043e\u0434","position":"\u041e\u0441\u0442\u0430\u0442\u043a\u0438 \u043f\u043e \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u043c","scopeText":"\u041e\u0441\u0442\u0430\u0442\u043a\u0438 \u043f\u043e\u043a\u0430\u0437\u0430\u043d\u044b \u043d\u0430 \u0433\u0440\u0430\u043d\u0438\u0446\u0430\u0445 \u043e\u0431\u0449\u0435\u0433\u043e \u043f\u0435\u0440\u0438\u043e\u0434\u0430 \u0432\u044b\u043f\u0438\u0441\u043e\u043a. \u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c \u0443\u0447\u0438\u0442\u044b\u0432\u0430\u0435\u0442 \u0438 \u0434\u0435\u043d\u044c\u0433\u0438, \u0438 \u0434\u043e\u043b\u0433. \u0421\u0442\u043e\u0438\u043c\u043e\u0441\u0442\u044c \u0434\u0440\u0443\u0433\u0438\u0445 \u0430\u043a\u0442\u0438\u0432\u043e\u0432 \u0441\u044e\u0434\u0430 \u043d\u0435 \u0432\u0445\u043e\u0434\u0438\u0442.","knownOnly":"\u0412 \u044d\u0442\u043e\u043c \u0440\u0435\u0436\u0438\u043c\u0435 \u043f\u0440\u0435\u0434\u043f\u043e\u043b\u043e\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u0441\u0443\u043c\u043c\u044b \u043f\u0435\u0440\u0435\u043d\u0435\u0441\u0435\u043d\u044b \u0432 \u043d\u0435\u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d\u043d\u044b\u0435. \u0418\u0442\u043e\u0433 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d.","estimate":"\u0421\u0443\u043c\u043c\u0430 \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u0439 \u0441 \u043e\u0446\u0435\u043d\u043e\u0447\u043d\u043e\u0439 \u043a\u043b\u0430\u0441\u0441\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u0435\u0439","sourceNote":"\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a \u0434\u0430\u043d\u043d\u044b\u0445 \u00b7 \u0431\u0430\u043d\u043a\u043e\u0432\u0441\u043a\u0438\u0435 \u0432\u044b\u043f\u0438\u0441\u043a\u0438. \u0412\u043e\u0437\u0432\u0440\u0430\u0442\u044b \u0443\u043c\u0435\u043d\u044c\u0448\u0430\u044e\u0442 \u0440\u0430\u0441\u0445\u043e\u0434\u044b. \u041f\u0435\u0440\u0435\u0432\u043e\u0434\u044b \u043c\u0435\u0436\u0434\u0443 \u0441\u0432\u043e\u0438\u043c\u0438 \u0441\u0447\u0435\u0442\u0430\u043c\u0438 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b \u0438\u0437 \u0434\u043e\u0445\u043e\u0434\u043e\u0432 \u0438 \u0442\u0440\u0430\u0442.","sensitive":"\u0412 \u0444\u0430\u0439\u043b\u0435 \u043e\u0441\u0442\u0430\u044e\u0442\u0441\u044f \u0434\u0430\u043d\u043d\u044b\u0435 \u0432\u0441\u0435\u0445 \u043f\u0435\u0440\u0438\u043e\u0434\u043e\u0432 \u0438 \u0432\u0430\u043b\u044e\u0442. \u0425\u0440\u0430\u043d\u0438\u0442\u0435 \u0435\u0433\u043e \u043a\u0430\u043a \u043b\u0438\u0447\u043d\u044b\u0439 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442.","gap":"\u041d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e","totalCost":"\u0412\u0441\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","surplus":"\u041f\u043b\u044e\u0441","deficit":"\u041c\u0438\u043d\u0443\u0441","separate":"\u041a\u0430\u0436\u0434\u0430\u044f \u0432\u0430\u043b\u044e\u0442\u0430 \u043f\u043e\u043a\u0430\u0437\u0430\u043d\u0430 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e.","periodEnd":"\u0418\u0442\u043e\u0433 \u043f\u0435\u0440\u0438\u043e\u0434\u0430","cutoff":"\u0412\u043d\u0443\u0442\u0440\u0435\u043d\u043d\u0438\u0435 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b \u043c\u043e\u0433\u0443\u0442 \u043d\u0435 \u0441\u043e\u0432\u043f\u0430\u0441\u0442\u044c \u0432\u043d\u0443\u0442\u0440\u0438 \u043c\u0435\u0441\u044f\u0446\u0430 \u0438\u043b\u0438 \u0432\u0430\u043b\u044e\u0442\u044b.","focus":"\u0421\u0442\u0430\u0442\u044c\u044f","average":"\u0421\u0440\u0435\u0434\u043d\u0435\u0435","expand":"\u041e\u0441\u0442\u0430\u043b\u044c\u043d\u044b\u0435 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438","sumOther":"\u041f\u0440\u043e\u0447\u0438\u0435 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u044f","afterTax":"\u0417\u0430 \u0432\u044b\u0447\u0435\u0442\u043e\u043c \u0440\u0430\u0431\u043e\u0447\u0438\u0445 \u0437\u0430\u0442\u0440\u0430\u0442 \u0438 \u043d\u0430\u043b\u043e\u0433\u043e\u0432","withheld":"\u041d\u0435\u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d\u043d\u044b\u0435 \u0441\u043f\u0438\u0441\u0430\u043d\u0438\u044f","unknownIn":"\u041d\u0435\u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d\u043d\u044b\u0435 \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f","excl":"\u0418\u0441\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0438\u0437 \u0440\u0430\u0441\u0447\u0451\u0442\u0430","whatIf":"\u0427\u0442\u043e \u0438\u0437\u043c\u0435\u043d\u0438\u0442\u0441\u044f \u0431\u0435\u0437 \u043e\u0434\u043d\u043e\u0439 \u0441\u0442\u0430\u0442\u044c\u0438","whatIfNote":"\u041f\u0440\u043e\u0431\u043d\u044b\u0439 \u0440\u0430\u0441\u0447\u0451\u0442 \u0431\u0435\u0437 \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u043e\u0439 \u0441\u0442\u0430\u0442\u044c\u0438 \u0441 \u0435\u0451 \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u0430\u043c\u0438. \u0424\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0438\u0442\u043e\u0433 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c \u043d\u0435 \u043c\u0435\u043d\u044f\u0435\u0442\u0441\u044f.","actual":"\u041f\u043e \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u043c","scenario":"\u0411\u0435\u0437 \u044d\u0442\u043e\u0439 \u0441\u0442\u0430\u0442\u044c\u0438","reset":"\u0421\u0431\u0440\u043e\u0441\u0438\u0442\u044c","pick":"\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044e","noActive":"\u041d\u0435\u0442 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u044f","help":"\u0421\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u043e \u0440\u0430\u0441\u0447\u0451\u0442\u0435","trajectory":"\u041f\u043e\u0447\u0435\u043c\u0443 \u043c\u0435\u043d\u044f\u043b\u0438\u0441\u044c \u043e\u0441\u0442\u0430\u0442\u043a\u0438","rolling":"\u041d\u0430\u0440\u0430\u0441\u0442\u0430\u044e\u0449\u0438\u043c \u0438\u0442\u043e\u0433\u043e\u043c \u0441 \u043d\u0430\u0447\u0430\u043b\u0430 \u043f\u0435\u0440\u0438\u043e\u0434\u0430, {currency}. \u0421\u0442\u0430\u0440\u0442\u043e\u0432\u0430\u044f \u0442\u043e\u0447\u043a\u0430 \u0440\u0430\u0432\u043d\u0430 \u043d\u0443\u043b\u044e.","netShort":"\u041f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","marginShort":"\u041f\u043e\u0441\u043b\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432","nominal":"\u0427\u0438\u0441\u0442\u044b\u0439 \u0434\u043e\u0445\u043e\u0434 \u0441 \u0443\u0447\u0451\u0442\u043e\u043c \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u043e\u0432 \u043a\u043b\u0438\u0435\u043d\u0442\u0430\u043c","strictNote":"\u0428\u0442\u0440\u0438\u0445\u043e\u0432\u043a\u0430 \u043e\u0442\u043c\u0435\u0447\u0430\u0435\u0442 \u043f\u0440\u0435\u0434\u0432\u0430\u0440\u0438\u0442\u0435\u043b\u044c\u043d\u0443\u044e \u0441\u0443\u043c\u043c\u0443.","missingIn":"\u041d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u0439 \u043d\u0430 {n} \u0435\u0449\u0451 \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e","householdLimit":"\u0423\u0447\u0442\u0435\u043d\u044b \u0440\u0430\u0441\u0445\u043e\u0434\u044b \u0432\u0441\u0435\u0445 \u0432\u043a\u043b\u044e\u0447\u0451\u043d\u043d\u044b\u0445 \u0443\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u043e\u0432.","blankNet":"\u041d\u0435\u0442 \u0441\u043e\u043f\u043e\u0441\u0442\u0430\u0432\u0438\u043c\u044b\u0445 \u043f\u043e\u043b\u043d\u044b\u0445 \u043c\u0435\u0441\u044f\u0446\u0435\u0432","accountsChart":"\u041e\u0434\u0438\u043d \u0441\u0447\u0451\u0442 \u0438 \u0432\u0441\u0435 \u0441\u0447\u0435\u0442\u0430 \u0432\u043c\u0435\u0441\u0442\u0435","combinedTotal":"\u0412\u0441\u0435 \u0441\u0447\u0435\u0442\u0430 \u0432\u043c\u0435\u0441\u0442\u0435","accountInfo":"\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u0437\u0430 \u043c\u0435\u0441\u044f\u0446. \u0412\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0439 \u0441\u0447\u0451\u0442 \u0443\u0436\u0435 \u0432\u043a\u043b\u044e\u0447\u0451\u043d \u0432 \u043e\u0431\u0449\u0438\u0439 \u0438\u0442\u043e\u0433.","netSpending":"\u041f\u043e\u0441\u043b\u0435 \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u043e\u0432"},"dir":"ltr"}</script>
-<script>'use strict';
+<script id="data" type="application/json">{"year":2025,"scope":"personal","demo":true,"omissions":["\u041d\u0435\u0442 \u0432\u044b\u043f\u0438\u0441\u043a\u0438 \u043f\u043e \u0441\u0447\u0451\u0442\u0443, \u043d\u0430 \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u0432 \u0441\u0435\u043d\u0442\u044f\u0431\u0440\u0435 \u0443\u0448\u043b\u0438 640 \u20ac."],"suspects":0,"panels":[{"currency":"EUR","digits":2,"accounts":[{"months":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"],"checked":true,"count":250,"full":true},{"months":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"],"checked":true,"count":150,"full":true}],"cells":[[0,"capital","","",false,false,-40000],[0,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[0,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-32000],[0,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-12400],[0,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-8400],[0,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[0,"internal","","",false,false,-33000],[0,"internal","","",false,true,33000],[1,"capital","","",false,false,-40000],[1,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[1,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-29500],[1,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-16800],[1,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6000],[1,"income","\u0413\u043e\u043d\u043e\u0440\u0430\u0440\u044b \u0437\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,true,80000],[1,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[1,"internal","","",false,false,-33000],[1,"internal","","",false,true,33000],[1,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,false,-9500],[2,"capital","","",false,false,-40000],[2,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[2,"expense","\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430","",false,false,-210000],[2,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-34000],[2,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-25000],[2,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-5500],[2,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[2,"internal","","",false,false,-33000],[2,"internal","","",false,true,33000],[3,"capital","","",false,false,-40000],[3,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[3,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-31500],[3,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-10400],[3,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-9000],[3,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[3,"income","\u041f\u0440\u0435\u043f\u043e\u0434\u0430\u0432\u0430\u043d\u0438\u0435","\u041a\u0443\u0440\u0441 \u043f\u043e \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044e",false,true,95000],[3,"internal","","",false,false,-33000],[3,"internal","","",false,true,33000],[3,"tax","\u041d\u0430\u043b\u043e\u0433 \u0441 \u0433\u043e\u043d\u043e\u0440\u0430\u0440\u043e\u0432","",false,false,-28000],[3,"work","\u0410\u0440\u0435\u043d\u0434\u0430 \u0441\u0442\u0443\u0434\u0438\u0438","\u041a\u0443\u0440\u0441 \u043f\u043e \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044e",false,false,-21500],[4,"capital","","",false,false,-40000],[4,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[4,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-28500],[4,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-22000],[4,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-4500],[4,"income","\u0413\u043e\u043d\u043e\u0440\u0430\u0440\u044b \u0437\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,true,110000],[4,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[4,"internal","","",false,false,-33000],[4,"internal","","",false,true,33000],[4,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,false,-9500],[5,"capital","","",false,false,-40000],[5,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[5,"expense","\u041f\u043e\u0435\u0437\u0434\u043a\u0438","",false,false,-168000],[5,"expense","\u041f\u043e\u0435\u0437\u0434\u043a\u0438","",false,true,32000],[5,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-30100],[5,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-12200],[5,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6800],[5,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[5,"internal","","",false,false,-33000],[5,"internal","","",false,true,33000],[6,"capital","","",false,false,-40000],[6,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[6,"expense","\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430","",true,false,-199000],[6,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-35700],[6,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-13400],[6,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6000],[6,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[6,"internal","","",false,false,-33000],[6,"internal","","",false,true,33000],[7,"capital","","",false,false,-40000],[7,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[7,"expense","\u041f\u043e\u0435\u0437\u0434\u043a\u0438","",false,false,-92000],[7,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-35500],[7,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-9100],[7,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-7600],[7,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[7,"internal","","",false,false,-33000],[7,"internal","","",false,true,33000],[8,"capital","","",false,false,-40000],[8,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[8,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-34600],[8,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-20900],[8,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-7100],[8,"income","\u0413\u043e\u043d\u043e\u0440\u0430\u0440\u044b \u0437\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,true,135000],[8,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[8,"internal","","",false,false,-33000],[8,"internal","","",false,true,33000],[8,"outside","","",false,false,-64000],[8,"unknown","","",false,false,-24500],[8,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,false,-9500],[9,"capital","","",false,false,-40000],[9,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[9,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-34900],[9,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-11100],[9,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-8000],[9,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[9,"income","\u041f\u0440\u0435\u043f\u043e\u0434\u0430\u0432\u0430\u043d\u0438\u0435","\u041a\u0443\u0440\u0441 \u043f\u043e \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044e",false,true,95000],[9,"internal","","",false,false,-33000],[9,"internal","","",false,true,33000],[9,"tax","\u041d\u0430\u043b\u043e\u0433 \u0441 \u0433\u043e\u043d\u043e\u0440\u0430\u0440\u043e\u0432","",false,false,-28000],[9,"work","\u0410\u0440\u0435\u043d\u0434\u0430 \u0441\u0442\u0443\u0434\u0438\u0438","\u041a\u0443\u0440\u0441 \u043f\u043e \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044e",false,false,-21500],[10,"capital","","",false,false,-40000],[10,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[10,"expense","\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430","",false,false,-127000],[10,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-33000],[10,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-13300],[10,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-4000],[10,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[10,"internal","","",false,false,-33000],[10,"internal","","",false,true,33000],[11,"capital","","",false,false,-40000],[11,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[11,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-38800],[11,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-11700],[11,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6500],[11,"income","\u0413\u043e\u043d\u043e\u0440\u0430\u0440\u044b \u0437\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,true,67000],[11,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[11,"income","\u041f\u0440\u0435\u043c\u0438\u044f","",false,true,69000],[11,"internal","","",false,false,-33000],[11,"internal","","",false,true,33000],[11,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,false,-9500]],"verified":true,"positions":[[510000,13000],[1125800,15100]],"months":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"],"daily":[[0,1,"ok",0,0,0,0,0,0],[0,2,"ok",0,0,0,0,0,0],[0,3,"ok",0,0,0,0,0,0],[0,4,"ok",6494,0,0,0,270000,0],[0,5,"ok",96000,0,0,0,0,0],[0,6,"ok",0,0,0,0,0,0],[0,7,"ok",0,0,0,0,0,0],[0,8,"ok",0,0,0,0,0,0],[0,9,"ok",2022,0,0,0,0,0],[0,10,"ok",5646,0,0,0,0,0],[0,11,"ok",7246,0,0,0,0,0],[0,12,"ok",2886,0,0,0,0,0],[0,13,"ok",0,0,0,0,0,0],[0,14,"ok",0,0,0,0,0,0],[0,15,"ok",0,0,0,0,0,0],[0,16,"ok",1419,0,0,0,0,0],[0,17,"ok",4912,0,0,0,0,0],[0,18,"ok",2780,0,0,0,0,0],[0,19,"ok",0,0,0,0,0,0],[0,20,"ok",0,0,0,0,0,0],[0,21,"ok",933,0,0,0,0,0],[0,22,"ok",655,0,0,0,0,0],[0,23,"ok",0,0,0,0,0,0],[0,24,"ok",0,0,0,0,0,0],[0,25,"ok",3168,0,0,0,0,0],[0,26,"ok",0,0,0,0,0,0],[0,27,"ok",2075,0,0,0,0,0],[0,28,"ok",700,0,0,0,0,0],[0,29,"ok",2178,0,0,0,0,0],[0,30,"ok",4334,0,0,0,0,0],[0,31,"ok",5352,0,0,0,0,0],[1,1,"ok",2978,0,0,0,0,0],[1,2,"ok",2061,0,0,0,0,0],[1,3,"ok",1011,0,0,0,0,0],[1,4,"ok",590,0,0,0,270000,0],[1,5,"ok",96000,0,0,0,0,0],[1,6,"ok",2783,0,0,0,0,0],[1,7,"ok",2529,0,0,0,0,0],[1,8,"ok",4813,0,0,0,0,0],[1,9,"ok",0,0,0,0,0,0],[1,10,"ok",0,0,0,0,0,0],[1,11,"ok",2549,0,0,0,0,0],[1,12,"ok",1079,0,0,0,0,0],[1,13,"ok",1122,0,0,0,0,0],[1,14,"ok",5274,0,0,0,80000,0],[1,15,"ok",0,0,0,0,0,0],[1,16,"ok",0,0,0,0,0,0],[1,17,"ok",1349,0,0,0,0,0],[1,18,"ok",0,0,0,0,0,0],[1,19,"ok",0,0,0,0,0,0],[1,20,"ok",389,0,0,0,0,0],[1,21,"ok",2989,0,0,0,0,0],[1,22,"ok",7024,0,0,0,0,0],[1,23,"ok",1649,0,0,0,0,0],[1,24,"ok",2191,0,0,0,0,0],[1,25,"ok",2360,0,0,0,0,0],[1,26,"ok",0,0,0,0,0,0],[1,27,"ok",1753,0,0,0,0,0],[1,28,"ok",5807,0,0,0,0,0],[2,1,"ok",5932,0,0,0,0,0],[2,2,"ok",0,0,0,0,0,0],[2,3,"ok",0,0,0,0,0,0],[2,4,"ok",0,0,0,0,270000,0],[2,5,"ok",96000,0,0,0,0,0],[2,6,"ok",1147,0,0,0,0,0],[2,7,"ok",4264,0,0,0,0,0],[2,8,"ok",7693,0,0,0,0,0],[2,9,"ok",0,0,0,0,0,0],[2,10,"ok",596,0,0,0,0,0],[2,11,"ok",2632,0,0,0,0,0],[2,12,"ok",215505,0,0,0,0,0],[2,13,"ok",2406,0,0,0,0,0],[2,14,"ok",0,0,0,0,0,0],[2,15,"ok",5794,0,0,0,0,0],[2,16,"ok",0,0,0,0,0,0],[2,17,"ok",980,0,0,0,0,0],[2,18,"ok",0,0,0,0,0,0],[2,19,"ok",1322,0,0,0,0,0],[2,20,"ok",2064,0,0,0,0,0],[2,21,"ok",5924,0,0,0,0,0],[2,22,"ok",8031,0,0,0,0,0],[2,23,"ok",0,0,0,0,0,0],[2,24,"ok",0,0,0,0,0,0],[2,25,"ok",0,0,0,0,0,0],[2,26,"ok",0,0,0,0,0,0],[2,27,"ok",0,0,0,0,0,0],[2,28,"ok",6652,0,0,0,0,0],[2,29,"ok",0,0,0,0,0,0],[2,30,"ok",2406,0,0,0,0,0],[2,31,"ok",1152,0,0,0,0,0],[3,1,"ok",0,0,0,0,0,0],[3,2,"ok",2454,0,0,0,0,0],[3,3,"ok",0,0,0,0,0,0],[3,4,"ok",6962,0,0,0,270000,0],[3,5,"ok",96507,0,0,0,0,0],[3,6,"ok",327,0,0,0,0,0],[3,7,"ok",1473,0,0,0,0,0],[3,8,"ok",0,0,0,0,0,0],[3,9,"ok",0,0,0,0,95000,0],[3,10,"ok",1602,0,0,0,0,0],[3,11,"ok",4004,0,0,0,0,0],[3,12,"ok",4004,0,0,0,0,0],[3,13,"ok",0,0,0,0,0,0],[3,14,"ok",0,0,0,0,0,0],[3,15,"ok",0,0,0,0,0,0],[3,16,"ok",5633,0,0,0,0,0],[3,17,"ok",6260,0,0,0,0,0],[3,18,"ok",1184,0,0,0,0,0],[3,19,"ok",846,0,0,0,0,0],[3,20,"ok",0,0,0,0,0,0],[3,21,"ok",0,0,0,0,0,0],[3,22,"ok",934,0,0,0,0,0],[3,23,"ok",0,0,0,0,0,0],[3,24,"ok",4712,0,0,0,0,0],[3,25,"ok",2114,0,0,0,0,0],[3,26,"ok",5175,0,0,0,0,0],[3,27,"ok",2709,0,0,0,0,0],[3,28,"ok",0,0,0,0,0,0],[3,29,"ok",0,0,0,0,0,0],[3,30,"ok",0,0,0,0,0,0],[4,1,"ok",0,0,0,0,0,0],[4,2,"ok",4391,0,0,0,0,0],[4,3,"ok",11550,0,0,0,0,0],[4,4,"ok",0,0,0,0,270000,0],[4,5,"ok",96359,0,0,0,0,0],[4,6,"ok",0,0,0,0,0,0],[4,7,"ok",0,0,0,0,0,0],[4,8,"ok",358,0,0,0,0,0],[4,9,"ok",2599,0,0,0,0,0],[4,10,"ok",2386,0,0,0,0,0],[4,11,"ok",0,0,0,0,0,0],[4,12,"ok",0,0,0,0,0,0],[4,13,"ok",1296,0,0,0,0,0],[4,14,"ok",0,0,0,0,110000,0],[4,15,"ok",0,0,0,0,0,0],[4,16,"ok",0,0,0,0,0,0],[4,17,"ok",3585,0,0,0,0,0],[4,18,"ok",0,0,0,0,0,0],[4,19,"ok",1614,0,0,0,0,0],[4,20,"ok",537,0,0,0,0,0],[4,21,"ok",0,0,0,0,0,0],[4,22,"ok",10298,0,0,0,0,0],[4,23,"ok",3137,0,0,0,0,0],[4,24,"ok",6322,0,0,0,0,0],[4,25,"ok",1702,0,0,0,0,0],[4,26,"ok",0,0,0,0,0,0],[4,27,"ok",0,0,0,0,0,0],[4,28,"ok",2266,0,0,0,0,0],[4,29,"ok",0,0,0,0,0,0],[4,30,"ok",0,0,0,0,0,0],[4,31,"ok",2600,0,0,0,0,0],[5,1,"ok",0,0,0,0,0,0],[5,2,"ok",0,0,0,0,0,0],[5,3,"ok",2700,0,0,0,0,0],[5,4,"ok",259,0,0,0,270000,0],[5,5,"ok",98366,0,0,0,0,0],[5,6,"ok",7860,0,0,0,0,0],[5,7,"ok",1862,0,0,0,0,0],[5,8,"ok",0,0,0,0,0,0],[5,9,"ok",0,0,0,0,0,0],[5,10,"ok",0,0,0,0,0,0],[5,11,"ok",415,0,0,0,0,0],[5,12,"ok",3084,0,0,0,0,0],[5,13,"ok",623,0,0,0,0,0],[5,14,"ok",4893,0,0,0,0,0],[5,15,"ok",1382,0,0,0,0,0],[5,16,"ok",0,0,0,0,0,0],[5,17,"ok",0,0,0,0,0,0],[5,18,"ok",0,0,0,0,0,0],[5,19,"ok",0,0,0,0,0,0],[5,20,"ok",5609,0,0,0,0,0],[5,21,"ok",7115,0,0,0,0,0],[5,22,"ok",0,0,0,0,0,0],[5,23,"ok",170659,0,0,0,0,0],[5,24,"ok",2021,0,0,0,0,0],[5,25,"ok",519,0,0,0,0,0],[5,26,"ok",1402,0,0,0,0,0],[5,27,"ok",2515,0,32000,0,0,0],[5,28,"ok",466,0,0,0,0,0],[5,29,"ok",0,0,0,0,0,0],[5,30,"ok",1350,0,0,0,0,0],[6,1,"ok",3178,0,0,0,0,0],[6,2,"ok",0,0,0,0,0,0],[6,3,"ok",3890,0,0,0,0,0],[6,4,"ok",2313,0,0,0,270000,0],[6,5,"ok",104407,0,0,0,0,0],[6,6,"ok",847,0,0,0,0,0],[6,7,"ok",2877,0,0,0,0,0],[6,8,"ok",248,0,0,0,0,0],[6,9,"ok",2330,0,0,0,0,0],[6,10,"ok",0,0,0,0,0,0],[6,11,"ok",0,0,0,0,0,0],[6,12,"ok",4026,0,0,0,0,0],[6,13,"ok",0,0,0,0,0,0],[6,14,"ok",303,0,0,0,0,0],[6,15,"ok",110,0,0,0,0,0],[6,16,"ok",165,0,0,0,0,0],[6,17,"ok",721,0,0,0,0,0],[6,18,"ok",5614,0,0,0,0,0],[6,19,"ok",2861,0,0,0,0,0],[6,20,"ok",275,0,0,0,0,0],[6,21,"ok",0,0,0,0,0,0],[6,22,"ok",165,199000,0,0,0,0],[6,23,"ok",2144,0,0,0,0,0],[6,24,"ok",826,0,0,0,0,0],[6,25,"ok",5084,0,0,0,0,0],[6,26,"ok",2593,0,0,0,0,0],[6,27,"ok",550,0,0,0,0,0],[6,28,"ok",605,0,0,0,0,0],[6,29,"ok",661,0,0,0,0,0],[6,30,"ok",3179,0,0,0,0,0],[6,31,"ok",1128,0,0,0,0,0],[7,1,"ok",4462,0,0,0,0,0],[7,2,"ok",4463,0,0,0,0,0],[7,3,"ok",833,0,0,0,0,0],[7,4,"ok",0,0,0,0,270000,0],[7,5,"ok",96000,0,0,0,0,0],[7,6,"ok",0,0,0,0,0,0],[7,7,"ok",2767,0,0,0,0,0],[7,8,"ok",3528,0,0,0,0,0],[7,9,"ok",0,0,0,0,0,0],[7,10,"ok",1928,0,0,0,0,0],[7,11,"ok",507,0,0,0,0,0],[7,12,"ok",0,0,0,0,0,0],[7,13,"ok",1730,0,0,0,0,0],[7,14,"ok",2749,0,0,0,0,0],[7,15,"ok",0,0,0,0,0,0],[7,16,"ok",0,0,0,0,0,0],[7,17,"ok",2536,0,0,0,0,0],[7,18,"ok",92000,0,0,0,0,0],[7,19,"ok",2452,0,0,0,0,0],[7,20,"ok",0,0,0,0,0,0],[7,21,"ok",2430,0,0,0,0,0],[7,22,"ok",4811,0,0,0,0,0],[7,23,"ok",5173,0,0,0,0,0],[7,24,"ok",1153,0,0,0,0,0],[7,25,"ok",2434,0,0,0,0,0],[7,26,"ok",0,0,0,0,0,0],[7,27,"ok",326,0,0,0,0,0],[7,28,"ok",3005,0,0,0,0,0],[7,29,"ok",1346,0,0,0,0,0],[7,30,"ok",3567,0,0,0,0,0],[7,31,"ok",0,0,0,0,0,0],[8,1,"ok",715,0,0,0,0,0],[8,2,"ok",0,0,0,0,0,0],[8,3,"ok",597,0,0,0,0,0],[8,4,"ok",3568,0,0,0,270000,0],[8,5,"ok",96000,0,0,0,0,0],[8,6,"ok",6348,0,0,0,0,0],[8,7,"ok",0,0,0,0,0,0],[8,8,"ok",698,0,0,0,0,0],[8,9,"ok",0,0,0,0,0,0],[8,10,"ok",954,0,0,0,0,0],[8,11,"ok",349,0,0,0,0,0],[8,12,"ok",1360,0,0,0,0,0],[8,13,"ok",3994,0,0,0,0,0],[8,14,"ok",2029,0,0,0,135000,0],[8,15,"ok",0,0,0,0,0,0],[8,16,"ok",2806,0,0,0,0,0],[8,17,"ok",0,0,0,0,0,0],[8,18,"ok",3698,0,0,0,0,0],[8,19,"ok",5608,0,0,0,0,0],[8,20,"ok",6337,0,0,0,0,0],[8,21,"ok",1360,0,0,0,0,0],[8,22,"ok",4785,0,0,0,0,0],[8,23,"ok",1446,0,0,0,0,0],[8,24,"ok",3091,0,0,0,0,0],[8,25,"ok",5211,0,0,0,0,0],[8,26,"ok",0,0,0,0,0,0],[8,27,"ok",7646,0,0,0,0,0],[8,28,"ok",0,0,0,0,0,0],[8,29,"ok",0,0,0,0,0,0],[8,30,"ok",0,0,0,0,0,0],[9,1,"ok",2857,0,0,0,0,0],[9,2,"ok",3322,0,0,0,0,0],[9,3,"ok",4404,0,0,0,0,0],[9,4,"ok",8252,0,0,0,270000,0],[9,5,"ok",96000,0,0,0,0,0],[9,6,"ok",0,0,0,0,0,0],[9,7,"ok",2956,0,0,0,0,0],[9,8,"ok",0,0,0,0,0,0],[9,9,"ok",0,0,0,0,95000,0],[9,10,"ok",404,0,0,0,0,0],[9,11,"ok",0,0,0,0,0,0],[9,12,"ok",1034,0,0,0,0,0],[9,13,"ok",871,0,0,0,0,0],[9,14,"ok",0,0,0,0,0,0],[9,15,"ok",0,0,0,0,0,0],[9,16,"ok",2422,0,0,0,0,0],[9,17,"ok",0,0,0,0,0,0],[9,18,"ok",4206,0,0,0,0,0],[9,19,"ok",605,0,0,0,0,0],[9,20,"ok",3297,0,0,0,0,0],[9,21,"ok",2422,0,0,0,0,0],[9,22,"ok",653,0,0,0,0,0],[9,23,"ok",1413,0,0,0,0,0],[9,24,"ok",5797,0,0,0,0,0],[9,25,"ok",0,0,0,0,0,0],[9,26,"ok",0,0,0,0,0,0],[9,27,"ok",3183,0,0,0,0,0],[9,28,"ok",2878,0,0,0,0,0],[9,29,"ok",0,0,0,0,0,0],[9,30,"ok",1772,0,0,0,0,0],[9,31,"ok",1252,0,0,0,0,0],[10,1,"ok",4466,0,0,0,0,0],[10,2,"ok",2007,0,0,0,0,0],[10,3,"ok",0,0,0,0,0,0],[10,4,"ok",0,0,0,0,270000,0],[10,5,"ok",98873,0,0,0,0,0],[10,6,"ok",0,0,0,0,0,0],[10,7,"ok",0,0,0,0,0,0],[10,8,"ok",1380,0,0,0,0,0],[10,9,"ok",283,0,0,0,0,0],[10,10,"ok",128445,0,0,0,0,0],[10,11,"ok",0,0,0,0,0,0],[10,12,"ok",708,0,0,0,0,0],[10,13,"ok",1665,0,0,0,0,0],[10,14,"ok",0,0,0,0,0,0],[10,15,"ok",5176,0,0,0,0,0],[10,16,"ok",0,0,0,0,0,0],[10,17,"ok",0,0,0,0,0,0],[10,18,"ok",1714,0,0,0,0,0],[10,19,"ok",0,0,0,0,0,0],[10,20,"ok",2132,0,0,0,0,0],[10,21,"ok",5832,0,0,0,0,0],[10,22,"ok",3986,0,0,0,0,0],[10,23,"ok",1829,0,0,0,0,0],[10,24,"ok",0,0,0,0,0,0],[10,25,"ok",2503,0,0,0,0,0],[10,26,"ok",0,0,0,0,0,0],[10,27,"ok",673,0,0,0,0,0],[10,28,"ok",6277,0,0,0,0,0],[10,29,"ok",5351,0,0,0,0,0],[10,30,"ok",0,0,0,0,0,0],[11,1,"ok",415,0,0,0,0,0],[11,2,"ok",599,0,0,0,0,0],[11,3,"ok",0,0,0,0,0,0],[11,4,"ok",1745,0,0,0,270000,0],[11,5,"ok",101870,0,0,0,0,0],[11,6,"ok",5785,0,0,0,0,0],[11,7,"ok",0,0,0,0,0,0],[11,8,"ok",643,0,0,0,0,0],[11,9,"ok",0,0,0,0,0,0],[11,10,"ok",685,0,0,0,0,0],[11,11,"ok",0,0,0,0,0,0],[11,12,"ok",2721,0,0,0,0,0],[11,13,"ok",5008,0,0,0,0,0],[11,14,"ok",0,0,0,0,67000,0],[11,15,"ok",0,0,0,0,0,0],[11,16,"ok",2144,0,0,0,0,0],[11,17,"ok",2632,0,0,0,0,0],[11,18,"ok",6079,0,0,0,0,0],[11,19,"ok",5084,0,0,0,0,0],[11,20,"ok",3855,0,0,0,0,0],[11,21,"ok",474,0,0,0,69000,0],[11,22,"ok",1131,0,0,0,0,0],[11,23,"ok",0,0,0,0,0,0],[11,24,"ok",428,0,0,0,0,0],[11,25,"ok",857,0,0,0,0,0],[11,26,"ok",0,0,0,0,0,0],[11,27,"ok",4763,0,0,0,0,0],[11,28,"ok",2570,0,0,0,0,0],[11,29,"ok",942,0,0,0,0,0],[11,30,"ok",0,0,0,0,0,0],[11,31,"ok",2570,0,0,0,0,0]],"net":613700,"editorial":{"headline":"\u041f\u043e\u043b\u043e\u0432\u0438\u043d\u0430 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432 \u043f\u0440\u0438\u0448\u043b\u0430\u0441\u044c \u043d\u0430 \u0434\u0435\u0441\u044f\u0442\u044c \u0434\u043d\u0435\u0439","deck":"\u0412 \u0448\u0435\u0441\u0442\u044c \u0438\u0437 \u044d\u0442\u0438\u0445 \u0434\u043d\u0435\u0439 \u043f\u043b\u0430\u0442\u0438\u043b\u0438 \u0437\u0430 \u043a\u0432\u0430\u0440\u0442\u0438\u0440\u0443, \u0432 \u0442\u0440\u0438 \u043f\u043e\u043a\u0443\u043f\u0430\u043b\u0438 \u0432\u0435\u0449\u0438 \u0434\u043b\u044f \u0434\u043e\u043c\u0430, \u0432 \u043e\u0434\u0438\u043d \u043e\u043f\u043b\u0430\u0447\u0438\u0432\u0430\u043b\u0438 \u043f\u043e\u0435\u0437\u0434\u043a\u0443. \u041d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u0438\u044e\u043b\u044c\u0441\u043a\u043e\u0433\u043e \u043f\u043b\u0430\u0442\u0435\u0436\u0430 \u043d\u0430 1 990 \u20ac \u043f\u043e\u043a\u0430 \u043f\u043e\u0434 \u0432\u043e\u043f\u0440\u043e\u0441\u043e\u043c.","notes":["\u041f\u043e\u043a\u0443\u043f\u043a\u0438 \u0434\u043b\u044f \u0434\u043e\u043c\u0430 \u043f\u0440\u0438\u0448\u043b\u0438\u0441\u044c \u043d\u0430 \u043c\u0430\u0440\u0442, \u0438\u044e\u043b\u044c \u0438 \u043d\u043e\u044f\u0431\u0440\u044c. \u0412 \u043a\u0430\u0436\u0434\u043e\u043c \u0438\u0437 \u044d\u0442\u0438\u0445 \u043c\u0435\u0441\u044f\u0446\u0435\u0432 \u0440\u0430\u0441\u0445\u043e\u0434\u044b \u043f\u0440\u0435\u0432\u044b\u0441\u0438\u043b\u0438 \u0434\u043e\u0445\u043e\u0434. \u0418\u044e\u043b\u044c\u0441\u043a\u0438\u0439 \u043f\u043b\u0430\u0442\u0451\u0436 \u0443\u0447\u0442\u0451\u043d \u043f\u0440\u0435\u0434\u043f\u043e\u043b\u043e\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e.","\u041d\u0430 \u043f\u043e\u043a\u0443\u043f\u043a\u0443 \u0430\u043a\u0442\u0438\u0432\u043e\u0432 \u0443\u0445\u043e\u0434\u0438\u043b\u043e \u043f\u043e 400 \u20ac \u0432 \u043c\u0435\u0441\u044f\u0446. \u0421\u043a\u043e\u043b\u044c\u043a\u043e \u044d\u0442\u0438 \u0430\u043a\u0442\u0438\u0432\u044b \u0441\u0442\u043e\u0438\u043b\u0438 \u0432 \u043a\u043e\u043d\u0446\u0435 \u0433\u043e\u0434\u0430, \u043f\u043e \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u043c \u043d\u0435 \u0432\u0438\u0434\u043d\u043e.","\u0412 \u0441\u0435\u043d\u0442\u044f\u0431\u0440\u0435 640 \u20ac \u0443\u0448\u043b\u0438 \u043d\u0430 \u0434\u0440\u0443\u0433\u043e\u0439 \u0441\u0432\u043e\u0439 \u0441\u0447\u0451\u0442. \u041d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u0435\u0449\u0451 \u043e\u0434\u043d\u043e\u0433\u043e \u043f\u043b\u0430\u0442\u0435\u0436\u0430 \u043d\u0430 245 \u20ac \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e."],"lead":"spending","cover":"calendar","emphasis":"\u0434\u0435\u0441\u044f\u0442\u044c \u0434\u043d\u0435\u0439","focus":["\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430","\u041f\u043e\u0435\u0437\u0434\u043a\u0438"],"annotation":{"month":7,"text":"\u0418\u044e\u043b\u044c \u00b7 \u0432\u043e\u0437\u043c\u043e\u0436\u043d\u043e, 1 990 \u20ac \u0437\u0430 \u043c\u0435\u0431\u0435\u043b\u044c"},"chapters":{"spending":{"title":"\u0414\u043e\u043c \u043e\u0431\u043e\u0448\u0451\u043b\u0441\u044f \u0434\u043e\u0440\u043e\u0436\u0435 \u0434\u0432\u0443\u0445 \u043f\u043e\u0435\u0437\u0434\u043e\u043a","body":"\u0414\u0430\u0436\u0435 \u0431\u0435\u0437 \u0441\u043f\u043e\u0440\u043d\u043e\u0439 \u043f\u043e\u043a\u0443\u043f\u043a\u0438 \u0432 \u0438\u044e\u043b\u0435 \u043d\u0430 \u043e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430 \u0443\u0448\u043b\u043e 3 370 \u20ac. \u041f\u043e\u0435\u0437\u0434\u043a\u0438 \u043f\u043e\u0441\u043b\u0435 \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u0430 \u0441\u0442\u043e\u0438\u043b\u0438 2 280 \u20ac. \u0410\u0440\u0435\u043d\u0434\u0430 \u0443\u0447\u0442\u0435\u043d\u0430 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e, \u043f\u043e 960 \u20ac \u0432 \u043c\u0435\u0441\u044f\u0446."},"earnings":{"title":"\u041e\u043a\u043b\u0430\u0434 \u043e\u0431\u0435\u0441\u043f\u0435\u0447\u0438\u043b 83% \u0434\u043e\u0445\u043e\u0434\u0430","body":"\u041a\u0430\u0436\u0434\u044b\u0439 \u043c\u0435\u0441\u044f\u0446 \u043f\u0440\u0438\u0445\u043e\u0434\u0438\u043b\u043e \u043f\u043e 2 700 \u20ac. \u0412 \u0448\u0435\u0441\u0442\u0438 \u043c\u0435\u0441\u044f\u0446\u0430\u0445 \u043a \u043e\u043a\u043b\u0430\u0434\u0443 \u0434\u043e\u0431\u0430\u0432\u043b\u044f\u043b\u0438\u0441\u044c \u0433\u043e\u043d\u043e\u0440\u0430\u0440\u044b. \u0412 \u0434\u0435\u043a\u0430\u0431\u0440\u0435 \u043e\u0434\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e \u043f\u0440\u0438\u0448\u043b\u0438 \u043e\u043f\u043b\u0430\u0442\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u0430 \u0438 \u043f\u0440\u0435\u043c\u0438\u044f."},"projects":{"title":"\u041f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044c \u043f\u0440\u0438\u043d\u0451\u0441 \u043d\u0430 2 070 \u20ac \u0431\u043e\u043b\u044c\u0448\u0435, \u0447\u0435\u043c \u043a\u0443\u0440\u0441","body":"\u041f\u043e\u0441\u043b\u0435 \u043e\u043f\u043b\u0430\u0442\u044b \u0440\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u044b \u043e\u0442 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u0430 \u043e\u0441\u0442\u0430\u043b\u043e\u0441\u044c 3 540 \u20ac. \u041e\u0442 \u043f\u0440\u0435\u043f\u043e\u0434\u0430\u0432\u0430\u043d\u0438\u044f \u0437\u0430 \u0432\u044b\u0447\u0435\u0442\u043e\u043c \u0430\u0440\u0435\u043d\u0434\u044b \u0441\u0442\u0443\u0434\u0438\u0438 \u043e\u0441\u0442\u0430\u043b\u043e\u0441\u044c 1 470 \u20ac. \u0427\u0430\u0441\u043e\u0432 \u0440\u0430\u0431\u043e\u0442\u044b \u0432 \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u0445 \u043d\u0435\u0442."},"balance":{"title":"\u041f\u043e\u0447\u0435\u043c\u0443 \u043d\u0430 \u0441\u0447\u0435\u0442\u0430\u0445 \u043f\u0440\u0438\u0431\u0430\u0432\u0438\u043b\u043e\u0441\u044c \u0442\u043e\u043b\u044c\u043a\u043e 6 137 \u20ac","body":"\u041f\u043e\u0441\u043b\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432 \u0438 \u043d\u0430\u043b\u043e\u0433\u043e\u0432 \u043e\u0441\u0442\u0430\u0432\u0430\u043b\u043e\u0441\u044c 11 822 \u20ac. \u0418\u0437 \u043d\u0438\u0445 4 800 \u20ac \u0443\u0448\u043b\u0438 \u043d\u0430 \u043f\u043e\u043a\u0443\u043f\u043a\u0443 \u0430\u043a\u0442\u0438\u0432\u043e\u0432. \u0420\u0430\u0437\u043d\u0438\u0446\u0443 \u0432 885 \u20ac \u043e\u0431\u044a\u044f\u0441\u043d\u044f\u044e\u0442 \u0434\u0432\u0430 \u0441\u0435\u043d\u0442\u044f\u0431\u0440\u044c\u0441\u043a\u0438\u0445 \u0441\u043f\u0438\u0441\u0430\u043d\u0438\u044f."}}}}],"locale":"ru-RU","text":{"name":"\u0413\u043e\u0434 \u0432 \u0434\u0435\u043d\u044c\u0433\u0430\u0445","personal":"\u041b\u0438\u0447\u043d\u044b\u0435 \u0444\u0438\u043d\u0430\u043d\u0441\u044b","household":"\u0421\u0435\u043c\u0435\u0439\u043d\u044b\u0439 \u0431\u044e\u0434\u0436\u0435\u0442","combined":"\u041b\u0438\u0447\u043d\u044b\u0435 \u0444\u0438\u043d\u0430\u043d\u0441\u044b \u0438 \u0431\u0438\u0437\u043d\u0435\u0441","demo":"\u0412\u044b\u043c\u044b\u0448\u043b\u0435\u043d\u043d\u044b\u0439 \u043f\u0440\u0438\u043c\u0435\u0440","print":"\u041f\u0435\u0447\u0430\u0442\u044c","year":"\u0412\u0435\u0441\u044c \u0433\u043e\u0434","period":"\u041f\u0435\u0440\u0438\u043e\u0434","seen":"\u0412\u0441\u0435 \u0432\u044b\u043f\u0438\u0441\u043a\u0438","currency":"\u0412\u0430\u043b\u044e\u0442\u0430","strict":"\u0411\u0435\u0437 \u043e\u0446\u0435\u043d\u043e\u043a","included":"\u0421 \u043e\u0446\u0435\u043d\u043a\u0430\u043c\u0438","quarter":"\u041a\u0432\u0430\u0440\u0442\u0430\u043b {q}","overview":"\u0413\u043b\u0430\u0432\u043d\u043e\u0435","earnings":"\u0414\u043e\u0445\u043e\u0434\u044b","income":"\u0414\u043e\u0445\u043e\u0434","spending":"\u0420\u0430\u0441\u0445\u043e\u0434\u044b","expense":"\u041b\u0438\u0447\u043d\u044b\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","familycost":"\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u0441\u0435\u043c\u044c\u0438","projects":"\u041f\u0440\u043e\u0435\u043a\u0442\u044b","balance":"\u0421\u0432\u0435\u0440\u043a\u0430","coverage":"\u041e\u0445\u0432\u0430\u0442 \u0432\u044b\u043f\u0438\u0441\u043e\u043a","work":"\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0440\u0430\u0431\u043e\u0442\u0443","tax":"\u041d\u0430\u043b\u043e\u0433\u0438","internal":"\u041c\u0435\u0436\u0434\u0443 \u0441\u0432\u043e\u0438\u043c\u0438 \u0441\u0447\u0435\u0442\u0430\u043c\u0438","unknown":"\u0411\u0435\u0437 \u043e\u0431\u044a\u044f\u0441\u043d\u0435\u043d\u0438\u044f","outside":"\u0417\u0430 \u0433\u0440\u0430\u043d\u0438\u0446\u0430\u043c\u0438 \u043e\u0431\u0437\u043e\u0440\u0430","capital":"\u0414\u0432\u0438\u0436\u0435\u043d\u0438\u0435 \u043a\u0430\u043f\u0438\u0442\u0430\u043b\u0430","settlement":"\u0420\u0430\u0441\u0447\u0451\u0442\u044b \u0441 \u0434\u0440\u0443\u0433\u0438\u043c\u0438","financing":"\u0417\u0430\u0439\u043c\u044b \u0438 \u043f\u043e\u0433\u0430\u0448\u0435\u043d\u0438\u044f","net":"\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","margin":"\u0414\u043e\u0445\u043e\u0434 \u043c\u0438\u043d\u0443\u0441 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","after":"\u0414\u043e\u0445\u043e\u0434 \u0437\u0430 \u0432\u044b\u0447\u0435\u0442\u043e\u043c \u0440\u0430\u0431\u043e\u0447\u0438\u0445 \u0437\u0430\u0442\u0440\u0430\u0442 \u0438 \u043d\u0430\u043b\u043e\u0433\u043e\u0432","remaining":"\u041f\u043e\u0441\u043b\u0435 \u043f\u0440\u044f\u043c\u044b\u0445 \u0437\u0430\u0442\u0440\u0430\u0442","direct":"\u041f\u0440\u044f\u043c\u044b\u0435 \u0437\u0430\u0442\u0440\u0430\u0442\u044b","source":"\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a","sources":"\u041e\u0442\u043a\u0443\u0434\u0430 \u043f\u0440\u0438\u0448\u043b\u0438 \u0434\u0435\u043d\u044c\u0433\u0438","others":"\u041e\u0441\u0442\u0430\u043b\u044c\u043d\u044b\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","out":"\u0421\u043f\u0438\u0441\u0430\u043d\u0438\u044f","in":"\u041f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f","end":"\u041a\u043e\u043d\u0435\u0446","start":"\u041d\u0430\u0447\u0430\u043b\u043e","cash":"\u0414\u0435\u043d\u044c\u0433\u0438 \u043d\u0430 \u0441\u0447\u0435\u0442\u0430\u0445","debt":"\u0414\u043e\u043b\u0433 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","accounts":"\u0421\u0447\u0435\u0442\u0430","count":"\u041e\u043f\u0435\u0440\u0430\u0446\u0438\u0438","before":"\u0414\u043e \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u043e\u0432","returns":"\u0412\u043e\u0437\u0432\u0440\u0430\u0442\u044b","subtotal":"\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442","note":"\u0427\u0442\u043e \u0432\u0430\u0436\u043d\u043e \u0443\u0447\u0435\u0441\u0442\u044c","missing":"\u041d\u0435\u0442 \u0432\u044b\u043f\u0438\u0441\u043a\u0438","partial":"\u0427\u0430\u0441\u0442\u044c \u0434\u0430\u043d\u043d\u044b\u0445","checked":"\u041e\u0441\u0442\u0430\u0442\u043a\u0438 \u0441\u043e\u0448\u043b\u0438\u0441\u044c","unchecked":"\u0421\u0432\u0435\u0440\u043a\u0430 \u043e\u0441\u0442\u0430\u0442\u043a\u043e\u0432 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430","coverageKey":"\u2713 \u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0435 \u0434\u043d\u0438 \u043e\u0445\u0432\u0430\u0447\u0435\u043d\u044b   * \u0447\u0430\u0441\u0442\u044c \u043f\u0435\u0440\u0438\u043e\u0434\u0430   \u00d7 \u043d\u0435\u0442 \u0432\u044b\u043f\u0438\u0441\u043a\u0438   \u00b7 \u0441\u0447\u0451\u0442 \u043d\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u043e\u0432\u0430\u043b","noData":"\u0417\u0430 \u044d\u0442\u043e\u0442 \u043f\u0435\u0440\u0438\u043e\u0434 \u0432\u044b\u043f\u0438\u0441\u043e\u043a \u043d\u0435\u0442","zero":"\u041f\u043e \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u043c \u0437\u0430 \u044d\u0442\u043e\u0442 \u043f\u0435\u0440\u0438\u043e\u0434 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0439 \u043d\u0435\u0442","partialNote":"\u041f\u043e\u043a\u0430\u0437\u0430\u043d\u0430 \u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430\u044f \u0447\u0430\u0441\u0442\u044c \u043f\u0435\u0440\u0438\u043e\u0434\u0430. \u041f\u0440\u043e\u0431\u0435\u043b\u044b \u0432 \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u0445 \u043d\u0435 \u0440\u0430\u0432\u043d\u044b \u043d\u0443\u043b\u044e.","sumTitle":"\u041f\u043e \u0441\u0447\u0435\u0442\u0430\u043c \u0437\u0430 \u043f\u0435\u0440\u0438\u043e\u0434 {n}","squeeze":"\u0412 {n} \u0438\u0437 {total} \u043f\u043e\u043b\u043d\u044b\u0445 \u043c\u0435\u0441\u044f\u0446\u0435\u0432 \u0434\u043e\u0445\u043e\u0434 \u043d\u0435 \u043f\u043e\u043a\u0440\u044b\u043b \u0440\u0430\u0441\u0445\u043e\u0434\u044b","noIncome":"\u0412 \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u0445 \u043d\u0435\u0442 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d\u043d\u043e\u0433\u043e \u0434\u043e\u0445\u043e\u0434\u0430","openTitle":"\u041d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u0441\u043f\u0438\u0441\u0430\u043d\u0438\u0439 \u043d\u0430 {n} \u043e\u0441\u0442\u0430\u0451\u0442\u0441\u044f \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u044b\u043c","gapTitle":"\u041f\u043e\u043b\u043d\u044b\u0445 \u043c\u0435\u0441\u044f\u0446\u0435\u0432 \u0432 \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u0445 \u0432\u0441\u0435\u0433\u043e {n} \u0438\u0437 {total}","central":"\u041d\u0430 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a \u00ab{name}\u00bb \u043f\u0440\u0438\u0448\u043b\u043e\u0441\u044c {n} \u0434\u043e\u0445\u043e\u0434\u0430","topSpend":"\u0411\u043e\u043b\u044c\u0448\u0435 \u0432\u0441\u0435\u0433\u043e \u0443\u0448\u043b\u043e \u043d\u0430 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044e \u00ab{name}\u00bb","best":"\u0411\u043e\u043b\u044c\u0448\u0435 \u0432\u0441\u0435\u0433\u043e \u043f\u043e\u0441\u043b\u0435 \u043f\u0440\u044f\u043c\u044b\u0445 \u0437\u0430\u0442\u0440\u0430\u0442 \u043f\u0440\u0438\u043d\u0451\u0441 \u043f\u0440\u043e\u0435\u043a\u0442 \u00ab{name}\u00bb","known":"\u041f\u043e \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u043c \u0434\u043e\u0445\u043e\u0434 \u0441\u043e\u0441\u0442\u0430\u0432\u0438\u043b {inc}. \u041f\u043e\u0441\u043b\u0435 \u0432\u0441\u0435\u0445 \u0443\u0447\u0442\u0451\u043d\u043d\u044b\u0445 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432 \u043e\u0441\u0442\u0430\u043b\u043e\u0441\u044c {net}.","difference":"\u0420\u0430\u0437\u043d\u0438\u0446\u0430 \u043c\u0435\u0436\u0434\u0443 \u0434\u043e\u0445\u043e\u0434\u043e\u043c \u0438 \u0432\u0441\u0435\u043c\u0438 \u0443\u0447\u0442\u0451\u043d\u043d\u044b\u043c\u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u0430\u043c\u0438 \u0441\u043e\u0441\u0442\u0430\u0432\u0438\u043b\u0430 {net}. \u041d\u0430 \u043f\u0440\u043e\u0447\u0438\u0435 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u044f \u043f\u0440\u0438\u0448\u043b\u043e\u0441\u044c {other}.","flowNote":"\u0417\u0434\u0435\u0441\u044c \u0443\u0447\u0442\u0435\u043d\u044b \u0432\u0441\u0435 \u043f\u0440\u043e\u0432\u043e\u0434\u043a\u0438 \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0445 \u0441\u0447\u0435\u0442\u043e\u0432. \u041f\u0435\u0440\u0435\u0432\u043e\u0434\u044b \u0437\u0430 \u043f\u0440\u0435\u0434\u0435\u043b\u044b \u043e\u0431\u0437\u043e\u0440\u0430 \u0438 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0435 \u0434\u043e\u043b\u0433\u0430 \u043c\u043e\u0433\u0443\u0442 \u0437\u0430\u043c\u0435\u0442\u043d\u043e \u043c\u0435\u043d\u044f\u0442\u044c \u0438\u0442\u043e\u0433.","chartSpend":"\u041b\u0438\u0447\u043d\u044b\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u044b \u043f\u043e \u043c\u0435\u0441\u044f\u0446\u0430\u043c","chartEarn":"\u041a\u0430\u043a \u0441\u043e\u043e\u0442\u043d\u043e\u0441\u0438\u043b\u0438\u0441\u044c \u0434\u043e\u0445\u043e\u0434 \u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","chartMargin":"\u0427\u0442\u043e \u043e\u0441\u0442\u0430\u0432\u0430\u043b\u043e\u0441\u044c \u043a \u043a\u043e\u043d\u0446\u0443 \u043c\u0435\u0441\u044f\u0446\u0430","chartBalance":"\u041a\u0430\u043a \u043c\u0435\u043d\u044f\u043b\u0441\u044f \u0438\u0442\u043e\u0433 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","chartProjects":"\u041a\u0430\u043a\u0438\u0435 \u043f\u0440\u043e\u0435\u043a\u0442\u044b \u043f\u0440\u0438\u043d\u0435\u0441\u043b\u0438 \u0431\u043e\u043b\u044c\u0448\u0435","month":"\u041c\u0435\u0441\u044f\u0446","fullN":"\u041f\u043e\u043b\u043d\u044b\u0445 \u043c\u0435\u0441\u044f\u0446\u0435\u0432","legend":"\u00d7 \u043d\u0435\u0442 \u0434\u0430\u043d\u043d\u044b\u0445 \u00b7 * \u0447\u0430\u0441\u0442\u044c \u043c\u0435\u0441\u044f\u0446\u0430 \u0438\u043b\u0438 \u0441\u0447\u0435\u0442\u043e\u0432","typical":"\u041c\u0435\u0434\u0438\u0430\u043d\u0430","compare":"\u0421\u0440\u0430\u0432\u043d\u0438\u0442\u044c","inspect":"\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0447\u0438\u0441\u043b\u0430","onMonth":"\u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u043d\u0430 \u043c\u0435\u0441\u044f\u0446, \u0447\u0442\u043e\u0431\u044b \u0443\u0432\u0438\u0434\u0435\u0442\u044c \u0441\u0443\u043c\u043c\u044b.","change":"\u0414\u0438\u043d\u0430\u043c\u0438\u043a\u0430 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0439","shared":"\u041e\u0431\u0449\u0430\u044f \u0448\u043a\u0430\u043b\u0430","own":"\u0421\u0432\u043e\u044f \u0448\u043a\u0430\u043b\u0430","ownNote":"\u0421\u0440\u0430\u0432\u043d\u0438\u0432\u0430\u0439\u0442\u0435 \u0440\u0438\u0442\u043c \u0442\u0440\u0430\u0442. \u0423 \u043a\u0430\u0436\u0434\u043e\u0439 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438 \u0441\u0432\u043e\u0439 \u043c\u0430\u0441\u0448\u0442\u0430\u0431.","sharedNote":"\u0423 \u0432\u0441\u0435\u0445 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0439 \u043e\u0434\u043d\u0430 \u0448\u043a\u0430\u043b\u0430. \u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0432\u0435 \u0434\u043b\u044f \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f.","select":"\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u043e\u0434\u043d\u0443 \u0438\u043b\u0438 \u0434\u0432\u0435 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438 \u0434\u043b\u044f \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f","clear":"\u0421\u0431\u0440\u043e\u0441\u0438\u0442\u044c \u0432\u044b\u0431\u043e\u0440","peak":"\u041f\u0438\u043a","driver":"\u0427\u0442\u043e \u0438\u0437\u043c\u0435\u043d\u0438\u043b\u043e\u0441\u044c \u0432 \u0441\u0430\u043c\u043e\u043c \u0434\u043e\u0440\u043e\u0433\u043e\u043c \u043c\u0435\u0441\u044f\u0446\u0435","vs":"{month} \u043f\u043e \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044e \u0441\u043e \u0441\u0440\u0435\u0434\u043d\u0438\u043c \u0437\u0430 \u043e\u0441\u0442\u0430\u043b\u044c\u043d\u044b\u0435 \u043f\u043e\u043b\u043d\u044b\u0435 \u043c\u0435\u0441\u044f\u0446\u044b ({n})","costs":"\u041b\u0438\u0447\u043d\u044b\u0435 \u0442\u0440\u0430\u0442\u044b \u043f\u043e \u043c\u0435\u0441\u044f\u0446\u0430\u043c","negative":"\u041e\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043b\u044c\u043d\u0430\u044f \u0441\u0443\u043c\u043c\u0430 \u043e\u0437\u043d\u0430\u0447\u0430\u0435\u0442, \u0447\u0442\u043e \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u044b \u043f\u0440\u0435\u0432\u044b\u0441\u0438\u043b\u0438 \u0442\u0440\u0430\u0442\u044b.","single":"\u041a\u0430\u043a \u043c\u0435\u043d\u044f\u043b\u0441\u044f \u0434\u043e\u0445\u043e\u0434","earned":"\u0414\u043e\u0445\u043e\u0434\u044b \u043f\u043e \u043c\u0435\u0441\u044f\u0446\u0430\u043c","paid":"\u041f\u043e\u043b\u0443\u0447\u0435\u043d\u043e","singleNote":"\u041c\u0435\u0434\u0438\u0430\u043d\u0430 \u0434\u043e\u0445\u043e\u0434\u0430 \u0437\u0430 \u043f\u043e\u043b\u043d\u044b\u0435 \u043c\u0435\u0441\u044f\u0446\u044b ({n}) \u0441\u043e\u0441\u0442\u0430\u0432\u0438\u043b\u0430 {v}. \u0412 \u0440\u0430\u0441\u0447\u0451\u0442 \u0432\u0445\u043e\u0434\u044f\u0442 \u043c\u0435\u0441\u044f\u0446\u044b \u0431\u0435\u0437 \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u0439.","shortfall":"\u041c\u0435\u0441\u044f\u0446\u044b \u0441 \u0434\u0435\u0444\u0438\u0446\u0438\u0442\u043e\u043c","share":"\u0414\u043e\u043b\u044f \u043f\u0435\u0440\u0432\u043e\u0433\u043e \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430","incomeRows":"\u041f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f \u043f\u043e \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430\u043c","monthly":"\u041f\u043e\u043c\u0435\u0441\u044f\u0447\u043d\u043e","total":"\u0418\u0442\u043e\u0433\u043e","project":"\u041f\u0440\u043e\u0435\u043a\u0442","projectNote":"\u0423\u0447\u0438\u0442\u044b\u0432\u0430\u044e\u0442\u0441\u044f \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u043f\u0440\u044f\u043c\u044b\u0435 \u0437\u0430\u0442\u0440\u0430\u0442\u044b \u043f\u043e \u0434\u0430\u0442\u0435 \u043e\u043f\u043b\u0430\u0442\u044b. \u041e\u0431\u0449\u0438\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u044b, \u043d\u0430\u043b\u043e\u0433\u0438 \u0438 \u0441\u0442\u043e\u0438\u043c\u043e\u0441\u0442\u044c \u0441\u0432\u043e\u0435\u0433\u043e \u0432\u0440\u0435\u043c\u0435\u043d\u0438 \u043d\u0435 \u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u044b.","unassigned":"\u0411\u0435\u0437 \u043f\u0440\u0438\u0432\u044f\u0437\u043a\u0438 \u043a \u043f\u0440\u043e\u0435\u043a\u0442\u0443","proceeds":"\u041f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u043f\u0440\u043e\u0435\u043a\u0442\u043e\u0432","timeline":"\u041a\u043e\u0433\u0434\u0430 \u0448\u043b\u0438 \u0440\u0430\u0441\u0447\u0451\u0442\u044b \u043f\u043e \u043f\u0440\u043e\u0435\u043a\u0442\u0430\u043c","onePeriod":"\u0421\u0432\u043e\u0434\u043a\u0430 \u0437\u0430 \u043c\u0435\u0441\u044f\u0446","bridge":"\u041a\u0430\u043a \u0441\u043a\u043b\u0430\u0434\u044b\u0432\u0430\u0435\u0442\u0441\u044f \u0438\u0442\u043e\u0433 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","ledger":"\u0414\u0432\u0438\u0436\u0435\u043d\u0438\u044f \u0437\u0430 \u043f\u0440\u0435\u0434\u0435\u043b\u0430\u043c\u0438 \u0434\u043e\u0445\u043e\u0434\u043e\u0432 \u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432","diff":"\u0420\u0430\u0437\u043d\u0438\u0446\u0430","changeTotal":"\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u0437\u0430 \u043f\u0435\u0440\u0438\u043e\u0434","position":"\u041e\u0441\u0442\u0430\u0442\u043a\u0438 \u043f\u043e \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u043c","scopeText":"\u041e\u0441\u0442\u0430\u0442\u043a\u0438 \u043f\u043e\u043a\u0430\u0437\u0430\u043d\u044b \u043d\u0430 \u0433\u0440\u0430\u043d\u0438\u0446\u0430\u0445 \u043e\u0431\u0449\u0435\u0433\u043e \u043f\u0435\u0440\u0438\u043e\u0434\u0430 \u0432\u044b\u043f\u0438\u0441\u043e\u043a. \u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c \u0443\u0447\u0438\u0442\u044b\u0432\u0430\u0435\u0442 \u0438 \u0434\u0435\u043d\u044c\u0433\u0438, \u0438 \u0434\u043e\u043b\u0433. \u0421\u0442\u043e\u0438\u043c\u043e\u0441\u0442\u044c \u0434\u0440\u0443\u0433\u0438\u0445 \u0430\u043a\u0442\u0438\u0432\u043e\u0432 \u0441\u044e\u0434\u0430 \u043d\u0435 \u0432\u0445\u043e\u0434\u0438\u0442.","knownOnly":"\u0412 \u044d\u0442\u043e\u043c \u0440\u0435\u0436\u0438\u043c\u0435 \u043f\u0440\u0435\u0434\u043f\u043e\u043b\u043e\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u0441\u0443\u043c\u043c\u044b \u043f\u0435\u0440\u0435\u043d\u0435\u0441\u0435\u043d\u044b \u0432 \u043d\u0435\u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d\u043d\u044b\u0435. \u0418\u0442\u043e\u0433 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d.","estimate":"\u0421\u0443\u043c\u043c\u0430 \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u0439 \u0441 \u043e\u0446\u0435\u043d\u043e\u0447\u043d\u043e\u0439 \u043a\u043b\u0430\u0441\u0441\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u0435\u0439","sourceNote":"\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a \u0434\u0430\u043d\u043d\u044b\u0445 \u00b7 \u0431\u0430\u043d\u043a\u043e\u0432\u0441\u043a\u0438\u0435 \u0432\u044b\u043f\u0438\u0441\u043a\u0438. \u0412\u043e\u0437\u0432\u0440\u0430\u0442\u044b \u0443\u043c\u0435\u043d\u044c\u0448\u0430\u044e\u0442 \u0440\u0430\u0441\u0445\u043e\u0434\u044b. \u041f\u0435\u0440\u0435\u0432\u043e\u0434\u044b \u043c\u0435\u0436\u0434\u0443 \u0441\u0432\u043e\u0438\u043c\u0438 \u0441\u0447\u0435\u0442\u0430\u043c\u0438 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b \u0438\u0437 \u0434\u043e\u0445\u043e\u0434\u043e\u0432 \u0438 \u0442\u0440\u0430\u0442.","sensitive":"\u0412 \u0444\u0430\u0439\u043b\u0435 \u043e\u0441\u0442\u0430\u044e\u0442\u0441\u044f \u0434\u0430\u043d\u043d\u044b\u0435 \u0432\u0441\u0435\u0445 \u043f\u0435\u0440\u0438\u043e\u0434\u043e\u0432 \u0438 \u0432\u0430\u043b\u044e\u0442. \u0425\u0440\u0430\u043d\u0438\u0442\u0435 \u0435\u0433\u043e \u043a\u0430\u043a \u043b\u0438\u0447\u043d\u044b\u0439 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442.","gap":"\u041d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e","totalCost":"\u0412\u0441\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","surplus":"\u041f\u043b\u044e\u0441","deficit":"\u041c\u0438\u043d\u0443\u0441","separate":"\u041a\u0430\u0436\u0434\u0430\u044f \u0432\u0430\u043b\u044e\u0442\u0430 \u043f\u043e\u043a\u0430\u0437\u0430\u043d\u0430 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e.","periodEnd":"\u0418\u0442\u043e\u0433 \u043f\u0435\u0440\u0438\u043e\u0434\u0430","cutoff":"\u0412\u043d\u0443\u0442\u0440\u0435\u043d\u043d\u0438\u0435 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b \u043c\u043e\u0433\u0443\u0442 \u043d\u0435 \u0441\u043e\u0432\u043f\u0430\u0441\u0442\u044c \u0432\u043d\u0443\u0442\u0440\u0438 \u043c\u0435\u0441\u044f\u0446\u0430 \u0438\u043b\u0438 \u0432\u0430\u043b\u044e\u0442\u044b.","focus":"\u0421\u0442\u0430\u0442\u044c\u044f","average":"\u0421\u0440\u0435\u0434\u043d\u0435\u0435","expand":"\u041e\u0441\u0442\u0430\u043b\u044c\u043d\u044b\u0435 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438","sumOther":"\u041f\u0440\u043e\u0447\u0438\u0435 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u044f","afterTax":"\u0417\u0430 \u0432\u044b\u0447\u0435\u0442\u043e\u043c \u0440\u0430\u0431\u043e\u0447\u0438\u0445 \u0437\u0430\u0442\u0440\u0430\u0442 \u0438 \u043d\u0430\u043b\u043e\u0433\u043e\u0432","withheld":"\u041d\u0435\u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d\u043d\u044b\u0435 \u0441\u043f\u0438\u0441\u0430\u043d\u0438\u044f","unknownIn":"\u041d\u0435\u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d\u043d\u044b\u0435 \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f","excl":"\u0418\u0441\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0438\u0437 \u0440\u0430\u0441\u0447\u0451\u0442\u0430","whatIf":"\u0427\u0442\u043e \u0438\u0437\u043c\u0435\u043d\u0438\u0442\u0441\u044f \u0431\u0435\u0437 \u043e\u0434\u043d\u043e\u0439 \u0441\u0442\u0430\u0442\u044c\u0438","whatIfNote":"\u041f\u0440\u043e\u0431\u043d\u044b\u0439 \u0440\u0430\u0441\u0447\u0451\u0442 \u0431\u0435\u0437 \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u043e\u0439 \u0441\u0442\u0430\u0442\u044c\u0438 \u0441 \u0435\u0451 \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u0430\u043c\u0438. \u0424\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0438\u0442\u043e\u0433 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c \u043d\u0435 \u043c\u0435\u043d\u044f\u0435\u0442\u0441\u044f.","actual":"\u041f\u043e \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u043c","scenario":"\u0411\u0435\u0437 \u044d\u0442\u043e\u0439 \u0441\u0442\u0430\u0442\u044c\u0438","reset":"\u0421\u0431\u0440\u043e\u0441\u0438\u0442\u044c","pick":"\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044e","noActive":"\u041d\u0435\u0442 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u044f","help":"\u0421\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u043e \u0440\u0430\u0441\u0447\u0451\u0442\u0435","trajectory":"\u041f\u043e\u0447\u0435\u043c\u0443 \u043c\u0435\u043d\u044f\u043b\u0438\u0441\u044c \u043e\u0441\u0442\u0430\u0442\u043a\u0438","rolling":"\u041d\u0430\u0440\u0430\u0441\u0442\u0430\u044e\u0449\u0438\u043c \u0438\u0442\u043e\u0433\u043e\u043c \u0441 \u043d\u0430\u0447\u0430\u043b\u0430 \u043f\u0435\u0440\u0438\u043e\u0434\u0430, {currency}. \u0421\u0442\u0430\u0440\u0442\u043e\u0432\u0430\u044f \u0442\u043e\u0447\u043a\u0430 \u0440\u0430\u0432\u043d\u0430 \u043d\u0443\u043b\u044e.","netShort":"\u041f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","marginShort":"\u041f\u043e\u0441\u043b\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432","nominal":"\u0427\u0438\u0441\u0442\u044b\u0439 \u0434\u043e\u0445\u043e\u0434 \u0441 \u0443\u0447\u0451\u0442\u043e\u043c \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u043e\u0432 \u043a\u043b\u0438\u0435\u043d\u0442\u0430\u043c","strictNote":"\u0428\u0442\u0440\u0438\u0445\u043e\u0432\u043a\u0430 \u043e\u0442\u043c\u0435\u0447\u0430\u0435\u0442 \u043f\u0440\u0435\u0434\u0432\u0430\u0440\u0438\u0442\u0435\u043b\u044c\u043d\u0443\u044e \u0441\u0443\u043c\u043c\u0443.","missingIn":"\u041d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u0439 \u043d\u0430 {n} \u0435\u0449\u0451 \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e","householdLimit":"\u0423\u0447\u0442\u0435\u043d\u044b \u0440\u0430\u0441\u0445\u043e\u0434\u044b \u0432\u0441\u0435\u0445 \u0432\u043a\u043b\u044e\u0447\u0451\u043d\u043d\u044b\u0445 \u0443\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u043e\u0432.","blankNet":"\u041d\u0435\u0442 \u0441\u043e\u043f\u043e\u0441\u0442\u0430\u0432\u0438\u043c\u044b\u0445 \u043f\u043e\u043b\u043d\u044b\u0445 \u043c\u0435\u0441\u044f\u0446\u0435\u0432","accountsChart":"\u041e\u0434\u0438\u043d \u0441\u0447\u0451\u0442 \u0438 \u0432\u0441\u0435 \u0441\u0447\u0435\u0442\u0430 \u0432\u043c\u0435\u0441\u0442\u0435","combinedTotal":"\u0412\u0441\u0435 \u0441\u0447\u0435\u0442\u0430 \u0432\u043c\u0435\u0441\u0442\u0435","accountInfo":"\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u0437\u0430 \u043c\u0435\u0441\u044f\u0446. \u0412\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0439 \u0441\u0447\u0451\u0442 \u0443\u0436\u0435 \u0432\u043a\u043b\u044e\u0447\u0451\u043d \u0432 \u043e\u0431\u0449\u0438\u0439 \u0438\u0442\u043e\u0433.","netSpending":"\u041f\u043e\u0441\u043b\u0435 \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u043e\u0432","special":"\u0421\u043f\u0435\u0446\u0432\u044b\u043f\u0443\u0441\u043a","issue":"\u0424\u0438\u043d\u0430\u043d\u0441\u043e\u0432\u044b\u0439 \u043f\u043e\u0440\u0442\u0440\u0435\u0442","days":"\u0414\u043d\u0438","day":"\u0414\u0435\u043d\u044c","explore":"\u041d\u0430\u0439\u0442\u0438 \u0441\u0430\u043c\u044b\u0435 \u0434\u043e\u0440\u043e\u0433\u0438\u0435 \u0434\u043d\u0438","portion":"\u041a\u0430\u043a\u0443\u044e \u0434\u043e\u043b\u044e \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432 \u0432\u044b\u0434\u0435\u043b\u0438\u0442\u044c?","rays":"\u041a\u0430\u0436\u0434\u044b\u0439 \u043b\u0443\u0447 \u043e\u0431\u043e\u0437\u043d\u0430\u0447\u0430\u0435\u0442 \u0434\u0435\u043d\u044c. \u0427\u0435\u043c \u0434\u043b\u0438\u043d\u043d\u0435\u0435 \u043b\u0443\u0447, \u0442\u0435\u043c \u0431\u043e\u043b\u044c\u0448\u0435 \u043f\u043e\u0442\u0440\u0430\u0447\u0435\u043d\u043e.","scaleNote":"\u0414\u043b\u0438\u043d\u0430 \u043b\u0443\u0447\u0430 \u043f\u0440\u043e\u043f\u043e\u0440\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u0430 \u043a\u0432\u0430\u0434\u0440\u0430\u0442\u043d\u043e\u043c\u0443 \u043a\u043e\u0440\u043d\u044e \u0438\u0437 \u0442\u0440\u0430\u0442 \u0437\u0430 \u0434\u0435\u043d\u044c. \u0422\u043e\u0447\u043a\u0438 \u043e\u0442\u043c\u0435\u0447\u0430\u044e\u0442 \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0435 \u0434\u043d\u0438. \u0414\u0430\u0442\u044b \u0441 \u0440\u0430\u0432\u043d\u044b\u043c\u0438 \u0441\u0443\u043c\u043c\u0430\u043c\u0438 \u0443\u043f\u043e\u0440\u044f\u0434\u043e\u0447\u0435\u043d\u044b \u043f\u043e \u043a\u0430\u043b\u0435\u043d\u0434\u0430\u0440\u044e.","selectedDays":"\u0421\u0430\u043c\u044b\u0435 \u0434\u043e\u0440\u043e\u0433\u0438\u0435 \u0434\u043d\u0438","restDays":"\u0414\u0440\u0443\u0433\u0438\u0435 \u0434\u043d\u0438","dayTotal":"\u0412\u0441\u0435 \u043f\u043e\u043a\u0443\u043f\u043a\u0438 \u0434\u043e \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u043e\u0432","aboutChart":"\u041a\u0430\u043a \u0447\u0438\u0442\u0430\u0442\u044c \u0433\u0440\u0430\u0444\u0438\u043a","dayTip":"\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0435\u043d\u044c \u043d\u0430 \u043a\u0440\u0443\u0433\u0435 \u0438\u043b\u0438 \u043e\u0442\u043a\u0440\u043e\u0439\u0442\u0435 \u0441\u043f\u0438\u0441\u043e\u043a \u0434\u0430\u0442.","dateList":"\u0420\u0430\u0441\u043a\u0440\u044b\u0442\u044c \u0434\u0430\u0442\u044b","spendDays":"\u0414\u043d\u0435\u0439 \u0441 \u0440\u0430\u0441\u0445\u043e\u0434\u0430\u043c\u0438","date":"\u0414\u0430\u0442\u0430","chosen":"\u0414\u043d\u0435\u0439 \u0432 \u0432\u044b\u0431\u043e\u0440\u043a\u0435","dayShare":"\u0414\u043e\u043b\u044f \u0442\u0440\u0430\u0442 \u0434\u043e \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u043e\u0432","daySummary":"\u041d\u0430 \u044d\u0442\u0438 \u0434\u043d\u0438 \u043f\u0440\u0438\u0448\u043b\u043e\u0441\u044c {v} \u0438\u0437 {total} \u0434\u043e \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u043e\u0432.","accumulated":"\u041d\u0430\u043a\u043e\u043f\u043b\u0435\u043d\u043d\u0430\u044f \u0434\u043e\u043b\u044f","yearArt":"\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043f\u043e \u0434\u043d\u044f\u043c","flow":"\u041f\u043e\u0442\u043e\u043a\u0438","flowTitle":"\u041e\u0442\u043a\u0443\u0434\u0430 \u043f\u0440\u0438\u0448\u043b\u0438 \u0434\u0435\u043d\u044c\u0433\u0438 \u0438 \u043a\u0443\u0434\u0430 \u043e\u043d\u0438 \u0443\u0448\u043b\u0438","flowTotal":"\u0412\u0441\u0435\u0433\u043e \u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u043e","flowOffice":"\u0414\u043e\u0445\u043e\u0434 \u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","flowAll":"\u0421 \u043f\u0440\u043e\u0447\u0438\u043c\u0438 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u044f\u043c\u0438","flowCaption":"\u0428\u0438\u0440\u0438\u043d\u0430 \u043b\u0435\u043d\u0442\u044b \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u0441\u0443\u043c\u043c\u0443. \u0421\u043b\u0435\u0432\u0430 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438, \u0441\u043f\u0440\u0430\u0432\u0430 \u043d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435. \u041e\u0431\u0449\u0430\u044f \u0442\u043e\u0447\u043a\u0430 \u043f\u043e\u0441\u0435\u0440\u0435\u0434\u0438\u043d\u0435 \u043d\u0435 \u0441\u0432\u044f\u0437\u044b\u0432\u0430\u0435\u0442 \u043a\u043e\u043d\u043a\u0440\u0435\u0442\u043d\u044b\u0439 \u0434\u043e\u0445\u043e\u0434 \u0441 \u043a\u043e\u043d\u043a\u0440\u0435\u0442\u043d\u043e\u0439 \u043f\u043e\u043a\u0443\u043f\u043a\u043e\u0439.","flowNet":"\u041a\u0430\u0436\u0434\u0430\u044f \u0441\u0442\u0430\u0442\u044c\u044f \u043f\u043e\u043a\u0430\u0437\u0430\u043d\u0430 \u0437\u0430 \u0432\u044b\u0447\u0435\u0442\u043e\u043c \u0432\u0441\u0442\u0440\u0435\u0447\u043d\u044b\u0445 \u0441\u0443\u043c\u043c. \u041f\u043e\u0434\u0440\u043e\u0431\u043d\u044b\u0435 \u043e\u0431\u043e\u0440\u043e\u0442\u044b \u043f\u0440\u0438\u0432\u0435\u0434\u0435\u043d\u044b \u0432 \u0441\u0432\u0435\u0440\u043a\u0435.","flowBase":"\u0411\u0435\u0437 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0439 \u043a\u0430\u043f\u0438\u0442\u0430\u043b\u0430, \u0437\u0430\u0439\u043c\u043e\u0432, \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u043e\u0432, \u0432\u0437\u0430\u0438\u043c\u043e\u0440\u0430\u0441\u0447\u0451\u0442\u043e\u0432 \u0438 \u043d\u0435\u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d\u043d\u044b\u0445 \u0441\u0443\u043c\u043c.","netDraw":"\u0421\u043d\u0438\u0436\u0435\u043d\u0438\u0435 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","netRise":"\u041f\u0440\u0438\u0440\u043e\u0441\u0442 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","earnedOther":"\u0414\u0440\u0443\u0433\u0438\u0435 \u0434\u043e\u0445\u043e\u0434\u044b","opGap":"\u041f\u0440\u0435\u0432\u044b\u0448\u0435\u043d\u0438\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432","opPlus":"\u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c \u043e\u0442 \u0434\u043e\u0445\u043e\u0434\u0430","partOf":"\u0414\u043e\u043b\u044f \u0432 \u043e\u0431\u0449\u0435\u0439 \u0441\u0443\u043c\u043c\u0435","from":"\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438","to":"\u041d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435","moreFlows":"\u041e\u0441\u0442\u0430\u043b\u044c\u043d\u044b\u0435 \u0441\u0442\u0430\u0442\u044c\u0438","slopeTitle":"\u041a\u0442\u043e \u0432\u044b\u0448\u0435\u043b \u0432\u043f\u0435\u0440\u0451\u0434 \u043f\u043e\u0441\u043b\u0435 \u043f\u0440\u044f\u043c\u044b\u0445 \u0437\u0430\u0442\u0440\u0430\u0442","slopeRank":"\u041b\u0438\u043d\u0438\u044f \u0441\u043e\u0435\u0434\u0438\u043d\u044f\u0435\u0442 \u043c\u0435\u0441\u0442\u0430 \u043e\u0434\u043d\u043e\u0433\u043e \u043f\u0440\u043e\u0435\u043a\u0442\u0430 \u0432 \u0434\u0432\u0443\u0445 \u0440\u0435\u0439\u0442\u0438\u043d\u0433\u0430\u0445. \u0420\u0430\u0441\u0441\u0442\u043e\u044f\u043d\u0438\u0435 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u043c\u0435\u0441\u0442\u0430, \u0441\u0443\u043c\u043c\u044b \u043f\u043e\u0434\u043f\u0438\u0441\u0430\u043d\u044b \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e.","slopeDelta":"\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u043c\u0435\u0441\u0442\u0430","monthByMonth":"\u041c\u0435\u0441\u044f\u0446 \u0437\u0430 \u043c\u0435\u0441\u044f\u0446\u0435\u043c","monthHint":"\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u043c\u0435\u0441\u044f\u0446 \u0434\u043b\u044f \u043f\u043e\u0434\u0440\u043e\u0431\u043d\u043e\u0433\u043e \u0440\u0430\u0437\u0431\u043e\u0440\u0430","backYear":"\u041a \u043e\u0431\u0437\u043e\u0440\u0443","story":"\u0413\u043b\u0430\u0432\u043d\u044b\u0439 \u0432\u044b\u0432\u043e\u0434","incomeMonth":"\u041f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","sumNet":"\u0420\u0430\u0437\u043d\u0438\u0446\u0430 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","concentration":"\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u0434\u043d\u0435\u0439 \u043e\u043f\u0440\u0435\u0434\u0435\u043b\u0438\u043b\u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","readOn":"\u0427\u0438\u0442\u0430\u0442\u044c \u0440\u0430\u0437\u0431\u043e\u0440","markEstimate":"\u0412\u043a\u043b\u044e\u0447\u0430\u044f \u043f\u0440\u0435\u0434\u0432\u0430\u0440\u0438\u0442\u0435\u043b\u044c\u043d\u0443\u044e \u043e\u0446\u0435\u043d\u043a\u0443","breakdown":"\u041f\u043e\u0434\u0440\u043e\u0431\u043d\u0430\u044f \u0441\u0432\u0435\u0440\u043a\u0430","spendNote":"\u0422\u043e\u043b\u044c\u043a\u043e \u043b\u0438\u0447\u043d\u044b\u0435 \u043f\u043e\u043a\u0443\u043f\u043a\u0438 \u0434\u043e \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u043e\u0432. \u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0440\u0430\u0431\u043e\u0442\u0443 \u0438 \u043d\u0430\u043b\u043e\u0433\u0438 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b.","costFocus":"\u0412\u044b\u0431\u0440\u0430\u043d\u043e","shareOfYear":"\u0414\u043e\u043b\u044f \u0437\u0430 \u043f\u0435\u0440\u0438\u043e\u0434","hold":"\u0412\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u043a \u0438\u0442\u043e\u0433\u0430\u043c","opening":"\u0421 \u043d\u0430\u0447\u0430\u043b\u0430 \u043f\u0435\u0440\u0438\u043e\u0434\u0430","outLeaders":"\u041d\u0430 \u0447\u0442\u043e \u0443\u0448\u043b\u043e \u0431\u043e\u043b\u044c\u0448\u0435 \u0432\u0441\u0435\u0433\u043e","spot":"\u041a\u0440\u0443\u043f\u043d\u0435\u0439\u0448\u0430\u044f \u0441\u0443\u043c\u043c\u0430","rhythm":"\u0420\u0438\u0442\u043c \u043c\u0435\u0441\u044f\u0446\u0430","pulseHeading":"\u0412 \u043a\u0430\u043a\u0438\u0435 \u0434\u043d\u0438 \u043f\u043e\u0441\u0442\u0443\u043f\u0430\u043b\u0438 \u0434\u043e\u0445\u043e\u0434\u044b \u0438 \u0440\u043e\u0441\u043b\u0438 \u0442\u0440\u0430\u0442\u044b","pulseNote":"\u0426\u0432\u0435\u0442 \u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0435\u0442 \u0441\u0443\u043c\u043c\u0443 \u043f\u043e\u043a\u0443\u043f\u043e\u043a \u0437\u0430 \u0434\u0435\u043d\u044c \u0434\u043e \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u043e\u0432. \u0422\u043e\u0447\u043a\u0430 \u043e\u0442\u043c\u0435\u0447\u0430\u0435\u0442 \u043f\u043e\u043b\u043e\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0439 \u0438\u0442\u043e\u0433 \u043f\u043e \u0434\u043e\u0445\u043e\u0434\u0430\u043c \u0437\u0430 \u044d\u0442\u043e\u0442 \u0434\u0435\u043d\u044c.","payMarker":"\u0411\u044b\u043b \u0434\u043e\u0445\u043e\u0434","pulseFull":"\u0422\u043e\u043b\u044c\u043a\u043e \u043f\u043e\u043b\u043d\u044b\u0435 \u043c\u0435\u0441\u044f\u0446\u044b","flowDetails":"\u0412\u0441\u0435 \u0441\u0442\u0430\u0442\u044c\u0438 \u0438 \u0441\u0443\u043c\u043c\u044b","payRepeat":"\u0447\u0438\u0441\u043b\u0430 \u043f\u0440\u0438\u0445\u043e\u0434\u0438\u043b \u043d\u0430\u0438\u0431\u043e\u043b\u044c\u0448\u0438\u0439 \u0434\u043e\u0445\u043e\u0434 \u0437\u0430 \u0434\u0435\u043d\u044c \u0432 {k} \u0438\u0437 {n} \u043c\u0435\u0441\u044f\u0446\u0435\u0432.","spendRepeat":"\u0447\u0438\u0441\u043b\u0430 \u0442\u0440\u0430\u0442\u0438\u043b\u0438 \u0431\u043e\u043b\u044c\u0448\u0435, \u0447\u0435\u043c \u0432 \u043b\u044e\u0431\u043e\u0439 \u0434\u0440\u0443\u0433\u043e\u0439 \u0434\u0435\u043d\u044c \u043c\u0435\u0441\u044f\u0446\u0430. \u0422\u0430\u043a \u0431\u044b\u043b\u043e \u0432 {k} \u0438\u0437 {n} \u043c\u0435\u0441\u044f\u0446\u0435\u0432."},"dir":"ltr"}</script>
+<script>// The art is redrawn from the selected currency and coverage, never from merchant text.
+let portion=50, flowView='all', chosenDay=null;
+const moneyDay=(n)=>new Intl.NumberFormat(L,{maximumFractionDigits:0}).format(n);
+let dayMemo;
+function dayData(){
+ if(dayMemo&&dayMemo.panel===C&&dayMemo.months===M&&dayMemo.strict===strict)return dayMemo.data;
+ const format=new Intl.DateTimeFormat(L,{calendar:'gregory',timeZone:'UTC',day:'numeric',month:'short'});
+ const data=C.daily.filter(d=>M.includes(d[0])).map(([m,d,status,v,est,refund,ret,inc,plus],i)=>({
+   i,m,d,status,date:format.format(new Date(Date.UTC(2000,m,d))),
+   v:v+(strict?0:est),est:strict?0:est,refund:refund+(strict?0:ret),income:inc+(strict?0:plus)
+ }));
+ dayMemo={panel:C,months:M,strict,data};
+ return data;
+}
+function concentrate(days,share){
+ const order=days.filter(d=>d.v>0&&d.status==='ok').sort((a,b)=>b.v-a.v||a.i-b.i);
+ let gross=sum(order.map(d=>d.v)),amount=0,n=0;
+ for(let d of order){
+  amount+=d.v;n++;
+  if(BigInt(amount)*100n>=BigInt(gross)*BigInt(share))break;
+ }
+ return {order,gross,amount,n,ids:new Set(order.slice(0,n).map(d=>d.i))};
+}
+function calendarPossible(){
+ return !period&&F.length===12&&C.daily.every(d=>d[2]==='ok')&&dayData().filter(d=>d.v>0).length>=24;
+}
+function coverCalendar(){
+ const mode=C.editorial.cover;
+ return calendarPossible()&&(mode==='calendar'||(mode!=='story'&&lead==='spending'&&dayData().filter(d=>d.v>0).length>=90));
+}
+const ringPoint=(r,a)=>[+(280+Math.sin(a)*r).toFixed(3),+(280-Math.cos(a)*r).toFixed(3)];
+const arc=(r,a,b)=>'M'+ringPoint(r,a)+'A'+r+' '+r+' 0 0 1 '+ringPoint(r,b);
+function wheelArt(){
+ const days=dayData(),{order,amount,n,ids,gross}=concentrate(days,portion);
+ if(!gross)return '';
+ const size=2*Math.PI/days.length,max=order[0].v;
+ let s='',marks='',hits='';
+ const centreR=97;
+ const summary=tr('daySummary',{v:money(amount),total:money(gross)});
+ for(let r of [centreR+2,138,178,218,250])s+='<circle cx="280" cy="280" r="'+r+'" fill="none" stroke="#d4bfae" stroke-width=".8" '+(r!==250?'stroke-dasharray="1 3"':'')+'/>';
+ for(let m of months){
+   const start=days.findIndex(d=>d.m===m),count=days.filter(d=>d.m===m).length;
+   const a=start*size,b=(start+count)*size;
+   s+=path(arc(86,a+.012,b-.012),'#947e6a',1);
+   s+=path('M'+ringPoint(90,a)+'L'+ringPoint(252,a),'#d0bcaa',.8);
+   s+=path(arc(246,a+.008,b-.008),ink,1.3);
+   let [x,y]=ringPoint(269,(a+b)/2);
+   const label=shorts[m].replace('.','').slice(0,6).toLocaleUpperCase(L);
+   s+=txt(x,y+5,label,'middle',ink,650,Math.min(12.5,50/label.length));
+ }
+ days.forEach(o=>{
+   const a=(o.i+.5)*size,accent=ids.has(o.i),col=accent?'#b12245':'#00787d';
+   const radius=centreR+137*Math.sqrt(o.v/max),p=ringPoint(radius,a);
+   s+=path('M'+ringPoint(o.d%5===0?234:240,a)+'L'+ringPoint(243,a),'#79695b',o.d%5===0?1.15:.7);
+   if(o.v){
+    const l=centreR+137*Math.sqrt(o.v/max);
+    const out='M'+ringPoint(centreR,a-size*.435)+'L'+ringPoint(l,a-size*.435)+'L'+ringPoint(l,a+size*.435)+'L'+ringPoint(centreR,a+size*.435)+'Z';
+    s+='<path class="ray" data-key="'+o.i+'" style="--step:'+o.i+'" d="'+out+'" fill="'+col+'"/>';
+    if(accent)marks+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.3" stroke="#fff1e5" stroke-width="1.5" fill="'+col+'"/>';
+    if(o.est)marks+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="7" stroke="'+ink+'" fill="none" stroke-width="1.5"/>';
+   }else s+=path('M'+ringPoint(centreR,a)+'L'+ringPoint(centreR+4,a),'#aa9c88',1);
+   hits+='<path data-day="'+o.i+'" d="M'+ringPoint(88,a-size/2)+'L'+ringPoint(248,a-size/2)+'L'+ringPoint(248,a+size/2)+'L'+ringPoint(88,a+size/2)+'Z" fill="transparent"/>';
+ });
+ const mid='<g class="centre" id="dayCentre">'+wheelCenter(n,pct(amount/gross),null)+'</g>';
+ return '<svg class="wheel" tabindex="0" role="slider" aria-label="'+T('yearArt')+'" aria-valuemin="1" aria-valuemax="'+days.length+'" aria-valuenow="1" aria-valuetext="'+e(summary)+'" direction="ltr" viewBox="-10 -10 580 580">'+
+ s+marks+mid+'<path id="pointerLine" stroke="#171a19" stroke-width="1.6" stroke-dasharray="2 2"/>'+hits+'</svg>';
+}
+function wheelCenter(n,share,o){
+ const x=280;
+ if(o){
+  let moneyText=money(o.v);
+  return txt(x,247,o.date,'middle',ink,620,19)+txt(x,288,moneyText,'middle',rose,650,Math.min(28,220/moneyText.length))+
+   txt(x,315,tr(o.est?'included':'before'),'middle',ink,400,12);
+ }
+ return txt(x,243,tr('chosen').toLocaleUpperCase(L),'middle',ink,600,12)+
+ '<text text-anchor="middle" fill="#aa2046" class="dialnum" x="280" y="303">'+moneyDay(n)+'</text>'+
+ txt(x,328,share,'middle',ink,620,18);
+}
+function lens(){
+ const {n,amount,gross,order}=concentrate(dayData(),portion);
+ return '<div class="lens"><div class="micro">'+T('portion')+'</div><div class="thresholds">'+
+ [25,50,75,90].map(x=>'<button data-portion="'+x+'" aria-pressed="'+(x===portion)+'">'+pct(x/100)+'</button>').join('')+
+ '</div><div class="captionArt" aria-live="polite"><strong>'+T('spendDays')+' · '+moneyDay(n)+' / '+moneyDay(order.length)+'</strong> · '+T('daySummary',{v:money(amount),total:money(gross)})+'</div></div>';
+}
+function wheelExplain(){
+ return '<div class="wheelCaption"><span class="dotkey"></span>'+T('selectedDays')+' <span class="dotkey rest"></span>'+T('restDays')+
+ '</div><div class="small wheelExplain">'+T('rays')+'</div>';
+}
+function dayTable(){
+ const days=dayData(),{order,gross}=concentrate(days,portion);
+ let run=0;
+ const line=o=>[e(o.date)+(o.est?' *':''),money(o.v),money(o.refund),money(o.income),pct((run+=o.v)/gross)];
+ return '<details class="daylist"><summary>'+T('dateList')+' · '+order.length+'</summary>'+
+ helper(T('dayTotal')+' · '+cur+' · '+T('scaleNote')+(order.some(o=>o.est)?' * '+T('included'):''))+
+ table([T('date'),T('before'),T('returns'),T('income'),T('accumulated')],order.map(line))+'</details>';
+}
+function wheelFocus(index){
+ if(!$('dayCentre'))return;
+ const days=dayData(),o=days[index];
+ chosenDay=o?index:null;
+ if(!o){
+  const c=concentrate(days,portion);
+  $('dayCentre').innerHTML=wheelCenter(c.n,pct(c.amount/c.gross),null);$('pointerLine').setAttribute('d','');
+  const w=document.querySelector('.wheel');
+  w.setAttribute('aria-valuenow','1');
+  w.setAttribute('aria-valuetext',tr('daySummary',{v:money(c.amount),total:money(c.gross)}));return;
+ }
+ const a=(index+.5)*2*Math.PI/days.length;
+ $('dayCentre').innerHTML=wheelCenter(0,0,o);$('pointerLine').setAttribute('d','M'+ringPoint(87,a)+'L'+ringPoint(245,a));
+ const w=document.querySelector('.wheel');
+ w.setAttribute('aria-valuenow',index+1);w.setAttribute('aria-valuetext',o.date+' · '+money(o.v));
+}
+function season(){
+ const series=M.map(i=>({i,n:A.margin[i],v:A.net[i],ok:valid(i)}));
+ const max=maxA(series.map(x=>x.n));
+ return '<div class="seasons"><div class="row"><strong>'+T('monthByMonth')+'</strong><span>'+T('margin')+' · '+cur+'</span></div>'+
+ '<div class="months">'+series.map(({i,n,v,ok})=>{
+ const msg=names[i]+'\n'+(ok?(C.months[i]==='partial'?tr('partial')+'\n':'')+tr('income')+'  '+money(A.income[i])+'\n'+tr('totalCost')+'  '+money(A.totalCost[i])+'\n'+tr('margin')+'  '+money(n,true)+'\n'+tr('net')+'  '+money(v,true):tr('missing'));
+ return '<button data-month="'+i+'"'+tip(msg)+' '+(!ok?'disabled':'')+'><span class="monthbar"><i style="height:'+(44*Math.abs(n)/max)+'%;'+(n<0?'top:50%;background:'+rose:'bottom:50%;background:'+sea)+'"></i></span>'+
+ '<span>'+(ok?lab(i):'×')+'</span></button>'
+ }).join('')+'</div>'+helper(T('monthHint')+(F.length===M.length?'':' · '+T('legend')))+'</div>';
+}
+function rankShift(){
+ if(pr.length<2||pr.length>8||!pr.some(g=>g.items.some(r=>r.k==='work')))return '';
+ const list=pr.map((g,id)=>({id,name:g.name,paid:value(g.items.filter(r=>r.k==='income')),after:g.v}));
+ const left=list.slice().sort((a,b)=>b.paid-a.paid);
+ if(new Set(list.map(d=>d.paid)).size!==list.length||new Set(list.map(d=>d.after)).size!==list.length||left.every((d,i)=>d.id===i))return '';
+ const col=d=>d.id===0?'#006a70':d.id===left[0].id?'#aa2449':'#796e62';
+ const lineEnd=(d,i,r)=>'<div class="rank-end" data-rank="'+d.id+'" tabindex="0" style="--tone:'+col(d)+'"'+tip(d.name+'\n'+tr('paid')+'  '+money(d.paid)+'\n'+tr('remaining')+'  '+money(d.after))+'><span>'+e(d.name)+'</span><bdi>'+money(r?d.after:d.paid)+'</bdi></div>';
+ const h=left.length*100;
+ return '<div class="rankbox"><h3>'+T('slopeTitle')+'</h3><div class="ranktitle"><span>'+T('paid')+'</span><span>'+T('remaining')+'</span></div><div class="ranks" style="--n:'+list.length+'"><div>'+left.map((d,i)=>lineEnd(d,i,false)).join('')+'</div>'+
+ '<svg direction="ltr" preserveAspectRatio="none" viewBox="0 0 100 '+h+'">'+left.map((d,i)=>'<path data-rank="'+d.id+'" vector-effect="non-scaling-stroke" stroke="'+col(d)+'" stroke-width="'+(d.id===0?3.5:2)+'" fill="none" d="M0 '+(100*i+50)+'L100 '+(100*d.id+50)+'"/>').join('')+'</svg>'+
+ '<div>'+list.map((d,i)=>lineEnd(d,i,true)).join('')+'</div></div>'+helper(T('slopeRank'))+'</div>';
+}
+function newsline(){
+ const make=(key,v,style='')=>'<div class="ticker '+style+'"><span>'+T(key)+'</span><bdi>'+money(v,key==='margin'||key==='net')+'</bdi></div>';
+ return '<div class="newsline">'+make('income',total(A.income))+make(mapLabel('expense'),total(A.expense))+
+ make('margin',total(A.margin),total(A.margin)<0?'crimson':'marine')+make('net',total(A.net))+'</div>';
+}
+// A two-sided reconciliation. No ribbon links an individual payer to a merchant.
+function traffic(mode){
+ const sources=[],uses=[];
+ function push(name,amount,dir,group){
+  if(!amount)return;
+  const book=amount*dir>0?sources:uses;
+  book.push({name,v:Math.abs(amount),group});
+ }
+ for(const g of incomes)push(g.name,g.v,1,'in');
+ for(const g of costs)push(g.name,g.v,-1,'cost');
+ for(const k of ['work','tax'])push(tr(k),total(A[k]),-1,'work');
+ if(mode==='all')for(const k of flows)push(tr(k),total(A[k]),1,k==='unknown'?'unknown':'extra');
+ const net=mode==='all'?total(A.net):total(A.margin);
+ push(tr(mode==='all'?(net<0?'netDraw':'netRise'):(net<0?'opGap':'opPlus')),net,-1,'net');
+ const shrink=list=>{
+  list.sort((a,b)=>b.v-a.v);
+  if(list.length<8)return list;
+  const main=list.filter(d=>d.group==='net'||d.group==='unknown');
+  const rest=list.filter(d=>!main.includes(d));
+  const split=6-main.length;
+  return [...main,...rest.slice(0,split),{v:sum(rest.slice(split).map(d=>d.v)),name:tr('moreFlows'),group:'more',items:rest.slice(split)}].sort((a,b)=>b.v-a.v);
+ };
+ const size=sum(sources.map(d=>d.v));
+ if(size!==sum(uses.map(d=>d.v)))throw Error('Flow mismatch');
+ return {left:shrink(sources),right:shrink(uses),size};
+}
+function flowDrawing(){
+ const {left,right,size}=traffic(flowView);
+ if(!size)return '';
+ const horizontal=print||innerWidth>=720,w=1000,mid=w/2;
+ const col=['#48cac2','#91dfd3','#59bfc3','#89bbcf','#89b2cd','#75b7c7','#719f93'];
+ const debit=['#ed8181','#e35364','#fcad76','#ea996c','#dfbf82','#dd8e94','#b4aca4'];
+ const color=(d,i,r)=>d.group==='net'?'#ffde90':d.group==='unknown'?'#ded2ea':d.group==='extra'?'#97a6c1':d.group==='work'?'#c2af9c':(r?debit:col)[i];
+ const n=Math.max(left.length,right.length),H=Math.max(306,n*52+12),volume=H*.78;
+ function lane(list,isRight){
+  let sumV=0,labels='',ribbons='';
+  const height=d=>d.v/size*volume;
+  const offset=list.map(d=>height(d));
+  const slot=print?40:43;
+  const lengths=offset.map(v=>Math.max(v+6,slot));
+  const totalH=sum(lengths);
+  const fitted=H/Math.max(H,totalH);
+  let y=(H-totalH*fitted)/2;
+  for(const [i,d] of list.entries()){
+   const k=d.v/size,thick=height(d)*fitted;
+   const yy=y+lengths[i]*fitted/2;
+   const u=yy-thick/2, z=H/2-volume*fitted/2+sumV*fitted;
+   const x0=isRight?mid+5:mid-5, x1=isRight?w-10:10;
+   const dpath=(a,b)=>'C'+(x0*.53+x1*.47)+' '+a+' '+(x0*.47+x1*.53)+' '+b+' '+x1+' '+b;
+   const band='M'+x0+' '+z+dpath(z,u)+' L'+x1+' '+(u+thick)+' C'+(x0*.47+x1*.53)+' '+(u+thick)+' '+(x0*.53+x1*.47)+' '+(z+thick)+' '+x0+' '+(z+thick)+'Z';
+   const label=d.name+'\n'+money(d.v)+'  ·  '+pct(k)+(d.items?'\n'+d.items.map(v=>v.name+'  '+money(v.v)).join('\n'):'');
+   const c=color(d,i,isRight),id=(isRight?'r':'l')+i;
+   ribbons+='<g data-stream="'+id+'" '+tip(label)+'><path d="'+band+'" fill="'+c+'" opacity=".82" stroke="#142b30" stroke-width=".55" vector-effect="non-scaling-stroke"/>'+
+    rect(isRight?x1:0,u,10,thick,c)+rect(isRight?mid:x0-1,z,6,thick,c)+'</g>';
+   labels+='<button type="button" class="flowlabel" data-stream="'+id+'" '+tip(label)+' style="--pct:'+100*yy/H+'%;--paint:'+c+'"><span>'+e(d.name)+'</span><bdi>'+money(d.v)+'</bdi></button>';
+   sumV+=height(d);y+=lengths[i]*fitted;
+  }
+  return {ribbons,labels,fitted};
+ }
+ const a=lane(left,false),b=lane(right,true);
+ // Use the same amount-to-width scale on both sides. Fit large and tiny items without stretching.
+ const q=Math.min(a.fitted,b.fitted);
+ function uniform(part){
+  if(q===part.fitted)return part.ribbons;
+  const f=q/part.fitted;
+  return '<g transform="translate(0 '+(H*(1-f)/2)+') scale(1 '+f+')">'+part.ribbons+'</g>';
+ }
+ function labels(part){
+  const f=q/part.fitted;
+  return part.labels.replace(/--pct:([.0-9]+)%/g,(_,p)=>'--pct:'+(50+(Number(p)-50)*f)+'%');
+ }
+ const maxSize=print?'':';min-height:'+Math.ceil(H/q*(horizontal?1.2:1.55))+'px';
+ const readout='<div class="flowline"><span>'+T('from')+'</span><bdi>'+money(size)+'</bdi><span>'+T('to')+'</span></div>';
+ const details=(title,rows)=>table([T(title),cur,T('partOf')],rows.flatMap(d=>d.items||[d]).map(d=>[e(d.name),num(d.v),pct(d.v/size)]));
+ const data='<details class="flowdata"><summary>'+T('flowDetails')+'</summary>'+details('from',left)+details('to',right)+'</details>';
+ return readout+'<div class="stream" style="--h:'+Math.ceil(H/q)+'px'+maxSize+'"><div class="sources">'+labels(a)+'</div><svg direction="ltr" role="img" aria-label="'+T('flowTitle')+'" viewBox="0 0 '+w+' '+H+'" preserveAspectRatio="none">'+uniform(a)+uniform(b)+'</svg><div class="uses">'+labels(b)+'</div></div>'+
+ '<div class="streamfoot">'+T(flowView==='all'?'flowNet':'flowBase')+' '+T('flowCaption')+'</div>'+data;
+}
+function flowFeature(){
+ const all=traffic('all'),base=traffic('operating');
+ if(!all.size||Math.max(all.left.length,all.right.length)<2||M.length<2)return '';
+ const toggle=base.size&&flows.some(k=>total(A[k]));
+ if(!toggle)flowView='all';
+ return '<div class="featureFlow" id="flow"><div class="micro">'+T('flow')+' &nbsp; / &nbsp; '+cur+'</div>'+
+ '<div class="flowhead"><h2>'+T('flowTitle')+'</h2>'+(toggle?'<div class="switcher">'+
+ ['operating','all'].map(k=>'<button data-flow="'+k+'" aria-pressed="'+(k===flowView)+'">'+T(k==='all'?'flowAll':'flowOffice')+'</button>').join('')+'</div>':'')+'</div>'+
+ '<div id="flowdrawing">'+flowDrawing()+'</div></div>';
+}
+function makeHero(head,deck,flags,warning){
+ const dial=coverCalendar(),ranks=lead==='projects'&&M.length>1?rankShift():'';
+ const marked=ed.emphasis?head.replace(prose(ed.emphasis),()=>'<em>'+prose(ed.emphasis)+'</em>'):head;
+ const desc='<div class="opening"><div class="eyebrow">'+e(flags)+'</div><h1>'+marked+'</h1><p class="deck">'+deck+'</p>';
+ const extras=dial?'<div id="lens">'+lens()+'</div>':M.length>=3?season():'';
+ const image=dial?'<div id="wheelArt">'+wheelArt()+'</div>'+wheelExplain():ranks||coverArt();
+ const body='<div class="hero '+(dial?'circular':ranks?'ranked':'straight')+'">'+desc+extras+'</div><div class="heroArt">'+image+'</div></div>';
+ return body+newsline()+(warning?'<p class="limits">'+warning+'</p>':'');
+}
+function highlight(node){
+ const art=node?.closest('[data-rank],[data-stream]');
+ document.querySelectorAll('.dimmed').forEach(t=>t.classList.remove('dimmed'));
+ if(!art)return;
+ const attr=art.hasAttribute('data-rank')?'data-rank':'data-stream',val=art.getAttribute(attr);
+ if(attr==='data-stream'&&$('flowdrawing')){
+    const name=art.dataset.tip.split('\n');
+    const readout=document.querySelector('.flowline bdi');
+    if(readout)readout.textContent=name[1];
+ }
+ const local=art.closest('.ranks,.stream');
+ local?.querySelectorAll('['+attr+']').forEach(t=>{
+   const other=t.getAttribute(attr);
+   if(other!==val&&(attr==='data-rank'||other[0]===val[0]))t.classList.add('dimmed');
+ });
+}
+function clearFocus(){
+ const note=document.querySelector('.flowline bdi');
+ if(note)note.textContent=money(traffic(flowView).size);
+}
+document.addEventListener('pointerover',ev=>{
+ const target=ev.target.closest('[data-day],[data-rank],[data-stream]');
+ if(target?.dataset.day!==undefined)wheelFocus(+target.dataset.day);
+ if(target?.hasAttribute('data-rank')||target?.hasAttribute('data-stream'))highlight(target);
+});
+document.addEventListener('pointerout',ev=>{
+ if(ev.target.closest('.wheel')&&!ev.relatedTarget?.closest?.('.wheel')&&ev.pointerType==='mouse')wheelFocus(null);
+ if(ev.target.closest('[data-rank],[data-stream]')&&!ev.relatedTarget?.closest?.('[data-rank],[data-stream]')){highlight(null);clearFocus()}
+});
+document.addEventListener('focusin',ev=>{if(ev.target.closest('[data-rank],[data-stream]'))highlight(ev.target)});
+document.addEventListener('focusout',ev=>{if(ev.target.closest('[data-rank],[data-stream]')){highlight(null);clearFocus()}if(ev.target.closest('.wheel'))wheelFocus(null)});
+document.addEventListener('keydown',ev=>{
+ if(!ev.target.closest('.wheel'))return;
+ const inc={ArrowLeft:-1,ArrowRight:1,ArrowUp:1,ArrowDown:-1,Home:0,End:0,Escape:0};
+ if(!Object.hasOwn(inc,ev.key))return;
+ ev.preventDefault();
+ const n=C.daily.length;
+ wheelFocus(ev.key==='Escape'?null:ev.key==='Home'?0:ev.key==='End'?n-1:((chosenDay??-1)+inc[ev.key]+n)%n);
+});
+document.addEventListener('click',ev=>{
+ const btn=ev.target.closest('button');
+ if(!btn)return;
+ const {flow,portion:q,month}=btn.dataset;
+ if(flow){
+  flowView=flow;document.querySelectorAll('[data-flow]').forEach(n=>n.setAttribute('aria-pressed',n.dataset.flow===flowView));
+  $('flowdrawing').innerHTML=flowDrawing();pop(null);
+ }
+ if(q){
+  portion=+q;chosenDay=null;$('wheelArt').innerHTML=wheelArt();$('lens').innerHTML=lens();
+  document.querySelector('[data-portion="'+q+'"]').focus({preventScroll:true});
+ }
+ if(month!==undefined){
+  $('period').value=+month+5;change();window.scrollTo(0,0);
+ }
+});
+
+// A calendar aligns the same day of each month. Only complete months enter the comparison.
+function pulse(){
+ const validDays=dayData().filter(o=>F.includes(o.m)&&o.status==='ok');
+ const amounts=validDays.filter(o=>o.v>0).map(o=>o.v);
+ if(F.length<3||amounts.length<6)return '';
+ const mid=Math.ceil(median(amounts));
+ const bins=[mid,mid*2,mid*5];
+ const swatch=['#ebddce','#afcfcb','#65a8a6','#006d73','#a32348'];
+ const dot='<i class="pay"></i>';
+ const mark=o=>'<button data-tile="'+o.i+'" style="--row:'+(F.indexOf(o.m)+2)+';--col:'+(o.d+1)+';background:'+swatch[o.v===0?0:1+bins.filter(b=>o.v>b).length]+'" tabindex="'+(o===validDays[0]?0:-1)+'"'+
+ tip(o.date+' · '+D.year+'\n'+tr('before')+'  '+money(o.v)+(o.est?' *':'')+'\n'+tr('returns')+'  '+money(o.refund)+'\n'+tr('income')+'  '+money(o.income))+'>'+(o.income>0?dot:'')+'</button>';
+ const legend=swatch.map((c,i)=>'<span><i style="background:'+c+'"></i>'+(i===0?moneyDay(0):(i===4?'&gt; ':'≤ ')+money(bins[Math.min(2,i-1)]))+'</span>').join('');
+ const axis=(row,col,label)=>'<b style="--row:'+row+';--col:'+col+'">'+label+'</b>';
+ const labels=F.map((m,i)=>axis(i+2,1,e(shorts[m]))).join('')+Array.from({length:31},(_,i)=>axis(1,i+2,moneyDay(i+1))).join('');
+ return '<div class="pulse"><div class="micro">'+T('rhythm')+' &nbsp; / &nbsp; '+cur+'</div><h2>'+T('pulseHeading')+'</h2>'+
+ repeatNote(validDays)+'<div class="key">'+legend+'<span>'+dot+T('payMarker')+'</span></div>'+
+ '<div class="daygrid" style="--rows:'+F.length+'">'+labels+validDays.map(mark).join('')+'</div>'+
+ helper(T('pulseNote')+(validDays.some(o=>o.est)?' * '+T('included'):'')+' · '+T('pulseFull'))+'</div>';
+}
+document.addEventListener('keydown',ev=>{
+ const cell=ev.target.closest('[data-tile]');
+ if(!cell)return;
+ const rotated=innerWidth<=680,dx=rotated?1:0;
+ const move={ArrowRight:[dx,1-dx],ArrowLeft:[-dx,dx-1],ArrowDown:[1-dx,dx],ArrowUp:[dx-1,-dx]};
+ if(!Object.hasOwn(move,ev.key))return;
+ ev.preventDefault();
+ const [y,x]=move[ev.key];
+ const r=+cell.style.getPropertyValue('--row')+y,c=+cell.style.getPropertyValue('--col')+x;
+ const target=[...document.querySelectorAll('[data-tile]')].find(o=>+o.style.getPropertyValue('--row')===r&&+o.style.getPropertyValue('--col')===c);
+ if(target){cell.tabIndex=-1;target.tabIndex=0;target.focus()}
+});
+function repeatNote(series){
+ if(F.length<4)return '';
+ // Keep ties out of the numerator and all complete months in the denominator.
+ const facts=[];
+ for(const [field,key] of [['income','payRepeat'],['v','spendRepeat']]){
+  const count=Array(32).fill(0);
+  for(const m of F){
+   const ranked=series.filter(o=>o.m===m&&o[field]>0).sort((a,b)=>b[field]-a[field]);
+   if(ranked.length&&ranked[0][field]!==ranked[1]?.[field])count[ranked[0].d]++;
+  }
+  const freq=Math.max(...count);
+  if(freq>F.length/2)facts.push('<p><bdi>'+moneyDay(count.indexOf(freq))+'</bdi><span>'+T(key,{k:moneyDay(freq),n:moneyDay(F.length)})+'</span></p>');
+ }
+ return facts.length?'<div class="repeats">'+facts.join('')+'</div>':'';
+}
+function printDates(){
+ if(!print||!coverCalendar())return '';
+ const {order,gross}=concentrate(dayData(),portion);
+ let acc=0;
+ const display=order.slice(0,10);
+ return '<div class="bestdates"><h3>'+T('selectedDays')+'</h3>'+
+ table([T('date'),T('before'),T('returns'),T('income'),T('accumulated')],display.map(o=>[e(o.date)+(o.est?' *':''),money(o.v),money(o.refund),money(o.income),pct((acc+=o.v)/gross)]))+
+ helper(T('dayTotal')+' · '+cur+(display.some(o=>o.est)?' · * '+T('included'):''))+'</div>';
+}
+
+'use strict';
 const $=id=>document.getElementById(id);
 const D=JSON.parse($('data').textContent), L=D.locale, rtl=D.dir==='rtl';
 document.documentElement.lang=L; document.documentElement.dir=D.dir;
@@ -380,7 +1048,7 @@ function columns(ds,mode='pair',hero=false){
  ds=ds.map(d=>({...d}));
  if(M.length===1)return ds.map(d=>row(e(d.n),money(d.a[M[0]]))).join('');
  const stack=mode==='stack',diff=mode==='diff',ref=mode==='med'&&F.length>=3?median(F.map(i=>ds[0].a[i])):null;
- const w=print?(hero?540:650):Math.max(260,Math.floor($('paper').clientWidth*(hero&&innerWidth>850?.65:1)));
+ const w=print?(hero?470:650):Math.max(260,Math.floor($('paper').clientWidth*(hero&&innerWidth>900?(coverCalendar()?.65:.52):1)));
  const h=print?218:w<470?245:hero?310:256,small=w<510,top=hero?48:30,bot=h-28;
  let vals=M.filter(valid).flatMap(i=>stack?[sum(ds.map(d=>d.a[i]))]:ds.map(d=>d.a[i]));
  const step=tidy((Math.max(...vals,0)-Math.min(...vals,0))/4);
@@ -540,7 +1208,7 @@ function trajectory(){
  (small?legend(ds.map(d=>({...d,n:d.n+' '+money(d.a[last],true)}))):'')+
  '<svg direction="ltr" role="group" aria-label="'+T('trajectory')+'" viewBox="0 0 '+w+' '+h+'">'+s+targets+'</svg>'+exact(ds)+'</div>';
 }
-function synopsis(){
+function synopsis(flags,warning){
  const net=total(A.net),margin=total(A.margin),inc=total(A.income),other=net-margin;
  const un=-value(kind('unknown').filter(r=>r.v<0));
  const gaps=F.filter(i=>A.margin[i]<0);
@@ -563,15 +1231,12 @@ function synopsis(){
  row(T(M.length===1?'margin':lead==='balance'?'net':'margin'),money(lead==='balance'&&M.length>1?net:margin,true),'large');
  let amountEst=sum(R.filter(r=>r.est).map(r=>Math.abs(r.v)));
  const fact=notes.length?'<p class="asideNote">'+prose(notes[0])+'</p>':'';
- let sideDetail=row(T('income'),money(inc))+row(T(mapLabel('expense')),money(total(A.expense)))+
-   (kind('work').length?row(T('work'),money(total(A.work))):'')+
-   (kind('tax').length?row(T('tax'),money(total(A.tax))):'')+
-   (side.length?row(T('margin'),money(margin,true)):'')+
-   (other?row(T('sumOther'),money(other,true)):'')+
-   (lead==='balance'&&M.length>1?'':row(T('net'),money(net,true),'last'))+
-   (un?helper(T('withheld')+' · '+money(un)):'')+(incoming?helper(T('unknownIn')+' · '+money(incoming)):'');
- return '<h1>'+(ed.headline?prose(ed.headline):headline)+'</h1><p class="deck">'+(ed.deck?prose(ed.deck):deck)+'</p>'+
- '<div class="lead"><div>'+coverArt()+'</div><aside><div class="eyebrow">'+T('periodEnd')+' · '+cur+'</div>'+prominent+sideDetail+fact+'</aside></div>'+
+ const dial=coverCalendar();
+ let supplemental='<div class="moreOnLead">'+(dial?'<div class="lead"><div>'+coverArt()+'</div><aside><div class="eyebrow">'+T('periodEnd')+' · '+cur+'</div>'+prominent+fact+'</aside></div>'+dayTable():
+   (fact?'<div class="quote">'+fact+'</div>':'')+(lead==='accounts'&&side.length?'<div class="sides">'+prominent+'</div>':''))+'</div>';
+ const unknown=(un?helper(T('withheld')+' · '+money(un)):'')+(incoming?helper(T('unknownIn')+' · '+money(incoming)):'');
+ return makeHero(ed.headline?prose(ed.headline):headline,ed.deck?prose(ed.deck):deck,flags,warning)+unknown+supplemental+
+
  (amountEst?'<div class="uncertain">'+T('estimate')+' <bdi>'+money(amountEst)+'</bdi>. '+(strict?T('knownOnly'):'<button data-toggle="strict">'+T('strict')+' ↗</button>')+'</div>':'');
 }
 function driver(){
@@ -645,7 +1310,7 @@ function projectCalendar(){
  '</div></div>'+helper(T(projectMode)+' · '+cur+(F.length===M.length?'':' · '+T('legend')))+matrix(current,true);
 }
 function projects(){
- return chapter('projects',T('proceeds'),helper(T('projectNote')),projectRows()+
+ return chapter('projects',T('proceeds'),helper(T('projectNote')),(lead!=='projects'?rankShift():'')+projectRows()+
  (M.length>1?'<div id="projectcal">'+projectCalendar()+'</div>':''));
 }
 function balance(){
@@ -683,17 +1348,24 @@ function render(){
  }
  const keys=['balance','accounts'].includes(lead)?['balance','spending','earnings','projects']:lead==='projects'?['projects','earnings','spending','balance']:lead==='spending'?['spending','earnings','projects','balance']:['earnings','projects','spending','balance'];
  const active=keys.filter(k=>body[k]);
- $('nav').innerHTML=['overview',...active,'coverage'].map(k=>'<a href="#'+k+'">'+T(k)+'</a>').join('');
+ const river=R.length?flowFeature():'';
+ $('nav').innerHTML=['overview',...(river?['flow']:[]),...active,'coverage'].map(k=>'<a href="#'+k+'">'+T(k)+'</a>').join('');
  const flags=[view,cur,strict?tr('strict'):R.some(r=>r.est)?tr('included'):null].filter(Boolean).join('   /   ');
  const warning=[...(F.length<M.length?[tr('partialNote')]:[]),...D.omissions];
- $('paper').innerHTML='<article id="overview"><div class="eyebrow">'+e(flags)+'</div>'+
- (R.length?synopsis():'<h1>'+T(empty?'noData':'zero')+'</h1>')+
- (warning.length?'<p class="limits">'+warning.map(e).join(' ')+'</p>':'') +trajectory()+'</article>'+
+ const caution=warning.map(e).join(' ');
+ const article=R.length?synopsis(flags,caution):'<div class="no-data"><div class="eyebrow">'+e(flags)+'</div><h1>'+T(empty?'noData':'zero')+'</h1><p class="limits">'+caution+'</p></div>';
+ $('paper').innerHTML='<article id="overview">'+article+'</article>'+river+(R.length?pulse():'')+
  active.map(k=>body[k]()).join('')+coverage();
+ if(print&&$('spending'))$('spending').insertAdjacentHTML('beforeend',printDates());
+ const b=$('balance');
+ if(b&&R.length)(b.querySelector('.intro')||b.querySelector('h2')).insertAdjacentHTML('afterend',trajectory());
+ if(!coverCalendar()&&calendarPossible()&&dayData().filter(d=>d.v).length>65&&$('spending')){
+   $('spending').insertAdjacentHTML('beforeend','<div class="hero circular extra"><div class="opening"><div class="micro">'+T('yearArt')+'</div><h2>'+T('concentration')+'</h2><p class="intro">'+T('spendNote')+'</p><div id="lens">'+lens()+'</div></div><div class="heroArt"><div id="wheelArt">'+wheelArt()+'</div>'+wheelExplain()+'</div></div>'+dayTable())
+ }
  document.querySelectorAll('section').forEach((s,i)=>s.querySelector('.chapter').prepend(String(i+1).padStart(2,'0')+'   /   '));
 }
 function change(){
- $('tip').hidden=true;selected=[];projectMode='remaining';independent=false;expanded=false;render();
+ $('tip').hidden=true;portion=50;chosenDay=null;flowView='all';selected=[];projectMode='remaining';independent=false;expanded=false;render();
 }
 function pop(el,x,y){
  const node=$('tip');
@@ -704,7 +1376,7 @@ function pop(el,x,y){
  node.style.left=Math.max(6,Math.min(innerWidth-node.offsetWidth-6,left+12))+'px';
  node.style.top=Math.max(4,top+node.offsetHeight+14>innerHeight?top-node.offsetHeight-10:top+12)+'px';
 }
-$('name').textContent=tr('name');
+$('name').textContent=tr('name');$('special').textContent=tr('special');
 $('issue').innerHTML=(D.demo?'<span>'+T('demo')+'</span>':'')+T(D.scope)+' <strong>'+D.year+'</strong>';
 $('currency').innerHTML=D.panels.map((p,i)=>opt(i,p.currency)).join('');
 $('currency').hidden=D.panels.length===1;

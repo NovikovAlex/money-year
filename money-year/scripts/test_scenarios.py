@@ -3,6 +3,8 @@ import json
 import subprocess
 import sys
 import unittest
+from datetime import date
+from decimal import Decimal
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -62,6 +64,35 @@ class Scenarios(unittest.TestCase):
         self.assertEqual(total(p, project="Перевод путеводителя"), 354_000)
         self.assertEqual(total(p, project="Курс по редактированию"), 147_000)
         self.assertEqual(total(p, "capital"), -480_000)
+
+    def test_home_receipts(self):
+        book = example("home")
+        rows = book["rows"]
+        self.assertEqual(len(rows), 400)
+        expected = {
+            "Продукты": ("b", [320, 295, 340, 315, 285, 301, 357, 355, 346, 349, 330, 388]),
+            "Транспорт": ("a", [84, 60, 55, 90, 45, 68, 60, 76, 71, 80, 40, 65]),
+            "Спорт и досуг": ("a", [124, 168, 250, 104, 220, 122, 134, 91, 209, 111, 133, 117]),
+        }
+        days = set()
+        for label, (account, amounts) in expected.items():
+            monthly = [0] * 12
+            for r in rows:
+                if r.get("label") != label:
+                    continue
+                self.assertEqual((r["account"], r["kind"]), (account, "expense"))
+                self.assertRegex(r["amount"], r"^-\d+\.\d{2}$")
+                posted = date.fromisoformat(r["date"])
+                days.add(posted)
+                monthly[posted.month - 1] -= Decimal(r["amount"])
+            self.assertEqual(monthly, amounts)
+        self.assertTrue(200 < len(days) < 300)
+        self.assertEqual({d.weekday() for d in days}, set(range(7)))
+        card = Decimal(book["accounts"][1]["opening"])
+        for r in sorted(rows, key=lambda x: x["date"]):
+            if r["account"] == "b":
+                card += Decimal(r["amount"])
+                self.assertLessEqual(card, 0)
 
     def test_salary(self):
         p = panel("salary")

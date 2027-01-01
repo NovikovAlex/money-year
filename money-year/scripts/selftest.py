@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 sys.dont_write_bytecode=True
 from report import check, page, Invalid, unique_keys
 from demo import example
+import brief
 import ingest
 
 def account(key,currency="EUR",digits=2):
@@ -124,6 +125,109 @@ class Ledger(unittest.TestCase):
         a["coverage"]=[a["active"]]
         self.assertEqual(panel(b)["months"][:2],["partial","ok"])
         self.assertTrue(panel(b)["accounts"][0]["full"])
+
+    def test_daily_calendar(self):
+        leap=panel(book())["daily"]
+        self.assertEqual(len(leap),366)
+        self.assertEqual(leap[0],[0,1,"ok",0,0,0,0,0,0])
+        self.assertEqual(leap[59],[1,29,"ok",0,0,0,0,0,0])
+        self.assertEqual(leap[60][:2],[2,1])
+        self.assertEqual(leap[-1][:2],[11,31])
+        regular=panel(example())["daily"]
+        self.assertEqual(len(regular),365)
+        self.assertEqual(regular[59][:2],[2,1])
+
+    def test_daily_coverage(self):
+        b=book(row("p","-1.10","expense",label="A",date="2024-01-03"),
+               row("q","800","income",label="A",account="j",date="2024-01-03"))
+        a=b["accounts"][0]
+        a.update(active=["2024-01-02","2024-01-05"],coverage=[["2024-01-03","2024-01-05"]])
+        other=account("b")
+        other.update(active=["2024-01-03","2024-01-04"],coverage=[["2024-01-04","2024-01-04"]])
+        b["accounts"].extend([other,account("j","JPY",0)])
+        eur,jpy=check(b)[0]["panels"]
+        self.assertEqual([r[2] for r in eur["daily"][:6]],["-","gap","partial","ok","ok","-"])
+        self.assertEqual(eur["daily"][2],[0,3,"partial",110,0,0,0,0,0])
+        self.assertEqual(jpy["daily"][2],[0,3,"ok",0,0,0,0,800,0])
+        self.assertEqual(eur["months"][0],"partial")
+        self.assertEqual(jpy["months"][0],"ok")
+
+    def test_daily_amounts_and_privacy(self):
+        guess=dict(estimated=True,evidence="PRIVATE")
+        split=row("PRIVATE","-8",memo="PRIVATE",bank_id="PRIVATE")
+        del split["kind"]
+        split["parts"]=[dict(kind="expense",amount="-2.11",label="First"),
+                        dict(kind="expense",amount="-3.35",label="Second",**guess),
+                        dict(kind="tax",amount="-2.54",label="Tax")]
+        b=book(split,row("a","-1.03","expense",label="First",account="b"),
+               row("b","0.23","refund",label="First"),
+               row("c","0.75","refund",label="Second",**guess),
+               row("d","12.03","income",label="Job",project="X"),
+               row("e","-14","income_refund",label="Job",project="X"),
+               row("f","3.11","income",label="Job",**guess),
+               row("g","-5","income_refund",label="Job",**guess),
+               row("h","-2","work",label="Work"),row("i","0.50","work_refund",label="Work"),
+               row("j","-20","outside"),row("k","25","unknown"))
+        b["accounts"].append(account("b"))
+        p=panel(b)
+        self.assertEqual(p["daily"][59],[1,29,"ok",314,335,23,75,-197,-189])
+        self.assertNotIn("PRIVATE",json.dumps(p))
+        self.assertTrue(all(len(r)==9 and all(type(v) is int for v in r[3:]) for r in p["daily"]))
+        for data in (p,panel(example())):
+            for m in range(12):
+                days=[d for d in data["daily"] if d[0]==m]
+                for flag in (0,1):
+                    cells=[c for c in data["cells"] if c[0]==m and c[4]==bool(flag)]
+                    self.assertEqual(sum(d[5+flag]-d[3+flag] for d in days),
+                                     sum(c[-1] for c in cells if c[1]=="expense"))
+                    self.assertEqual(sum(d[7+flag] for d in days),
+                                     sum(c[-1] for c in cells if c[1]=="income"))
+
+    def test_day_concentration_home(self):
+        p=brief.build(example("home"))["panels"][0]
+        for mode,gross,thresholds in (
+                ("with_estimates",2603800,[(4,713774),(10,1310156),(17,1978156),(83,2346760)]),
+                ("without_estimates",2404800,[(4,619016),(10,1206991),(19,1809091),(87,2164492)])):
+            c=p[mode]["day_concentration"]
+            self.assertEqual((c["active_days"],c["gross"]),(238,gross))
+            self.assertEqual(c["thresholds"],{
+                str(q):dict(days=n,amount=v) for q,(n,v) in zip((25,50,75,90),thresholds)})
+            self.assertEqual(len(c["top_days"]),10)
+            self.assertEqual(sum(r["amount"] for r in c["top_days"]),c["thresholds"]["50"]["amount"])
+            self.assertEqual(c["top_days"][0],dict(date="2025-03-12",amount=215505))
+        self.assertEqual(p["with_estimates"]["day_concentration"]["top_days"][1],
+                         dict(date="2025-07-22",amount=199165))
+        self.assertEqual(p["without_estimates"]["day_concentration"]["top_days"][1],
+                         dict(date="2025-06-23",amount=170659))
+
+    def test_day_concentration_gross_and_ties(self):
+        b=book(row("a","-0.25","expense",label="A",date="2024-12-31"),
+               row("b","-0.10","expense",label="B"),
+               row("c","-0.15","expense",label="C",estimated=True,evidence="Test"),
+               row("d","-0.25","expense",label="D",date="2024-01-01"),
+               row("e","-0.25","expense",label="E",date="2024-04-04",estimated=True,evidence="Test"),
+               row("f","1.00","refund",label="A"),row("g","-3","work",label="Work"))
+        p=brief.build(b)["panels"][0]
+        c=p["with_estimates"]["day_concentration"]
+        self.assertEqual((c["active_days"],c["gross"]),(4,100))
+        self.assertEqual([r["date"] for r in c["top_days"]],
+                         ["2024-01-01","2024-02-29","2024-04-04","2024-12-31"])
+        self.assertEqual(c["thresholds"]["50"],dict(days=2,amount=50))
+        self.assertEqual(c["thresholds"]["90"],dict(days=4,amount=100))
+        strict=p["without_estimates"]["day_concentration"]
+        self.assertEqual((strict["active_days"],strict["gross"]),(3,60))
+        self.assertEqual(strict["thresholds"]["50"],dict(days=2,amount=50))
+
+    def test_day_concentration_requires_full_year_and_purchases(self):
+        b=book(row("a","-1","expense",label="A",estimated=True,evidence="Test"))
+        p=brief.build(b)["panels"][0]
+        self.assertIsNone(p["without_estimates"]["day_concentration"])
+        self.assertEqual(p["with_estimates"]["day_concentration"]["thresholds"]["25"],
+                         dict(days=1,amount=100))
+        b["accounts"][0]["coverage"]=[["2024-01-02","2024-12-31"]]
+        self.assertIsNone(brief.build(b)["panels"][0]["with_estimates"]["day_concentration"])
+        b["accounts"].append(account("b"))
+        self.assertIsNone(brief.build(b)["panels"][0]["with_estimates"]["day_concentration"])
 
     def test_account_comparison(self):
         b=example("family")

@@ -1,7 +1,10 @@
 """Вымышленные реестры за 2025 год. Запуск: python demo.py example.json [--case salary]."""
 import argparse
 import json
+from calendar import monthrange
+from datetime import date
 from pathlib import Path
+from random import Random
 
 
 def account(key, currency, count, inflow, outflow, opening=None, closing=None, *, coverage=None, digits=2):
@@ -38,20 +41,47 @@ class Sample:
 
 def home():
     book = Sample(
-        account("a", "EUR", 95, 39230, 33072, 5100, 11258),
-        account("b", "EUR", 24, 3960, 3981, -130, -151),
+        account("a", "EUR", 250, 39230, 33072, 5100, 11258),
+        account("b", "EUR", 150, 3960, 3981, -130, -151),
         omissions=["Нет выписки по счёту, на который в сентябре ушли 640 €."],
     )
     add = book.add
+    rng = Random(2414)
+    extra_receipts = []
+
+    def purchases(month, euros, label, chances, account="a"):
+        # Вероятность покупки по дням недели с понедельника. В конце недели закупки крупнее.
+        baskets = []
+        for day in range(1, monthrange(2025, month)[1] + 1):
+            weekday = date(2025, month, day).weekday()
+            if rng.random() * 100 < chances[weekday]:
+                weight = 4 + int(rng.random() * 28)
+                if label == "Продукты" and weekday in (4, 5):
+                    weight += 23
+                baskets.append((day, weight))
+        # Разности накопленных сумм в целых центах сохраняют месячный итог.
+        total = sum(weight for _, weight in baskets)
+        used = paid = 0
+        for index, (day, weight) in enumerate(baskets):
+            used += weight
+            target = euros * 100 * used // total
+            cents, paid = target - paid, target
+            receipt = (month, day, f"-{cents // 100}.{cents % 100:02d}", "expense", label, account)
+            # Первый чек занимает место исходной строки, остальные не меняют номера других операций.
+            if index == 0:
+                add(*receipt)
+            else:
+                extra_receipts.append(receipt)
+
     food = [320, 295, 340, 315, 285, 301, 357, 355, 346, 349, 330, 388]
     travel = [84, 60, 55, 90, 45, 68, 60, 76, 71, 80, 40, 65]
     leisure = [124, 168, 250, 104, 220, 122, 134, 91, 209, 111, 133, 117]
     for m in range(1, 13):
         add(m, 4, 2700, "income", "Оклад")
         add(m, 5, -960, "expense", "Жильё")
-        add(m, 11, -food[m - 1], "expense", "Продукты", account="b")
-        add(m, 19, -travel[m - 1], "expense", "Транспорт")
-        add(m, 22, -leisure[m - 1], "expense", "Спорт и досуг")
+        purchases(m, food[m - 1], "Продукты", (29, 31, 34, 32, 49, 73, 17), account="b")
+        purchases(m, travel[m - 1], "Транспорт", (33, 34, 34, 32, 29, 12, 8))
+        purchases(m, leisure[m - 1], "Спорт и досуг", (7, 15, 12, 18, 45, 63, 26))
         add(m, 25, -330, "internal", pair=f"p{m}")
         add(m, 26, 330, "internal", account="b", pair=f"p{m}")
         add(m, 28, -400, "capital")
@@ -72,22 +102,24 @@ def home():
     add(9, 13, -245, "unknown")
     add(11, 10, -1270, "expense", "Обустройство дома")
     add(12, 21, 690, "income", "Премия")
+    for receipt in extra_receipts:
+        add(*receipt)
     book.story(
         "EUR",
-        "Обустройство дома обошлось дороже двух поездок",
-        "Даже без спорной покупки в июле разница составила 1 090 €. На дом ушло 3 370 €, а на поездки после возврата 2 280 €. "
-        "Если июльский платёж на 1 990 € был за мебель, расходы на обустройство вырастут до 5 360 €.",
+        "Половина расходов пришлась на десять дней",
+        "В шесть из этих дней платили за квартиру, в три покупали вещи для дома, в один оплачивали поездку. "
+        "Назначение июльского платежа на 1 990 € пока под вопросом.",
         "Покупки для дома пришлись на март, июль и ноябрь. "
         "В каждом из этих месяцев расходы превысили доход. Июльский платёж учтён предположительно.",
         "На покупку активов уходило по 400 € в месяц. Сколько эти активы стоили в конце года, по выпискам не видно.",
         "В сентябре 640 € ушли на другой свой счёт. Назначение ещё одного платежа на 245 € неизвестно.",
     )
     book.data["editorial"]["EUR"].update(
-        lead="spending", focus=["Обустройство дома", "Поездки"],
+        cover="calendar", emphasis="десять дней", lead="spending", focus=["Обустройство дома", "Поездки"],
         annotation={"month":7, "text":"Июль · возможно, 1 990 € за мебель"},
         chapters={
-            "spending":dict(title="На жильё ушло 45% личного бюджета",
-                body="Каждый месяц за жильё платили 960 €. За год набралось 11 520 €. Остальная часть бюджета менялась гораздо сильнее."),
+            "spending":dict(title="Дом обошёлся дороже двух поездок",
+                body="Даже без спорной покупки в июле на обустройство дома ушло 3 370 €. Поездки после возврата стоили 2 280 €. Аренда учтена отдельно, по 960 € в месяц."),
             "earnings":dict(title="Оклад обеспечил 83% дохода",
                 body="Каждый месяц приходило по 2 700 €. В шести месяцах к окладу добавлялись гонорары. В декабре одновременно пришли оплата перевода и премия."),
             "projects":dict(title="Путеводитель принёс на 2 070 € больше, чем курс",
@@ -117,7 +149,7 @@ def salary():
         "В августе на лечение зубов ушло 132 000 ₽. Остальные расходы за год составили 1 020 000 ₽.",
         "Если оставить только оклад и исключить разовую оплату лечения, за год останется 84 000 ₽.",
     )
-    book.data["editorial"]["RUB"].update(lead="earnings",
+    book.data["editorial"]["RUB"].update(lead="earnings", emphasis="48 000 ₽",
         annotation={"month":12, "text":"Декабрь · разовая премия 120 000 ₽"})
     return book.data
 
@@ -154,7 +186,7 @@ def family():
         "Перевод на 1 600 € списали 31 января и зачислили 1 февраля. Из-за этого январский итог занижен, а февральский завышен на ту же сумму.",
         "Сентябрьская поездка стоила 1 800 €. Из них 1 140 € заплатили за отель и 660 € за билеты.",
     )
-    book.data["editorial"]["EUR"].update(lead="accounts", account={"id":"joint", "label":"Общий счёт"},
+    book.data["editorial"]["EUR"].update(lead="accounts", emphasis="600 €", account={"id":"joint", "label":"Общий счёт"},
         annotation={"month":1, "text":"Зачисление прошло только в феврале"})
     return book.data
 
@@ -194,7 +226,7 @@ def freelance():
         "Аренда рабочего места стоила 3 600 $ за год. Эти расходы и налоги не распределены по заказам.",
         "В декабре типография вернула 400 $. Возврат уменьшил стоимость печати фотокниги до 3 400 $ за год.",
     )
-    book.data["editorial"]["USD"].update(lead="projects")
+    book.data["editorial"]["USD"].update(lead="projects", emphasis="3 600 $")
     return book.data
 
 
