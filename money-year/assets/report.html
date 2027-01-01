@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Год в деньгах</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172a2a;--paper:#fff1e5;--sea:#006b70;--cherry:#952e4c;--soft:#efe1d3;--rule:#c9b9aa;--muted:#625951;--blue:#466388;--serif:Georgia,Cambria,serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.48 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums}
+header,main,footer,.tools{margin:auto;width:min(1200px,92%)}header,.tools,.flex,.row,.legal,.flag,.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:3px double;padding:16px 0 14px}header b{font:700 clamp(38px,4.4vw,60px)/1 var(--serif);letter-spacing:-.06em}header span,.kicker,.mark{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:1.55px}.kicker,.mark,.neg{color:var(--cherry)}.pos{color:var(--sea)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 38px/1.11 var(--serif);letter-spacing:-.037em;text-wrap:balance}h1{font-size:clamp(38px,4.25vw,62px);max-width:1070px;margin:9px 0 14px}h3{font-size:24px;font-weight:bold}p{color:#4a433d;text-wrap:pretty}article,aside,.kpi{min-width:0}a,button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;text-decoration:none;padding:0}a:hover,button:hover{color:var(--sea)}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #33548c;outline-offset:3px}label,button{touch-action:manipulation}.tools{font-size:13px;font-weight:600;min-height:44px;border-bottom:1px solid var(--ink);padding:6px 0;flex-wrap:wrap}.tools select,.tools a{padding:4px 2px}.tools label{display:flex;align-items:center;gap:6px}.tools input{accent-color:var(--sea)}.tools select{max-width:140px;background:var(--paper)}.bar{background:var(--paper);position:sticky;top:0;z-index:10}.flex{justify-content:flex-start;flex-wrap:wrap}.nav{gap:21px}html{scroll-padding-top:80px}.chapter{padding-top:24px;margin-top:27px;border-top:2px solid var(--ink)}.chapter:first-child{margin:0;border:0}.dek{max-width:930px;font-size:17px;line-height:1.48}.small,small{font-size:13px;color:var(--muted);line-height:1.48}.flag{margin-top:13px;padding:7px 12px;border-left:3px solid var(--cherry);background:#f6e5d6;display:block;font-size:13px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin:23px 0 25px;border-block:1px solid;padding-block:16px}.kpi{padding:0 6%;border-left:1px solid var(--rule)}.kpi:first-child{border:0;padding-left:0}.kpi:last-child{padding-right:0}.kpi strong{display:block;font:normal clamp(23px,2.38vw,36px)/1.2 var(--serif);letter-spacing:-.035em;margin:5px 0;overflow-wrap:anywhere}.kpi b{font-size:13px}.head{margin:9px 0;flex-wrap:wrap}.switch{display:flex;border:1px solid #ab9e92;font-size:13px;font-weight:600}.switch button{padding:6px 11px}.switch button+button{border-left:1px solid #ab9e92}button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+.duo{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);gap:30px;margin:22px 0}.duo aside{border-left:1px solid var(--rule);padding-left:28px}.duo h3{margin-bottom:5px}.chart{position:relative;margin:8px 0}.chart svg,.tile svg,.spark{width:100%;display:block;overflow:visible}.chart .zones{display:flex;position:absolute;inset:0 1.6% 0 9.5%}.zones button{flex:1;min-width:0}.zones button:hover,.zones button:focus-visible{background:#58463210}.rank{display:block;margin:11px 0;width:100%;text-align:left}.rank .row{font-size:14px;gap:5px}.row b,.row span,.row strong{overflow-wrap:anywhere}.row strong{font-weight:500;flex-shrink:0;max-width:51%}.rail{display:block;height:8px;background:var(--soft);margin-top:5px}.rail i,.seg{display:block;height:100%;background:var(--sea)}.legend{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px}.legend i{display:inline-block;width:10px;height:10px;margin-right:5px}.context{font:normal 18px/1.48 var(--serif);border-block:1px solid var(--rule);padding:13px 15px;background:#f8e7d8;margin:18px 0}.context b{color:var(--cherry)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px}.strip p{border-top:1px solid var(--ink);padding:10px 0 3px;font-size:14px}.strip em{font:italic 24px/1 var(--serif);color:var(--sea);display:block;margin-bottom:6px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 30px;margin-top:18px}.tile{border-top:1px solid var(--rule);padding-top:8px;text-align:left;overflow-wrap:anywhere}.tile .row{font-size:15px}.tile small{display:block;margin:2px 0 5px}.tile svg{height:auto}.tile:hover,.tile:focus-visible{background:#f9e8d9}.tile[aria-pressed=true]{background:#f7e6d5;color:var(--ink);border-color:var(--sea)}#comparison{margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}#comparison .chart{max-width:880px;margin:0 auto}.darkbtn{background:var(--ink);color:var(--paper);padding:5px 12px;font-size:13px}.darkbtn:hover{background:var(--sea);color:white}.textbtn{font-weight:600;color:var(--sea);font-size:13px;padding-block:6px}.scroll{overflow-x:auto;margin:9px 0}.scroll table{width:100%;border-collapse:collapse;min-width:860px;font-size:12px;text-align:right}.scroll th{font-weight:600}.scroll td,.scroll th{border-bottom:1px solid var(--rule);padding:6px 5px;line-height:1.35}.scroll td:first-child,.scroll th:first-child{text-align:left;max-width:140px;overflow-wrap:anywhere;position:sticky;left:0;background:var(--paper)}.scroll td.mo{text-align:center}.scroll td.sel{outline:1px solid var(--ink);outline-offset:-1px}.scroll th.mo{text-align:center}
+.matrix{margin-top:25px}.matrix h3{margin-bottom:6px}.flow{margin:12px 0}.flowline{display:grid;grid-template-columns:31% 1fr 22%;gap:12px;align-items:center;border-bottom:1px solid var(--rule);padding-block:8px;font-size:14px}.flowline strong{text-align:right;overflow-wrap:anywhere}.flowline .line{height:13px;position:relative}.line i{position:absolute;height:13px}.subtotal{font-weight:bold;border-bottom:1px solid var(--ink)}.trust .row{font-size:13px;padding:7px 0;border-bottom:1px solid var(--rule)}.trust p{margin:7px 0}.trust h3{margin:0 0 8px}#hover{position:fixed;z-index:20;display:none;background:var(--ink);color:var(--paper);max-width:min(340px,88%);padding:10px 14px;font-size:13px;white-space:pre-line;pointer-events:none;overflow-wrap:anywhere}.print{display:none}footer{margin-top:24px;border-top:2px solid;padding:14px 0 36px;font-size:12px;color:var(--muted)}.scope{font-weight:600;color:var(--sea)}.pad{margin-top:9px}
+@media(max-width:940px){.duo{grid-template-columns:1fr;gap:16px}.duo aside{border:0;border-top:1px solid var(--rule);padding:16px 0 0}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{gap:6px}.nav{gap:13px}.kpis{grid-template-columns:1fr 1fr;padding:0}.kpi{padding:11px 4%}.kpi:nth-child(odd){border:0;padding-left:0}.kpi:nth-child(-n+2){border-bottom:1px solid var(--rule)}.kpi strong{font-size:26px}header span{font-size:10px}html{scroll-padding-top:110px}}
+@media(max-width:650px){header b{font-size:31px}header span:first-child{display:none}header span{max-width:35%;text-align:right;font-size:10px}.bar{position:static}.tools,.tools .flex{font-size:12px;gap:7px}.tools .nav{width:100%;gap:16px}.tools a{font-size:13px}.tools select{padding-inline:0;max-width:115px}h1{font-size:34px}h2{font-size:29px}h3{font-size:22px}.dek{font-size:15px}.tiles,.strip{grid-template-columns:1fr;gap:14px}.kpi b{font-size:12px}.kpi strong{font-size:22px}.kpi .small,small{font-size:11px}.switch button{padding:6px 8px}.flowline{grid-template-columns:35% 1fr 28%;font-size:12px;gap:6px}.strip em{display:inline;margin-right:9px}.context{font-size:17px}html{scroll-padding-top:12px}.legal{display:block}.chapter{margin-top:21px;padding-top:16px}.row{gap:6px}}
+@page{size:A3 portrait;margin:13mm}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:13px}.bar,.switch,.textbtn,#hover,#comparison,.screen,.darkbtn{display:none!important}.print{display:block}main,header,footer{width:100%}.chapter:not(:first-child){break-before:page;margin-top:3px}.tiles{grid-template-columns:repeat(3,1fr);gap:12px 24px}.tile,.strip p,.rank,.flowline,.kpi,tr,.chart,.head{break-inside:avoid}.tile svg{max-height:92px}h1{font-size:41px}h2{font-size:33px}.scroll{overflow:visible}.scroll table{min-width:0;font-size:11px}.scroll td:first-child,.scroll th:first-child{position:static}.scroll td,.scroll th{padding:6px 3px}.duo{grid-template-columns:1.7fr 1fr}.duo aside{border:0;border-left:1px solid var(--rule);padding:0 0 0 20px}.kpis{grid-template-columns:repeat(4,1fr)}.kpi strong{font-size:27px}.kpi b{font-size:12px}.small{font-size:12px}.strip{grid-template-columns:repeat(3,1fr)}.rank .row{font-size:13px}header b{font-size:45px}h3,.kicker{break-after:avoid}.zones{display:none!important}.scroll td.mo{overflow-wrap:anywhere}}
+.trail aside .row{padding-block:8px;border-block-end:1px solid var(--rule);font-size:14px}.spending{padding-bottom:18px;border-bottom:1px solid var(--ink)}.trail{border-top:1px solid var(--ink);padding-top:17px}.kpi .small,.dek,.flag{text-wrap:pretty}.row strong{white-space:normal}.tile .row b{font-size:14px}
+@media print{.spending,.trail{break-inside:avoid}.spending .chart svg,.trail .chart svg{height:217px}.spending .rank{margin-block:8px}.tiles{margin-top:12px}.spending{padding-bottom:10px;margin-block:16px}.strip p{font-size:15px}.duo{gap:23px}.flowline{font-size:15px}.rank .row{font-size:14px}.matrix{break-inside:avoid}.matrix h3{margin-bottom:7px}.scroll table{font-size:12px}.trust p{font-size:13px}.trust .row{font-size:14px}.trail{padding-top:14px}.chart svg text{font-weight:500}#overview .duo{margin-block:27px}.kicker{font-size:12px}.kpi b{font-size:13px}}
+.chart svg text{paint-order:stroke;stroke-width:2px;stroke:var(--paper)}.bar button:hover,.nav a:hover{text-decoration:underline}.line i.join{position:absolute;height:calc(100% + 15px);border-left:1px dotted #ac9585;top:100%}.flowline:last-child .join{display:none}.trunc{overflow-wrap:anywhere}.kpi .small{display:block}
+@media print{.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.positions{margin-top:22px;border-top:1px solid;padding:15px 0 0;break-inside:avoid}.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:12px 0}.pgrid strong{display:block;font:normal 23px/1.3 var(--serif);margin:4px 0;overflow-wrap:anywhere}.pgrid span{font-size:14px;font-weight:600}.positions p{border-top:1px solid var(--rule);padding-top:8px}.kpi b,.pgrid .small,.kpi .small{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.pgrid{grid-template-columns:1fr;gap:12px}.pgrid>div{display:grid;grid-template-columns:1fr auto;align-items:center}.pgrid .small{grid-column:span 2}.pgrid strong{font-size:21px}}
+@media print{.positions{margin-top:20px}.pgrid strong{font-size:21px}.pgrid .small{font-size:13px}.positions p{font-size:12px}.pgrid{margin-block:9px}}
+</style></head>
+<body><header><span id="stamp"></span><b id="mast">Год в деньгах</b><span id="edition"></span></header>
+<div class="bar"><nav class="tools"><div class="flex nav"><a href="#overview">Обзор</a><a href="#spending">Траты</a><a href="#bridge">Сверка</a></div>
+<div class="flex"><select id="currency" aria-label="Валюта"></select><select id="period" aria-label="Период"></select><label id="est"><input id="strict" type="checkbox">Без оценок</label><button id="print" class="textbtn">Печать ↗</button></div></nav></div>
+<main id="paper"></main><footer><div class="legal"><span>Источник данных &nbsp; / &nbsp; выписки и пояснения владельца</span><span>Частная копия · автономный отчёт</span></div></footer>
+<div id="hover" role="tooltip"></div>
+<script id="data" type="application/json">__REPORT_INPUT__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),raw=JSON.parse($('data').textContent);
+const names='Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' '),m=names.map((n,i)=>i===4?'Май':n.slice(0,3)),all=m.map((_,i)=>i);
+const sea='#006b70',wine='#952e4c',blue='#466388',ink='#172a2a',gray='#887664',cols=[sea,wine,blue,'#96601a'];
+const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),sum=a=>a.reduce((s,n)=>s+n,0),pc=(a,b)=>b>0?Math.round(a/b*100)+'%':'н/д';
+let C,rows,scale,M,month,print=false,mode=0,compare=[],expanded=false,strict,periodLabel;
+const lbl={income:'Доход',expense:'Личные расходы',work:'Затраты на работу',tax:'Уплаченные налоги',financing:'Тело долга',capital:'Движение капитала',outside:'Свои счета вне обзора',settlement:'Взаиморасчёты',internal:'Парные переводы и обмены',unknown:'Не определено'};
+const line=(a,b)=>'<div class="row"><span>'+a+'</span><strong>'+b+'</strong></div>';
+const data=(k,by='type')=>rows.filter(r=>r[by]===k);
+const val=(rs,months=M)=>sum(rs.filter(r=>months.includes(r.i)).map(r=>r.v));
+const series=rs=>all.map(i=>val(rs,[i]));
+const amount=(n,d=C.digits)=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}).format(n/scale||0).replace('-','−');
+const money=n=>amount(n)+' '+C.currency, sn=n=>(n>0?'+':'')+amount(n), biggest=a=>Math.max(1,...a.map(Math.abs));
+const valid=i=>C.months[i]!=='gap',pctLabel=n=>C.months[n]==='partial'?'*':'';
+function group(rs,key,sign=1){
+ const bins=new Map();
+ for(const r of rs){const tag=r[key]||'Без привязки';if(!bins.has(tag))bins.set(tag,[]);bins.get(tag).push(r)}
+ return Array.from(bins,([n,set])=>({n,a:series(set).map(v=>v*sign),v:val(set)*sign,set})).sort((a,b)=>b.v-a.v)
+}
+function range(){
+ const n=Number($('period').value);month=n;
+ $('mast').textContent=spanText()==='Весь год'?'Год в деньгах':'Личный отчёт';$('period').options[0].textContent=spanText();$('stamp').textContent=spanText()==='Весь год'?'Годовой разбор':'Часть года · '+spanText();
+ M=!n?all:n<=12?[n-1]:all.filter(i=>Math.floor(i/3)===n-13);
+ periodLabel=!n?(spanText()==='Весь год'?'':spanText()+' · ')+String(raw.year):n<=12?names[n-1]+' '+raw.year:(n-12)+' квартал '+raw.year;
+}
+function tip(text){return ' data-tip="'+e(text)+'" aria-label="'+e(text)+'"'}
+function t(x,y,txt,a='middle',col=ink,fs=12,bold=400){
+ return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+col+'" font-size="'+fs+'" font-weight="'+bold+'">'+e(txt)+'</text>'
+}
+function rect(x,y,w,h,c,o=1){return '<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" fill="'+c+'" opacity="'+o+'"/>'}
+function legend(a){return '<div class="legend">'+a.map(([name,color])=>'<span><i style="background:'+color+'"></i>'+e(name)+'</span>').join('')+'</div>'}
+
+function chart(ds,lines=false,stack=null){
+ const mob=!print&&innerWidth<620,W=mob?355:694,H=mob?237:280,L=W*.095,R=W*.984,U=26,B=H-35,step=(R-L)/12,X=i=>L+(i+.5)*step;
+ let values=ds.flatMap(d=>d.a.filter((_,i)=>valid(i))),max=Math.max(0,...values),min=Math.min(0,...values);
+ if(!max&&!min)max=scale;
+ let approx=(max-min)/4,pow=10**Math.floor(Math.log10(approx)),u=Math.max(1,Math.ceil([1,1.5,2,2.5,3,4,5,6,8,10].find(v=>v*pow>=approx)*pow)),top=Math.ceil(max/u)*u,low=Math.floor(min/u)*u;
+ let Y=n=>U+(B-U)*(top-n)/(top-low);
+ const mag=Math.max(top,-low)/scale,unit=mag>=1000000000?1e9:mag>=1000000?1e6:mag>=10000?1000:1,unitText=unit===1?'':unit===1000?'тыс. ':unit===1e6?'млн ':'млрд ';
+ const short=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:unit===1?Math.max(C.digits,0):2}).format(n/scale/unit).replace('-','−');
+ let z='<svg aria-hidden="true" viewBox="0 0 '+W+' '+H+'">',zones='';
+ for(let v=low;v<=top;v+=u){
+ const s=short(v);
+ z+=rect(L,Y(v),R-L,v===0?1.3:.7,v===0?'#786957':'#cfbfad')+t(L-5,Y(v)+3,s,'end',gray,Math.min(mob?10:12,(L-6)*1.6/s.length))
+ }
+ all.forEach(i=>{
+ let x=X(i),a=ds.map(d=>d.a[i]),n=a[0],op=M.includes(i)?1:.33;
+ if(month&&M.includes(i))z+=rect(x-step*.48,8,step*.96,B-8,ink,.05);
+ if(!valid(i)){z+=rect(x-step*.46,U,step*.92,B-U,'#9b8c81',.14)+t(x,(U+B)/2,'×','middle',gray,16)}
+ else if(!lines){
+ let col=n<0?wine:ds[0].color;
+ if(stack){let from=0;stack.forEach((g,j)=>{let end=from+g.a[i];z+=rect(x-step*.315,Y(end),step*.63,Y(from)-Y(end),stackColors[j],op);from=end});if(from!==n)throw Error('Не сошлись категории')}else z+=rect(x-step*.315,Math.min(Y(n),Y(0)),step*.63,Math.abs(Y(n)-Y(0)),col,op);
+ let show=n!==0&&((!mob&&short(n).length<8)||n===max||n===min||M.length===1&&M[0]===i);
+ if(show&&short(n).length*(mob?5:6)<step*1.5)z+=t(x,Y(n)+(n<0?14:-6),short(n),'middle',op===1?col:gray,mob?10:11,600)
+ }
+ z+=t(x,H-7,m[i]+pctLabel(i),'middle',op===1?ink:gray,mob?10:12,month&&M.includes(i)?700:400);
+ const details=names[i]+(valid(i)?(C.months[i]==='partial'?' · частично':'')+'\n'+(stack?[...stack,...ds]:ds).map(d=>d.n+'  '+money(d.a[i])).join('\n'):' · нет выписки');
+ zones+='<button type="button" data-month="'+(i+1)+'"'+tip(details)+'></button>';
+ });
+ if(lines)ds.forEach((d,j)=>{
+  let path='',dots='';
+  for(let i of all)if(valid(i)){
+   const x=X(i),y=Y(d.a[i]);path+=(i&&valid(i-1)?'L':'M')+x+' '+y+' ';dots+='<circle cx="'+x+'" cy="'+y+'" r="3.3" fill="'+cols[j]+'" stroke="#fff1e5"/>';
+  }
+  z+='<path d="'+path+'" stroke="'+cols[j]+'" fill="none" stroke-width="2.3" stroke-dasharray="'+['none','7 3','2 3','11 3 2 3'][j]+'"/>'+dots
+ });
+ return '<div class="small">'+unitText+C.currency+' · '+raw.year+' · по датам проведения</div><div class="chart">'+z+'</svg><div class="zones">'+zones+'</div></div>'
+}
+function rank(gs){
+ let peak=biggest(gs.map(q=>q.v));
+ return gs.filter(q=>q.v).map(q=>'<div class="rank">'+line(e(q.n),amount(q.v))+'<span class="rail"><i style="width:'+100*Math.abs(q.v)/peak+'%;background:'+(q.v<0?wine:sea)+'"></i></span></div>').join('')||'<p class="small pad">Нет ненулевых сумм за выбранный период.</p>'
+}
+function tile(d,i){
+ const a=d.a,x=i=>14+26.4*i,top=Math.max(0,...a),bottom=Math.min(0,...a),y=v=>9+60*(top-v)/(top-bottom||1),s=all.filter(i=>C.months[i]==='ok'),avg=s.length?sum(s.map(i=>a[i]))/s.length:0;
+ const peak=Math.max(...a.filter((_,i)=>valid(i))),peakMonth=a.findIndex((v,i)=>v===peak&&valid(i));
+ let z='<svg viewBox="0 0 319 91" aria-hidden="true">';
+ all.forEach(i=>{
+ let v=a[i],c=v<0?wine:v===peak?sea:'#81b4ad';
+ if(valid(i))z+=rect(x(i)-8.8,Math.min(y(v),y(0)),17.6,v?Math.max(.7,Math.abs(y(v)-y(0))):0,c,M.includes(i)?1:.32);
+ else z+=t(x(i),44,'×','middle',gray);
+ z+=t(x(i),85,m[i]+pctLabel(i),'middle',v===peak&&v?ink:gray,10,v===peak&&v?700:400)
+ });
+ z+=rect(2,y(0),315,.9,gray)+(s.length>1?'<path d="M2 '+y(avg)+'H317" stroke="#413c35" stroke-dasharray="3 3"/>':'')+'</svg>';
+ let topText=peak>0?(s.length>1&&a.every(v=>v===peak)?'Без изменений · '+money(peak)+' в месяц':'Пик · '+m[peakMonth].toLowerCase()+' · '+money(peak)):bottom<0?'Преобладают возвраты':'Итог за месяцы равен нулю';
+ return '<button class="tile" data-select="'+i+'" aria-pressed="'+compare.includes(i)+'"><div class="row"><b>'+e(d.n)+'</b><strong>'+amount(d.v)+'</strong></div><small>'+topText+'</small>'+z+'</button>'
+}
+function matrix(title,gs,project=false){
+ if(!gs.length)return '';
+ let max=biggest(gs.flatMap(d=>d.a)),mag=max/scale>=10000?1000:1;
+ let cash=n=>{let v=amount(n/mag,mag>1?1:C.digits);return n&&Number(v.replace('−','-').replace(',','.'))===0?(n<0?'−':'')+'&lt;0,1':v};
+ const cell=(n,i)=>'<td class="mo '+(month&&M.includes(i)?'sel':'')+'"'+(valid(i)?tip(names[i]+' · '+money(n)):'')+' style="background:'+(n?'rgba('+(n<0?'149,46,76':'0,107,112')+','+(.08+.45*Math.sqrt(Math.abs(n)/max))+')':'transparent')+'">'+(valid(i)?n?cash(n):'·':'×')+'</td>';
+ return '<div class="matrix"><h3>'+title+'</h3><p class="small">'+(project?'В ячейках оплата за вычетом прямых затрат. Показаны только привязанные платежи. Общие расходы и налоги не распределены. «н/д» означает, что прямые затраты не найдены. ':'')+'Месяцы в '+(mag===1000?'тысячах ':'')+C.currency+', итог за период в '+C.currency+'. Точка означает нулевой итог.</p><div class="scroll"><table><thead><tr><th>'+(project?'Проект':'Источник')+'</th>'+m.map((v,i)=>'<th class="mo">'+v+pctLabel(i)+'</th>').join('')+(project?'<th>Приход</th><th>Затраты</th>':'')+'<th>Итог</th></tr></thead><tbody>'+gs.map(d=>'<tr><td>'+e(d.n)+'</td>'+d.a.map(cell).join('')+(project?'<td>'+amount(val(d.set.filter(r=>r.type==='income')))+'</td><td>'+(d.set.some(r=>r.type==='work'&&M.includes(r.i))?amount(-val(d.set.filter(r=>r.type==='work'))):'н/д')+'</td>':'')+'<td><b>'+amount(d.v)+'</b></td></tr>').join('')+'</tbody></table></div></div>'
+}
+function coverage(){
+ const h={'ok':'✓',partial:'*',gap:'×','-':'·'};
+ return '<div class="matrix"><h3>Какие месяцы подтверждены</h3><p class="small">✓ покрыт активный период счёта &nbsp; * частично &nbsp; × нет выписки &nbsp; · счёт не действовал. Сверка проверяет остатки за доступный интервал.</p><div class="scroll"><table><thead><tr><th>Счёт</th>'+m.map(v=>'<th class="mo">'+v+'</th>').join('')+'<th>Строк</th><th>Сверка</th></tr></thead><tbody>'+C.accounts.map((a,j)=>'<tr><td>№ '+(j+1)+'</td>'+a.months.map(v=>'<td class="mo" style="background:'+(v==='ok'?'#d7e3da':v==='-'?'transparent':'#efc7b5')+'">'+h[v]+'</td>').join('')+'<td>'+a.count+'</td><td>'+(a.checked?'Сходится':'Нет контроля')+'</td></tr>').join('')+'</tbody></table></div></div>'
+}
+function waterfall(){
+ const steps=[];let run=0;
+ function add(k){
+ const rs=data(k).filter(r=>M.includes(r.i));if(!rs.length)return;
+ const v=val(rs);steps.push([lbl[k],run,run+v,v,false]);run+=v
+ }
+ ['income','work','tax','expense'].forEach(add);
+ steps.push(['После известных затрат',0,run,run,true]);
+ ['financing','capital','outside','settlement','internal','unknown'].forEach(add);
+ if(run!==val(rows))throw Error('Нарушена сверка');
+ steps.push(['Итог по выпискам',0,run,run,true]);
+ const a=steps.flatMap(d=>[d[1],d[2]]),lo=Math.min(...a),hi=Math.max(...a),X=x=>100*(x-lo)/(hi-lo||1);
+ return '<div class="flow">'+steps.map(([n,s,b,v,total])=>'<div class="flowline '+(total?'subtotal':'')+'"><span>'+n+'</span><span class="line"><i style="left:'+X(0)+'%;border-left:1px solid #aa9786;height:180%;top:-40%"></i><i style="left:'+X(Math.min(s,b))+'%;width:'+Math.abs(X(s)-X(b))+'%;background:'+(total?ink:v>=0?sea:wine)+'"></i><i class="join" style="left:'+X(b)+'%"></i></span><strong class="'+(v<0?'neg':'pos')+'">'+sn(v)+'</strong></div>').join('')+'</div>'
+}
+
+function distribution(out){
+ if(!out.length)return '';
+ let personal=series(data('expense')).map(v=>-v),catsBySize=out.slice().sort((a,b)=>sum(b.a)-sum(a.a)),main=catsBySize.slice(0,3),rest=catsBySize.slice(3);
+ if(rest.length)main.push({n:'Остальные',a:all.map(i=>sum(rest.map(q=>q.a[i])))});
+ let positive=out.every(d=>d.a.every(v=>v>=0));
+ const title=positive?'Структура личных трат':'Личные траты с учётом возвратов';
+ let graphic=positive?chart([{a:personal,color:sea,n:'Личные расходы'}],false,main):chart([{a:personal,color:blue,n:'Личные расходы'}]);
+ return '<div class="duo spending"><article><h3>'+title+'</h3>'+(positive?legend(main.map((d,i)=>[d.n,stackColors[i]])):'')+graphic+'</article><aside><h3>Личные категории</h3><div class="small">'+periodLabel+' · '+C.currency+'</div>'+rank(out.filter(d=>d.v).slice(0,6))+(out.filter(d=>d.v).length>6?'<p class="small">Показаны первые шесть по сумме.</p>':'')+'</aside></div>';
+}
+const stackColors=[sea,'#54759b','#c46232','#c3ab97'];
+function trajectory(){
+ if(C.months.some(v=>v!=='ok')||month||C.accounts.some(a=>a.months.includes('-')))return '';
+ let current=0;const rolling=series(rows).map(v=>current+=v),low=Math.min(...rolling),high=Math.max(...rolling);
+ if(high===0&&low===0)return '';
+ return '<div class="duo trail"><article><h3>Итог с начала года</h3>'+chart([{n:'Накопленное изменение',a:rolling,color:sea}],true)+'</article><aside><h3>На конец месяца</h3>'+line('Минимум · '+m[rolling.indexOf(low)],money(low))+line('Максимум · '+m[rolling.indexOf(high)],money(high))+line('Декабрь',money(current))+'<p class="small pad">Линия показывает накопленное изменение по выпискам относительно начала года. Чтобы узнать доступные деньги, нужны начальные остатки и отдельный учёт долгов.</p></aside></div>'
+}
+function spanText(){
+ const ok=all.filter(valid);
+ if(!ok.length)return 'Нет покрытия';
+ if(ok.length===12&&C.months.every(v=>v==='ok'))return 'Весь год';
+ if(ok.length===1)return names[ok[0]]+(C.months[ok[0]]==='partial'?' · часть':'');
+ if(ok[ok.length-1]-ok[0]+1!==ok.length)return 'С пропусками';
+ return m[ok[0]]+' – '+m[ok[ok.length-1]]+(ok.some(i=>C.months[i]==='partial')?' *':'');
+}
+
+function positionPanel(){
+ if(month||!C.positions)return '';
+ const [[a,b],[x,y]]=C.positions;
+ const entry=(n,start,end,diff)=>'<div><div class="small">'+n+'</div><strong>'+amount(start)+' → '+amount(end)+'</strong><span class="'+(diff<0?'neg':'pos')+'">'+sn(diff)+'</span></div>';
+ return '<div class="positions"><h3>Остатки за период, '+C.currency+'</h3><div class="pgrid">'+entry('Средства на счетах',a,x,x-a)+entry('Задолженность по счетам',b,y,b-y)+entry('Средства за вычетом долга',a-b,x-y,C.net)+'</div><p class="small">Слева и справа показаны остатки на начало и конец периода. Под ними указан вклад в итог. Уменьшение долга улучшает итог, рост долга его снижает.</p></div>'
+}
+
+let cats;
+function render(){
+ C=raw.panels[Number($('currency').value)];range();scale=10**C.digits;
+ const estimates=C.cells.some(a=>a[4]);
+ $('est').style.display=estimates?'flex':'none';
+ strict=estimates&&$('strict').checked;
+ rows=C.cells.map(([i,k,n,p,flag,plus,v])=>({i,type:strict&&flag?'unknown':k,label:n,project:p,flag,plus,v}));
+ if(val(rows,all)!==C.net)throw Error('Расхождение итогов');
+ let gap=M.filter(i=>!valid(i)),partial=M.filter(i=>C.months[i]==='partial');
+ const blank=M.length===gap.length,net=val(rows),oper=rows.filter(r=>['income','work','tax','expense'].includes(r.type)),after=val(oper),inc=val(data('income')),life=-val(data('expense')),biz=-val(data('work'))-val(data('tax')),unk=data('unknown');
+ const plus=rs=>val(rs.filter(r=>r.v>0)),minus=rs=>-val(rs.filter(r=>r.v<0)),estAll=rows.filter(r=>r.flag);
+ const label=periodLabel+' · '+C.currency,ed=C.editorial,custom=!strict&&!month;
+ const headline=custom&&ed.headline?ed.headline:blank?'За выбранный период нет выписок':(net===0?'Приход и списания совпали':(net>0?'Поступления превысили списания на ':'Списания превысили поступления на ')+money(Math.abs(net)));
+ let desc=custom&&ed.deck?ed.deck:blank?'Выберите другой месяц или годовой обзор.':'После учтённых личных и рабочих расходов и налогов разница составила '+money(after)+'. Прочие операции '+(net===after?'не изменили итог':(net>after?'увеличили':'уменьшили')+' итог на '+money(Math.abs(net-after)))+'.';
+ let warnings=[...raw.omissions];
+ if(C.months.includes('gap')||C.months.includes('partial'))warnings.push('На графиках × означает отсутствие данных, звёздочка означает неполное покрытие. Итоги только за видимые дни.');
+ if(!C.verified)warnings.push('По части счетов нет независимой сверки остатков.');
+ if(raw.panels.length>1)warnings.push('Валюты считаются раздельно. Печать сохраняет выбранную валюту.');
+ if(strict)warnings.push('Оценки перенесены в нераспределённые операции. Сумма движений сохранена.');
+ if(!blank&&estimates&&!strict)warnings.push('Назначение операций на '+money(plus(estAll)+minus(estAll))+' определено по оценке.');
+ if(!blank&&minus(unk)+plus(unk))warnings.push('Требуют проверки '+[plus(unk)?'поступления на '+money(plus(unk)):'',minus(unk)?'списания на '+money(minus(unk)):''].filter(Boolean).join(' и ')+'.');
+ let notes=custom&&ed.notes.length?'<div class="strip">'+ed.notes.map((v,i)=>'<p><em>0'+(i+1)+'</em>'+e(v)+'</p>').join('')+'</div>':'';
+ let info='<div class="kicker">'+e(label)+' &nbsp; / &nbsp; '+({personal:'Личный бюджет',household:'Семейный бюджет',combined:'Личное и своё дело'}[raw.scope])+'</div><h1>'+e(headline)+'</h1><p class="dek">'+e(desc)+'</p>'+(warnings.length?'<div class="flag">'+warnings.map(e).join(' ')+'</div>':'');
+ if(blank){$('paper').innerHTML='<section id="overview" class="chapter">'+info+'</section><div id="spending"></div><div id="bridge">'+coverage()+'</div>';return}
+ let stats=[['Доход',inc,'Без займов и переводов'],['Работа и налоги',biz,'После возвратов'],['Личные расходы',life,'За вычетом возвратов'],['Итог по выпискам',net,'Все движения со знаком']];
+ info+='<div class="kpis">'+stats.map(([n,v,h],i)=>'<div class="kpi"><b>'+n+'</b><strong class="'+(i===3?(net<0?'neg':'pos'):'')+'">'+(i===3?sn(v):amount(v))+'</strong><span class="small">'+h+' · '+C.currency+'</span></div>').join('')+'</div>';
+ const salaries=group(data('income'),'label'),out=group(data('expense'),'label',-1),work=group(data('work'),'label',-1);
+ cats=[...out,...work.map(d=>({...d,n:'Работа · '+d.n})),...group(data('tax'),'label',-1).map(d=>({...d,n:'Налоги · '+d.n}))];
+ const seriesQ=[{n:'Итог',a:series(rows),color:sea},{n:'Доход',a:series(data('income')),color:sea},{n:'Личные расходы',a:series(data('expense')).map(z=>-z),color:blue}];
+ let q=seriesQ[mode],available=q.a.filter((_,i)=>C.months[i]==='ok'),low=Math.min(...available),high=Math.max(...available);
+ const find=n=>names[q.a.findIndex((v,i)=>v===n&&C.months[i]==='ok')];
+ const caption=available.length>=2&&high!==low?'Минимум · '+find(low)+' · '+money(low)+'　Максимум · '+find(high)+' · '+money(high)+'.':'Для сравнения важны полные месяцы с одинаковым набором счетов.';
+ const src=salaries.filter(x=>x.v>0);
+ const categoryPanel=src.length?'<h3>Откуда доход</h3><div class="small">'+label+'</div>'+rank(src.slice(0,6))+'<p class="small pad">Крупнейший источник дал '+pc(src[0].v,inc)+' дохода за период.</p>':'<h3>Другие поступления</h3><p class="small">Доход не найден. Поступления от займов, переводов или продажи активов видны в сверке.</p>';
+ let intro='<section id="overview" class="chapter">'+info+'<div class="duo"><article><div class="head"><h3>'+q.n+' по месяцам</h3><div class="switch">'+seriesQ.map((d,i)=>'<button data-mode="'+i+'" aria-pressed="'+(i===mode)+'">'+['Итог','Доход','Траты'][i]+'</button>').join('')+'</div></div>'+chart([q])+'<p class="small">'+caption+'</p></article><aside>'+categoryPanel+'</aside></div>'+notes+matrix('Календарь поступлений',salaries)+positionPanel()+'</section>';
+ let projects=rows.some(r=>r.project)?group(rows.filter(r=>r.project&&(r.type==='income'||r.type==='work')),'project'):[];
+ let main=out.find(d=>d.v>0),h=main?'Крупнейшая статья расходов · '+main.n:life<0?'Возвраты превысили личные траты':'Что видно по расходам';
+ const expIntro=main?'На эту категорию пришлось '+money(main.v)+' за выбранный период. ':'';
+ let section='<section id="spending" class="chapter"><div class="kicker">02 &nbsp; / &nbsp; Расходы · '+label+'</div><div class="head"><h2>'+e(h)+'</h2></div><p>'+expIntro+'Суммы приведены с учётом возвратов.</p>';
+ section+=distribution(out);
+ if(cats.length){
+ section+='<h3>Расходы по категориям</h3><p class="small pad">У каждой категории своя шкала. Пунктир отмечает среднее месяцев с полным покрытием. Ниже нуля видны чистые возвраты. Суммы в '+C.currency+'.</p><p class="small pad screen">Выберите до четырёх категорий, чтобы сопоставить их на одной шкале. Нажмите повторно для снятия выбора.</p>';
+ section+='<div class="tiles">'+cats.slice(0,expanded||print?cats.length:9).map(tile).join('')+'</div>'+(cats.length>9?'<button class="textbtn" data-expand="1">'+(expanded?'Свернуть':'Все категории · '+cats.length)+'</button>':'')+'<div id="comparison" '+(compare.length?'':'hidden')+'></div>'
+ }else section+='<p class="context">Распознанных покупок и рабочих затрат нет. Проверьте неполные счета, наличные и неопределённые операции.</p>';
+ section+=matrix('Что принесли проекты',projects,true)+'</section>';
+ const other=['financing','settlement','capital','internal','outside','unknown'].map(k=>[k,data(k).filter(r=>M.includes(r.i))]).filter(([k,a])=>a.length);
+ let trust='<aside class="trust"><h3>Обороты в обе стороны</h3><p class="small">Поступило / выбыло · '+C.currency+'</p>'+other.map(([k,a])=>line(lbl[k],amount(plus(a))+' / '+amount(minus(a)))).join('')+(!other.length?'<p>Отдельных переводов в этом срезе нет.</p>':'')+'<p class="small">Одинаковый итог могут дать разные обороты. Обмены и переводы через границу месяца видны в каждой валюте по датам выписок.</p></aside>';
+ const controls='<div class="chapter" id="bridge"><div class="kicker">03 &nbsp; / &nbsp; Проверка · '+label+'</div><div class="head"><h2>Как сложился итог</h2></div><p>От дохода вычтены известные затраты. Следующие строки объясняют влияние остальных операций. Итог показывает движение по выбранным счетам. Для оценки всего имущества нужны также данные об активах и долгах.</p><div class="duo"><article><h3>От дохода к итогу, '+C.currency+'</h3>'+waterfall()+'</article>'+trust+'</div>'+trajectory()+coverage()+'<div class="context">Классификация влияет на распределение сумм по статьям. '+(estimates?'К операциям на '+money(plus(estAll)+minus(estAll))+' применена оценочная классификация. После известных расходов без этих оценок осталось бы '+money(val(oper.filter(r=>!r.flag)))+'.':'Оценочных статей в реестре этой валюты нет.')+' Переводы на отсутствующие счета и снятия наличных раскрывают только направление движения.</div><p class="small">В расчёте используются даты проведения и точные суммы. Подписи графиков округлены. Выводы ограничены поступившими выписками. В HTML хранятся агрегаты по всем валютам и месяцам.</p></div>';
+ $('paper').innerHTML=intro+section+controls;
+ drawCompare();
+}
+function drawCompare(){
+ const node=$('comparison');if(!node)return;
+ node.hidden=!compare.length;
+ if(!compare.length)return;
+ const ds=compare.map(i=>cats[i]);
+ node.innerHTML='<div class="head"><h3>Общая шкала</h3><button class="textbtn" data-clear="1">Снять выбор</button></div>'+legend(ds.map((d,i)=>[d.n,cols[i]]))+chart(ds,true);
+}
+function change(){compare=[];expanded=false;render()}
+$('currency').innerHTML=raw.panels.map((q,i)=>'<option value="'+i+'">'+q.currency+'</option>').join('');
+$('period').innerHTML='<option value="0">Весь год</option>'+names.concat([1,2,3,4].map(v=>v+' квартал')).map((n,i)=>'<option value="'+(i+1)+'">'+n+'</option>').join('');
+$('edition').textContent=raw.year+' · '+(raw.demo?'Вымышленный пример':'Личный отчёт');
+if(raw.demo)document.querySelector('footer span').textContent='Учебный пример · полностью вымышленные операции';
+$('currency').onchange=$('strict').onchange=$('period').onchange=change;
+$('print').onclick=()=>window.print();
+window.addEventListener('beforeprint',()=>{print=true;render()});
+window.addEventListener('afterprint',()=>{print=false;render()});
+const hover=$('hover');
+function pop(el,x,y){
+ hover.style.display='none';if(!el)return;
+ hover.textContent=el.dataset.tip;hover.style.display='block';
+ hover.style.left=Math.max(5,Math.min(innerWidth-hover.offsetWidth-6,x+12))+'px';
+ hover.style.top=Math.max(5,Math.min(innerHeight-hover.offsetHeight-6,y+14))+'px'
+}
+document.addEventListener('pointermove',ev=>{if(ev.pointerType==='mouse')pop(ev.target.closest('[data-tip]'),ev.clientX,ev.clientY)});
+window.addEventListener('scroll',()=>pop(null),{passive:true});
+document.addEventListener('focusin',ev=>{let el=ev.target.closest('[data-tip]');if(!el)return;let r=el.getBoundingClientRect();pop(el,r.x,r.y)});
+document.addEventListener('focusout',()=>pop(null));
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')pop(null)});
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('button');if(!el)return;pop(null);let z=el.dataset;
+ if(z.mode!==undefined){mode=+z.mode;render()}
+ if(z.month){$('period').value=+z.month===month?'0':z.month;change()}
+ if(z.select!==undefined||z.clear){
+  if(z.clear)compare=[];
+  else{let idx=+z.select;if(compare.includes(idx))compare=compare.filter(x=>x!==idx);else compare=[...compare.slice(-3),idx]}
+  document.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-pressed',String(compare.includes(+t.dataset.select))));drawCompare();
+  if(compare.length===1)$('comparison').scrollIntoView({block:'nearest'});
+ }
+ if(z.expand){expanded=!expanded;compare=[];render()}
+});
+window.matchMedia('(max-width:619px)').addEventListener('change',()=>{if(!print)render()});
+render();
+</script></body></html>
