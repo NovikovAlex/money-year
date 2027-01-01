@@ -21,3 +21,6 @@ private/
 !money-year.zip
 .DS_Store
 Thumbs.db
+!money-year/assets/ru.json
+!money-year/assets/en.json
+!money-year/assets/ar.json

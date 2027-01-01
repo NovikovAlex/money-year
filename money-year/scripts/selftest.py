@@ -109,6 +109,51 @@ class Ledger(unittest.TestCase):
         self.bad(b)
         b["rows"][0]["label"]="1234 5678 9012 3456"
         self.bad(b)
+    def test_income_return(self):
+        rows=[row("a","12","income",label="Studio",project="Print"),
+              row("b","-14","income_refund",label="Studio",project="Print")]
+        p=panel(book(*rows))
+        self.assertEqual(p["net"],-200)
+        self.assertEqual({r[1] for r in p["cells"]},{"income"})
+        self.bad(book(row("c","14","income_refund",label="Studio")))
+
+    def test_calendar_boundary(self):
+        b=book()
+        a=b["accounts"][0]
+        a["active"]=["2024-01-21","2024-12-31"]
+        a["coverage"]=[a["active"]]
+        self.assertEqual(panel(b)["months"][:2],["partial","ok"])
+        self.assertTrue(panel(b)["accounts"][0]["full"])
+
+    def test_account_comparison(self):
+        b=example("family")
+        a=panel(b)["editorial"]["account"]
+        self.assertEqual(sum(a["series"]),60000)
+        self.assertNotIn("id",a)
+        self.assertEqual(set(a),{"label","series"})
+        b["editorial"]["EUR"]["account"]["id"]="missing"
+        self.bad(b)
+
+    def test_copy_and_translation(self):
+        b=example()
+        data,_=check(b)
+        for loc in ["en-IN","ar-EG","ru-RU"]:
+            html=page(data,loc)
+            self.assertNotIn("__REPORT_INPUT__",html)
+            self.assertIn('"locale":"'+loc+'"',html)
+        lexicon=json.loads((Path(__file__).resolve().parents[1]/"assets"/"en.json").read_text(encoding="utf-8"))
+        self.assertIn('"dir":"rtl"',page(data,"ar-EG"))
+        self.assertIn('"locale":"es-MX"',page(data,"es-MX",lexicon))
+        with self.assertRaises(Invalid):
+            page(data,"es-MX",dict(lexicon,known="Bad placeholders"))
+        with self.assertRaises(Invalid):
+            page(data,"es-MX",dict(lexicon,name="</script>"))
+        for k,v in (("focus",["Not a category"]),("annotation",dict(month=13,text="hi")),
+                    ("lead","other"),("chapters",{"spending":{"title":"Bad"}})):
+            b2=deepcopy(b)
+            b2["editorial"]["EUR"][k]=v
+            self.bad(b2)
+
     def test_json(self):
         with self.assertRaises(Invalid):
             json.loads('{"key":1,"key":2}',object_pairs_hook=unique_keys)
@@ -124,4 +169,3 @@ class Ledger(unittest.TestCase):
             self.assertEqual(panel(book(*events))["net"],-310)
 if __name__=="__main__":
     unittest.main()
-

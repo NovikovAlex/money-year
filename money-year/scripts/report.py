@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 POS = {"income", "refund", "work_refund", "tax_refund"}
-NEG = {"expense", "work", "tax"}
+NEG = {"expense", "work", "tax", "income_refund"}
 TYPES = POS | NEG | {"internal", "financing", "capital", "settlement", "outside", "unknown"}
 MAX = 2 ** 52 - 1
 TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,89}")
@@ -90,9 +90,10 @@ def check(obj):
             currencies[c]={"currency":c,"digits":n,"accounts":[],"cells":defaultdict(int),
                            "stages":Counter(),"verified":True,"included":0}
     need(isinstance(obj["rows"],list),"rows нужен список")
+    monthly_by_account=defaultdict(lambda:[0]*12)
     seenid, bankids, pairs, same, possible = set(),set(),defaultdict(list),defaultdict(list),defaultdict(list)
     audit={"year":year,"accounts":[],"review":[],"possible_duplicates":[],"possible_transfers":[],"limits":[]}
-    aliases={"refund":"expense","tax_refund":"tax","work_refund":"work"}
+    aliases={"income_refund":"income","refund":"expense","tax_refund":"tax","work_refund":"work"}
     for i,row in enumerate(obj["rows"]):
         loc="rows["+str(i)+"]"
         fields(row,"id date account amount ref","kind label pair project estimated memo bank_id currency evidence parts distinct",loc)
@@ -113,6 +114,7 @@ def check(obj):
             bid=row["bank_id"]
             need(isinstance(bid,str) and (key,bid) not in bankids,loc+" повтор bank_id на счёте")
             bankids.add((key,bid))
+        monthly_by_account[key][d.month-1]+=val
         item=totals[key]
         item[0]+=1
         item[1]+=max(val,0)
@@ -145,7 +147,7 @@ def check(obj):
             if k=="unknown" or flag:
                 audit["review"].append({"id":uid,"part":j,"ref":ref,"currency":c,"minor":v,"kind":k})
             project=safe(r["project"],loc) if "project" in r else ""
-            need(not project or k in {"income","work","work_refund"},loc+" проект допустим для дохода и рабочих расходов")
+            need(not project or k in {"income","income_refund","work","work_refund"},loc+" проект допустим для дохода и рабочих расходов")
             label=safe(r["label"],loc) if "label" in r else ""
             need(label or k not in POS|NEG,loc+" нужна категория или источник")
             flow=aliases.get(k,k)
@@ -217,27 +219,77 @@ def check(obj):
                 cur["positions"]=positions
         need(s==sum(cur["stages"].values())==sum(cur["cells"].values()),"Не сходится свод")
         cur["months"]=[]
+        days=set().union(*(accts[k][1] for k in keyset))
         for i in range(12):
             marks=[a["months"][i] for a in cur["accounts"] if a["months"][i]!="-"]
-            cur["months"].append("gap" if not marks or all(v=="gap" for v in marks) else "ok" if all(v=="ok" for v in marks) else "partial")
+            cur["months"].append("gap" if not marks or all(v=="gap" for v in marks) else "ok" if monthsets[i]<=days and all(v=="ok" for v in marks) else "partial")
         cur["net"]=s
         cur["cells"]=[[*k,v] for k,v in sorted(cur["cells"].items())]
         del cur["included"],cur["stages"]
         ed=narrative.get(c,{})
-        fields(ed,"","headline deck notes", "editorial")
+        fields(ed,"","headline deck notes lead focus annotation chapters account", "editorial")
         cur["editorial"]={k:safe(ed[k],"editorial",95 if k=="headline" else 370) for k in ["headline","deck"] if k in ed}
         notes=ed.get("notes",[])
         need(isinstance(notes,list) and len(notes)<=4,"editorial нужен список до четырёх заметок")
         cur["editorial"]["notes"]=[safe(s,"notes",240) for s in notes]
+        art=cur["editorial"]
+        lead=ed.get("lead","auto")
+        need(lead in ("auto","spending","earnings","margin","projects","balance","accounts"),"editorial.lead проверьте тип")
+        art["lead"]=lead
+        need(("account" in ed)==(lead=="accounts"),"editorial.account требует lead=accounts")
+        if lead=="accounts":
+            item=ed["account"]
+            fields(item,"id label","","account")
+            source=token(item["id"],"account.id")
+            need(source in keyset and len(keyset)>1,"Выберите счёт из двух или более в одной валюте")
+            need(all(accts[k][1]==accts[source][1] for k in keyset),"Сопоставьте периоды выбранных счетов")
+            # Explicit opt-in. Export only a neutral label and monthly sums, no id or balances.
+            art["account"]={"label":safe(item["label"],"account.label"),"series":monthly_by_account[source]}
+        focus=ed.get("focus",[])
+        need(isinstance(focus,list) and len(focus)<=2,"editorial.focus нужно до двух категорий")
+        art["focus"]=[safe(v,"focus") for v in focus]
+        need(len(set(art["focus"]))==len(focus) and set(art["focus"])<={r[2] for r in cur["cells"] if r[1]=="expense"},"editorial.focus проверьте категории")
+        if "annotation" in ed:
+            a=ed["annotation"]
+            fields(a,"month text","","annotation")
+            m=a["month"]
+            need(type(m)==int and 1<=m<=12 and cur["months"][m-1]=="ok","annotation нужен полный месяц")
+            art["annotation"]={"month":m,"text":safe(a["text"],"annotation",75)}
+        chapters=ed.get("chapters",{})
+        fields(chapters,"","earnings spending projects balance", "chapters")
+        art["chapters"]={}
+        for key,entry in chapters.items():
+            fields(entry,"title body","","chapter")
+            art["chapters"][key]={"title":safe(entry["title"],"chapter.title",100),"body":safe(entry["body"],"chapter.body",380)}
         panels.append(cur)
     return {"year":year,"scope":obj["scope"],"demo":obj.get("demo",False),"omissions":omissions,
             "suspects":len(audit["possible_duplicates"]),"panels":panels},audit
 
-def page(data):
-    template=(ROOT/"assets"/"report.html").read_text(encoding="utf-8-sig")
+def page(data, locale="ru-RU", strings=None, direction="auto"):
+    assets=ROOT/"assets"
+    need(isinstance(locale,str) and re.fullmatch(r"[a-zA-Z]{2,3}(?:-[a-zA-Z]{4})?(?:-(?:[a-zA-Z]{2}|[0-9]{3}))?",locale),"Use a BCP 47 locale")
+    lang=locale.lower().split("-")[0]
+    if direction=="auto":
+        direction="rtl" if lang in {"ar","fa","he","ur","ps","dv","yi","sd","ug","ckb"} else "ltr"
+    need(direction in ("ltr","rtl"),"Invalid direction")
+    def dictionary(code):
+        return json.loads((assets/(code+".json")).read_text(encoding="utf-8-sig"),object_pairs_hook=unique_keys)
+    base=dictionary("en")
+    if strings is None:
+        need(lang in ("en","ru","ar"),"For this locale supply a translated copy of assets/en.json via --strings")
+        strings=dictionary(lang)
+    need(isinstance(strings,dict) and set(base)==set(strings),"Translation must have the same keys as assets/en.json")
+    for k,v in strings.items():
+        safe(v,k,350)
+        need(sorted(re.findall(r"\{[a-z]+\}",v))==sorted(re.findall(r"\{[a-z]+\}",base[k])),k+" check placeholders")
+    template=(assets/"report.html").read_text(encoding="utf-8-sig")
+    for key,name in [("__STYLE__","paper.css"),("__SCRIPT__","paper.js")]:
+        need(template.count(key)==1,"Bad asset marker")
+        template=template.replace(key,(assets/name).read_text(encoding="utf-8-sig"))
     marker="__REPORT_INPUT__"
-    need(template.count(marker)==1,"Шаблон повреждён")
-    encoded=json.dumps(data,ensure_ascii=True,separators=(",",":"),allow_nan=False)
+    need(template.count(marker)==1,"Bad template")
+    payload=dict(data,locale=locale,text=strings,dir=direction)
+    encoded=json.dumps(payload,ensure_ascii=True,separators=(",",":"),allow_nan=False)
     return template.replace(marker,encoded.replace("<",r"\u003c").replace(">",r"\u003e").replace("&",r"\u0026"))
 
 def unique_keys(items):
@@ -252,6 +304,9 @@ def main():
     parser.add_argument("input",type=Path)
     parser.add_argument("--audit",type=Path)
     parser.add_argument("--html",type=Path)
+    parser.add_argument("--locale",default="ru-RU")
+    parser.add_argument("--strings",type=Path)
+    parser.add_argument("--dir",choices=["auto","ltr","rtl"],default="auto")
     args=parser.parse_args()
     outputs=[x for x in [args.audit,args.html] if x]
     try:
@@ -263,8 +318,9 @@ def main():
         print("Счетов",len(audit["accounts"]),"к разбору",len(audit["review"]),"возможных повторов",data["suspects"],"возможных пар",len(audit["possible_transfers"]))
         if args.html:
             need(not data["suspects"],"Проверьте возможные повторы в приватном аудите перед выпуском HTML")
-            content=page(data)
-            with args.html.open("x",encoding="utf-8") as f:
+            lexicon=json.loads(args.strings.read_text(encoding="utf-8-sig"),object_pairs_hook=unique_keys) if args.strings else None
+            content=page(data,args.locale,lexicon,args.dir)
+            with args.html.open("x",encoding="utf-8",newline="\n") as f:
                 f.write(content)
     except Invalid as exc:
         parser.exit(2,"Проверка остановлена. "+str(exc)+"\n")
@@ -275,4 +331,3 @@ def main():
 
 if __name__=="__main__":
     main()
-

@@ -1,273 +1,758 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
-<title>Год в деньгах</title>
-<style>
-*{box-sizing:border-box}
-:root{--ink:#172a2a;--paper:#fff1e5;--sea:#006b70;--cherry:#952e4c;--soft:#efe1d3;--rule:#c9b9aa;--muted:#625951;--blue:#466388;--serif:Georgia,Cambria,serif}
-body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.48 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums}
-header,main,footer,.tools{margin:auto;width:min(1200px,92%)}header,.tools,.flex,.row,.legal,.flag,.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{border-bottom:3px double;padding:16px 0 14px}header b{font:700 clamp(38px,4.4vw,60px)/1 var(--serif);letter-spacing:-.06em}header span,.kicker,.mark{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:1.55px}.kicker,.mark,.neg{color:var(--cherry)}.pos{color:var(--sea)}
-h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 38px/1.11 var(--serif);letter-spacing:-.037em;text-wrap:balance}h1{font-size:clamp(38px,4.25vw,62px);max-width:1070px;margin:9px 0 14px}h3{font-size:24px;font-weight:bold}p{color:#4a433d;text-wrap:pretty}article,aside,.kpi{min-width:0}a,button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;text-decoration:none;padding:0}a:hover,button:hover{color:var(--sea)}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #33548c;outline-offset:3px}label,button{touch-action:manipulation}.tools{font-size:13px;font-weight:600;min-height:44px;border-bottom:1px solid var(--ink);padding:6px 0;flex-wrap:wrap}.tools select,.tools a{padding:4px 2px}.tools label{display:flex;align-items:center;gap:6px}.tools input{accent-color:var(--sea)}.tools select{max-width:140px;background:var(--paper)}.bar{background:var(--paper);position:sticky;top:0;z-index:10}.flex{justify-content:flex-start;flex-wrap:wrap}.nav{gap:21px}html{scroll-padding-top:80px}.chapter{padding-top:24px;margin-top:27px;border-top:2px solid var(--ink)}.chapter:first-child{margin:0;border:0}.dek{max-width:930px;font-size:17px;line-height:1.48}.small,small{font-size:13px;color:var(--muted);line-height:1.48}.flag{margin-top:13px;padding:7px 12px;border-left:3px solid var(--cherry);background:#f6e5d6;display:block;font-size:13px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin:23px 0 25px;border-block:1px solid;padding-block:16px}.kpi{padding:0 6%;border-left:1px solid var(--rule)}.kpi:first-child{border:0;padding-left:0}.kpi:last-child{padding-right:0}.kpi strong{display:block;font:normal clamp(23px,2.38vw,36px)/1.2 var(--serif);letter-spacing:-.035em;margin:5px 0;overflow-wrap:anywhere}.kpi b{font-size:13px}.head{margin:9px 0;flex-wrap:wrap}.switch{display:flex;border:1px solid #ab9e92;font-size:13px;font-weight:600}.switch button{padding:6px 11px}.switch button+button{border-left:1px solid #ab9e92}button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
-.duo{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr);gap:30px;margin:22px 0}.duo aside{border-left:1px solid var(--rule);padding-left:28px}.duo h3{margin-bottom:5px}.chart{position:relative;margin:8px 0}.chart svg,.tile svg,.spark{width:100%;display:block;overflow:visible}.chart .zones{display:flex;position:absolute;inset:0 1.6% 0 9.5%}.zones button{flex:1;min-width:0}.zones button:hover,.zones button:focus-visible{background:#58463210}.rank{display:block;margin:11px 0;width:100%;text-align:left}.rank .row{font-size:14px;gap:5px}.row b,.row span,.row strong{overflow-wrap:anywhere}.row strong{font-weight:500;flex-shrink:0;max-width:51%}.rail{display:block;height:8px;background:var(--soft);margin-top:5px}.rail i,.seg{display:block;height:100%;background:var(--sea)}.legend{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px}.legend i{display:inline-block;width:10px;height:10px;margin-right:5px}.context{font:normal 18px/1.48 var(--serif);border-block:1px solid var(--rule);padding:13px 15px;background:#f8e7d8;margin:18px 0}.context b{color:var(--cherry)}
-.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px}.strip p{border-top:1px solid var(--ink);padding:10px 0 3px;font-size:14px}.strip em{font:italic 24px/1 var(--serif);color:var(--sea);display:block;margin-bottom:6px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 30px;margin-top:18px}.tile{border-top:1px solid var(--rule);padding-top:8px;text-align:left;overflow-wrap:anywhere}.tile .row{font-size:15px}.tile small{display:block;margin:2px 0 5px}.tile svg{height:auto}.tile:hover,.tile:focus-visible{background:#f9e8d9}.tile[aria-pressed=true]{background:#f7e6d5;color:var(--ink);border-color:var(--sea)}#comparison{margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}#comparison .chart{max-width:880px;margin:0 auto}.darkbtn{background:var(--ink);color:var(--paper);padding:5px 12px;font-size:13px}.darkbtn:hover{background:var(--sea);color:white}.textbtn{font-weight:600;color:var(--sea);font-size:13px;padding-block:6px}.scroll{overflow-x:auto;margin:9px 0}.scroll table{width:100%;border-collapse:collapse;min-width:860px;font-size:12px;text-align:right}.scroll th{font-weight:600}.scroll td,.scroll th{border-bottom:1px solid var(--rule);padding:6px 5px;line-height:1.35}.scroll td:first-child,.scroll th:first-child{text-align:left;max-width:140px;overflow-wrap:anywhere;position:sticky;left:0;background:var(--paper)}.scroll td.mo{text-align:center}.scroll td.sel{outline:1px solid var(--ink);outline-offset:-1px}.scroll th.mo{text-align:center}
-.matrix{margin-top:25px}.matrix h3{margin-bottom:6px}.flow{margin:12px 0}.flowline{display:grid;grid-template-columns:31% 1fr 22%;gap:12px;align-items:center;border-bottom:1px solid var(--rule);padding-block:8px;font-size:14px}.flowline strong{text-align:right;overflow-wrap:anywhere}.flowline .line{height:13px;position:relative}.line i{position:absolute;height:13px}.subtotal{font-weight:bold;border-bottom:1px solid var(--ink)}.trust .row{font-size:13px;padding:7px 0;border-bottom:1px solid var(--rule)}.trust p{margin:7px 0}.trust h3{margin:0 0 8px}#hover{position:fixed;z-index:20;display:none;background:var(--ink);color:var(--paper);max-width:min(340px,88%);padding:10px 14px;font-size:13px;white-space:pre-line;pointer-events:none;overflow-wrap:anywhere}.print{display:none}footer{margin-top:24px;border-top:2px solid;padding:14px 0 36px;font-size:12px;color:var(--muted)}.scope{font-weight:600;color:var(--sea)}.pad{margin-top:9px}
-@media(max-width:940px){.duo{grid-template-columns:1fr;gap:16px}.duo aside{border:0;border-top:1px solid var(--rule);padding:16px 0 0}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{gap:6px}.nav{gap:13px}.kpis{grid-template-columns:1fr 1fr;padding:0}.kpi{padding:11px 4%}.kpi:nth-child(odd){border:0;padding-left:0}.kpi:nth-child(-n+2){border-bottom:1px solid var(--rule)}.kpi strong{font-size:26px}header span{font-size:10px}html{scroll-padding-top:110px}}
-@media(max-width:650px){header b{font-size:31px}header span:first-child{display:none}header span{max-width:35%;text-align:right;font-size:10px}.bar{position:static}.tools,.tools .flex{font-size:12px;gap:7px}.tools .nav{width:100%;gap:16px}.tools a{font-size:13px}.tools select{padding-inline:0;max-width:115px}h1{font-size:34px}h2{font-size:29px}h3{font-size:22px}.dek{font-size:15px}.tiles,.strip{grid-template-columns:1fr;gap:14px}.kpi b{font-size:12px}.kpi strong{font-size:22px}.kpi .small,small{font-size:11px}.switch button{padding:6px 8px}.flowline{grid-template-columns:35% 1fr 28%;font-size:12px;gap:6px}.strip em{display:inline;margin-right:9px}.context{font-size:17px}html{scroll-padding-top:12px}.legal{display:block}.chapter{margin-top:21px;padding-top:16px}.row{gap:6px}}
-@page{size:A3 portrait;margin:13mm}
-@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:13px}.bar,.switch,.textbtn,#hover,#comparison,.screen,.darkbtn{display:none!important}.print{display:block}main,header,footer{width:100%}.chapter:not(:first-child){break-before:page;margin-top:3px}.tiles{grid-template-columns:repeat(3,1fr);gap:12px 24px}.tile,.strip p,.rank,.flowline,.kpi,tr,.chart,.head{break-inside:avoid}.tile svg{max-height:92px}h1{font-size:41px}h2{font-size:33px}.scroll{overflow:visible}.scroll table{min-width:0;font-size:11px}.scroll td:first-child,.scroll th:first-child{position:static}.scroll td,.scroll th{padding:6px 3px}.duo{grid-template-columns:1.7fr 1fr}.duo aside{border:0;border-left:1px solid var(--rule);padding:0 0 0 20px}.kpis{grid-template-columns:repeat(4,1fr)}.kpi strong{font-size:27px}.kpi b{font-size:12px}.small{font-size:12px}.strip{grid-template-columns:repeat(3,1fr)}.rank .row{font-size:13px}header b{font-size:45px}h3,.kicker{break-after:avoid}.zones{display:none!important}.scroll td.mo{overflow-wrap:anywhere}}
-.trail aside .row{padding-block:8px;border-block-end:1px solid var(--rule);font-size:14px}.spending{padding-bottom:18px;border-bottom:1px solid var(--ink)}.trail{border-top:1px solid var(--ink);padding-top:17px}.kpi .small,.dek,.flag{text-wrap:pretty}.row strong{white-space:normal}.tile .row b{font-size:14px}
-@media print{.spending,.trail{break-inside:avoid}.spending .chart svg,.trail .chart svg{height:217px}.spending .rank{margin-block:8px}.tiles{margin-top:12px}.spending{padding-bottom:10px;margin-block:16px}.strip p{font-size:15px}.duo{gap:23px}.flowline{font-size:15px}.rank .row{font-size:14px}.matrix{break-inside:avoid}.matrix h3{margin-bottom:7px}.scroll table{font-size:12px}.trust p{font-size:13px}.trust .row{font-size:14px}.trail{padding-top:14px}.chart svg text{font-weight:500}#overview .duo{margin-block:27px}.kicker{font-size:12px}.kpi b{font-size:13px}}
-.chart svg text{paint-order:stroke;stroke-width:2px;stroke:var(--paper)}.bar button:hover,.nav a:hover{text-decoration:underline}.line i.join{position:absolute;height:calc(100% + 15px);border-left:1px dotted #ac9585;top:100%}.flowline:last-child .join{display:none}.trunc{overflow-wrap:anywhere}.kpi .small{display:block}
-@media print{.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.positions{margin-top:22px;border-top:1px solid;padding:15px 0 0;break-inside:avoid}.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:12px 0}.pgrid strong{display:block;font:normal 23px/1.3 var(--serif);margin:4px 0;overflow-wrap:anywhere}.pgrid span{font-size:14px;font-weight:600}.positions p{border-top:1px solid var(--rule);padding-top:8px}.kpi b,.pgrid .small,.kpi .small{overflow-wrap:anywhere}
-@media screen and (max-width:680px){.pgrid{grid-template-columns:1fr;gap:12px}.pgrid>div{display:grid;grid-template-columns:1fr auto;align-items:center}.pgrid .small{grid-column:span 2}.pgrid strong{font-size:21px}}
-@media print{.positions{margin-top:20px}.pgrid strong{font-size:21px}.pgrid .small{font-size:13px}.positions p{font-size:12px}.pgrid{margin-block:9px}}
-</style></head>
-<body><header><span id="stamp"></span><b id="mast">Год в деньгах</b><span id="edition"></span></header>
-<div class="bar"><nav class="tools"><div class="flex nav"><a href="#overview">Обзор</a><a href="#spending">Траты</a><a href="#bridge">Сверка</a></div>
-<div class="flex"><select id="currency" aria-label="Валюта"></select><select id="period" aria-label="Период"></select><label id="est"><input id="strict" type="checkbox">Без оценок</label><button id="print" class="textbtn">Печать ↗</button></div></nav></div>
-<main id="paper"></main><footer><div class="legal"><span>Источник данных &nbsp; / &nbsp; выписки и пояснения владельца</span><span>Частная копия · автономный отчёт</span></div></footer>
-<div id="hover" role="tooltip"></div>
-<script id="data" type="application/json">{"year":2025,"scope":"personal","demo":true,"omissions":["\u041d\u0435\u0442 \u0432\u044b\u043f\u0438\u0441\u043a\u0438 \u043f\u043e \u043e\u0434\u043d\u043e\u043c\u0443 \u0441\u0447\u0451\u0442\u0443 \u0437\u0430 \u043f\u0440\u0435\u0434\u0435\u043b\u0430\u043c\u0438 \u043e\u0431\u0437\u043e\u0440\u0430."],"suspects":0,"panels":[{"currency":"EUR","digits":2,"accounts":[{"months":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"],"checked":true,"count":95,"full":true},{"months":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"],"checked":true,"count":24,"full":true}],"cells":[[0,"capital","","",false,false,-40000],[0,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[0,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-32000],[0,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-12400],[0,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-8400],[0,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[0,"internal","","",false,false,-33000],[0,"internal","","",false,true,33000],[1,"capital","","",false,false,-40000],[1,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[1,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-29500],[1,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-16800],[1,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6000],[1,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[1,"income","\u041f\u043e\u0434\u0440\u0430\u0431\u043e\u0442\u043a\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434\u044b",false,true,80000],[1,"internal","","",false,false,-33000],[1,"internal","","",false,true,33000],[1,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434\u044b",false,false,-9500],[2,"capital","","",false,false,-40000],[2,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[2,"expense","\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430","",false,false,-210000],[2,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-34000],[2,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-25000],[2,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-5500],[2,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[2,"internal","","",false,false,-33000],[2,"internal","","",false,true,33000],[3,"capital","","",false,false,-40000],[3,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[3,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-31500],[3,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-10400],[3,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-9000],[3,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[3,"income","\u041f\u043e\u0434\u0440\u0430\u0431\u043e\u0442\u043a\u0430","\u041a\u0443\u0440\u0441",false,true,95000],[3,"internal","","",false,false,-33000],[3,"internal","","",false,true,33000],[3,"tax","\u041d\u0430\u043b\u043e\u0433 \u0441 \u0433\u043e\u043d\u043e\u0440\u0430\u0440\u043e\u0432","",false,false,-28000],[3,"work","\u0421\u0442\u0443\u0434\u0438\u044f","\u041a\u0443\u0440\u0441",false,false,-21500],[4,"capital","","",false,false,-40000],[4,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[4,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-28500],[4,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-22000],[4,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-4500],[4,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[4,"income","\u041f\u043e\u0434\u0440\u0430\u0431\u043e\u0442\u043a\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434\u044b",false,true,110000],[4,"internal","","",false,false,-33000],[4,"internal","","",false,true,33000],[4,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434\u044b",false,false,-9500],[5,"capital","","",false,false,-40000],[5,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[5,"expense","\u041f\u043e\u0435\u0437\u0434\u043a\u0438","",false,false,-168000],[5,"expense","\u041f\u043e\u0435\u0437\u0434\u043a\u0438","",false,true,32000],[5,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-30100],[5,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-12200],[5,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6800],[5,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[5,"internal","","",false,false,-33000],[5,"internal","","",false,true,33000],[6,"capital","","",false,false,-40000],[6,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[6,"expense","\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430","",true,false,-199000],[6,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-35700],[6,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-13400],[6,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6000],[6,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[6,"internal","","",false,false,-33000],[6,"internal","","",false,true,33000],[7,"capital","","",false,false,-40000],[7,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[7,"expense","\u041f\u043e\u0435\u0437\u0434\u043a\u0438","",false,false,-92000],[7,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-35500],[7,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-9100],[7,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-7600],[7,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[7,"internal","","",false,false,-33000],[7,"internal","","",false,true,33000],[8,"capital","","",false,false,-40000],[8,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[8,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-34600],[8,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-20900],[8,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-7100],[8,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[8,"income","\u041f\u043e\u0434\u0440\u0430\u0431\u043e\u0442\u043a\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434\u044b",false,true,135000],[8,"internal","","",false,false,-33000],[8,"internal","","",false,true,33000],[8,"outside","","",false,false,-64000],[8,"unknown","","",false,false,-24500],[8,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434\u044b",false,false,-9500],[9,"capital","","",false,false,-40000],[9,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[9,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-34900],[9,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-11100],[9,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-8000],[9,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[9,"income","\u041f\u043e\u0434\u0440\u0430\u0431\u043e\u0442\u043a\u0430","\u041a\u0443\u0440\u0441",false,true,95000],[9,"internal","","",false,false,-33000],[9,"internal","","",false,true,33000],[9,"tax","\u041d\u0430\u043b\u043e\u0433 \u0441 \u0433\u043e\u043d\u043e\u0440\u0430\u0440\u043e\u0432","",false,false,-28000],[9,"work","\u0421\u0442\u0443\u0434\u0438\u044f","\u041a\u0443\u0440\u0441",false,false,-21500],[10,"capital","","",false,false,-40000],[10,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[10,"expense","\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430","",false,false,-127000],[10,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-33000],[10,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-13300],[10,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-4000],[10,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[10,"internal","","",false,false,-33000],[10,"internal","","",false,true,33000],[11,"capital","","",false,false,-40000],[11,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[11,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-38800],[11,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-11700],[11,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6500],[11,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[11,"income","\u041f\u043e\u0434\u0440\u0430\u0431\u043e\u0442\u043a\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434\u044b",false,true,67000],[11,"income","\u041f\u0440\u0435\u043c\u0438\u044f","",false,true,69000],[11,"internal","","",false,false,-33000],[11,"internal","","",false,true,33000],[11,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434\u044b",false,false,-9500]],"verified":true,"positions":[[510000,13000],[1125800,15100]],"months":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"],"net":613700,"editorial":{"headline":"\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430 \u043e\u0431\u043e\u0448\u043b\u043e\u0441\u044c \u0431\u043e\u043b\u0435\u0435 \u0447\u0435\u043c \u0432\u0434\u0432\u043e\u0435 \u0434\u043e\u0440\u043e\u0436\u0435 \u043f\u043e\u0435\u0437\u0434\u043e\u043a","deck":"\u0422\u0440\u0438 \u043f\u043b\u0430\u0442\u0435\u0436\u0430 \u0437\u0430 \u043e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430 \u0441\u043e\u0441\u0442\u0430\u0432\u0438\u043b\u0438 5 360 \u20ac. \u041e\u0434\u0438\u043d \u0438\u0437 \u043d\u0438\u0445 \u043d\u0430 1 990 \u20ac \u043e\u0442\u043d\u0435\u0441\u0451\u043d \u043a \u0434\u043e\u043c\u0443 \u043f\u0440\u0435\u0434\u043f\u043e\u043b\u043e\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e. \u0414\u0430\u0436\u0435 \u0431\u0435\u0437 \u043d\u0435\u0433\u043e \u0440\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0434\u043e\u043c \u0432\u044b\u0448\u0435 \u0437\u0430\u0442\u0440\u0430\u0442 \u043d\u0430 \u043f\u043e\u0435\u0437\u0434\u043a\u0438 \u0441 \u0443\u0447\u0451\u0442\u043e\u043c \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u0430.","notes":["\u0418\u0437 \u0434\u0432\u0443\u0445 \u043f\u043e\u0434\u0440\u0430\u0431\u043e\u0442\u043e\u043a \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b \u043f\u0440\u0438\u043d\u0435\u0441\u043b\u0438 \u0431\u043e\u043b\u044c\u0448\u0435 \u043f\u043e\u0441\u043b\u0435 \u043f\u0440\u044f\u043c\u044b\u0445 \u0432\u044b\u043f\u043b\u0430\u0442. \u0412\u0440\u0435\u043c\u044f \u043d\u0430 \u043a\u0430\u0436\u0434\u043e\u0435 \u0437\u0430\u043d\u044f\u0442\u0438\u0435 \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e.","\u0415\u0436\u0435\u043c\u0435\u0441\u044f\u0447\u043d\u043e\u0435 \u0432\u043b\u043e\u0436\u0435\u043d\u0438\u0435 400 \u20ac \u0443\u043c\u0435\u043d\u044c\u0448\u0430\u0435\u0442 \u043e\u0441\u0442\u0430\u0442\u043e\u043a \u043d\u0430 \u0441\u0447\u0435\u0442\u0430\u0445. \u0421\u0442\u043e\u0438\u043c\u043e\u0441\u0442\u044c \u043a\u0443\u043f\u043b\u0435\u043d\u043d\u044b\u0445 \u0430\u043a\u0442\u0438\u0432\u043e\u0432 \u0432 \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u0445 \u043d\u0435 \u0432\u0438\u0434\u043d\u0430.","\u0412 \u0441\u0435\u043d\u0442\u044f\u0431\u0440\u0435 640 \u20ac \u043f\u0435\u0440\u0435\u0432\u0435\u043b\u0438 \u043d\u0430 \u0441\u0432\u043e\u0439 \u0441\u0447\u0451\u0442 \u0431\u0435\u0437 \u0432\u044b\u043f\u0438\u0441\u043a\u0438. \u041d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u0435\u0449\u0451 245 \u20ac \u043f\u0440\u0435\u0434\u0441\u0442\u043e\u0438\u0442 \u0443\u0442\u043e\u0447\u043d\u0438\u0442\u044c."]}}]}</script>
-<script>
-'use strict';
-const $=id=>document.getElementById(id),raw=JSON.parse($('data').textContent);
-const names='Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' '),m=names.map((n,i)=>i===4?'Май':n.slice(0,3)),all=m.map((_,i)=>i);
-const sea='#006b70',wine='#952e4c',blue='#466388',ink='#172a2a',gray='#887664',cols=[sea,wine,blue,'#96601a'];
-const e=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),sum=a=>a.reduce((s,n)=>s+n,0),pc=(a,b)=>b>0?Math.round(a/b*100)+'%':'н/д';
-let C,rows,scale,M,month,print=false,mode=0,compare=[],expanded=false,strict,periodLabel;
-const lbl={income:'Доход',expense:'Личные расходы',work:'Затраты на работу',tax:'Уплаченные налоги',financing:'Тело долга',capital:'Движение капитала',outside:'Свои счета вне обзора',settlement:'Взаиморасчёты',internal:'Парные переводы и обмены',unknown:'Не определено'};
-const line=(a,b)=>'<div class="row"><span>'+a+'</span><strong>'+b+'</strong></div>';
-const data=(k,by='type')=>rows.filter(r=>r[by]===k);
-const val=(rs,months=M)=>sum(rs.filter(r=>months.includes(r.i)).map(r=>r.v));
-const series=rs=>all.map(i=>val(rs,[i]));
-const amount=(n,d=C.digits)=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}).format(n/scale||0).replace('-','−');
-const money=n=>amount(n)+' '+C.currency, sn=n=>(n>0?'+':'')+amount(n), biggest=a=>Math.max(1,...a.map(Math.abs));
-const valid=i=>C.months[i]!=='gap',pctLabel=n=>C.months[n]==='partial'?'*':'';
-function group(rs,key,sign=1){
- const bins=new Map();
- for(const r of rs){const tag=r[key]||'Без привязки';if(!bins.has(tag))bins.set(tag,[]);bins.get(tag).push(r)}
- return Array.from(bins,([n,set])=>({n,a:series(set).map(v=>v*sign),v:val(set)*sign,set})).sort((a,b)=>b.v-a.v)
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>◩</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#212521;--teal:#00696e;--wine:#98254b;--muted:#655c54;--rule:#d8c9bc;--paper:#fff1e5;--serif:Georgia,"Times New Roman","Noto Serif",serif;--sans:"Segoe UI",Helvetica,"Liberation Sans",sans-serif}
+html{scroll-padding-top:18px}
+body{margin:0 auto;padding:24px clamp(16px,5vw,88px) 55px;max-width:1392px;background:var(--paper);color:var(--ink);font:16px/1.45 var(--sans);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+:lang(ar){letter-spacing:normal!important;line-height:1.55}
+button,select,input{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;border-radius:0;padding:0}
+select{max-width:100%;border-bottom:1px solid #aa9786;padding:3px 1px}
+button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+a,button,summary{color:var(--teal);text-decoration:none;font-weight:600}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:3px}
+header{border-top:4px solid var(--ink)}
+.mast,.brand,.toolbar,.tools,nav,#issue,.controls,.legend,.switcher,.row{display:flex;align-items:center;gap:14px}
+.mast,.toolbar,.controls,.row{justify-content:space-between}
+.brand{font:32px/1.12 var(--serif);letter-spacing:-1.3px;gap:11px}
+.brand svg{color:var(--wine);margin-top:2px}
+.mast{padding:10px 0 13px;border-bottom:1px solid var(--ink)}
+#issue{font:italic 17px var(--serif)}
+#issue strong{font:30px/1 var(--serif);padding-inline-start:13px;border-inline-start:1px solid #a49182}
+#issue span,.eyebrow,.chapter{font:700 12px/1.3 var(--sans);text-transform:uppercase;letter-spacing:1.5px;color:var(--wine);white-space:pre-wrap}
+#issue span{font-size:10px;letter-spacing:1px}
+.toolbar,.tools,nav,.legend,.controls{flex-wrap:wrap}
+.toolbar{padding:9px 0 10px;border-bottom:1px solid var(--rule);font-size:13px;gap:8px}
+nav{column-gap:21px;row-gap:6px}
+nav a{color:var(--ink);font-weight:550}
+nav a:first-child{color:var(--wine)}
+.tools{row-gap:8px}
+#switch{display:flex;align-items:center;cursor:pointer;gap:6px}
+input{accent-color:var(--teal);width:15px;height:15px;margin:0}
+#print{border-inline-start:1px solid var(--rule);padding-inline-start:14px}
+#overview{padding-top:clamp(22px,3vw,40px)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(43px,5.1vw,76px);line-height:1.04;letter-spacing:-.043em;max-width:1130px;margin:13px 0 17px}
+.deck{font:clamp(19px,1.66vw,25px)/1.4 var(--serif);max-width:940px;color:#433d36;text-wrap:pretty}
+.lead,.duo,.driver,.experiment{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(18px,3.8vw,60px)}
+.lead{margin-top:32px}
+.lead>div,aside{border-top:2px solid var(--ink);padding-top:13px;min-width:0}
+.lead>div{border-top-color:var(--teal)}
+h3{font:700 clamp(19px,1.6vw,23px)/1.2 var(--serif);letter-spacing:-.022em;margin:0 0 7px;text-wrap:pretty}
+.small,.limits,.uncertain,footer p{font-size:13px;line-height:1.55;color:var(--muted)}
+.limits{margin-top:14px;border-inline-start:3px solid var(--wine);padding-inline-start:10px}
+.uncertain{margin-top:20px;border-top:1px solid var(--rule);padding:11px 0 0}
+.uncertain bdi{color:var(--ink);font-weight:bold}
+.uncertain button{margin-inline-start:.6em}
+.row{border-bottom:1px solid var(--rule);font-size:15px;line-height:1.3;padding:8px 0;align-items:baseline;gap:8px}
+.row bdi,.barrow bdi{font-weight:600;text-align:end;min-width:0}
+.large{font-family:var(--serif);font-size:18px;flex-wrap:wrap;gap:5px}
+.large bdi{font:clamp(25px,2.1vw,34px)/1.14 var(--serif);letter-spacing:-.04em}
+aside .eyebrow{margin-bottom:5px}
+aside .last,.last{border-top:1px solid var(--ink);border-bottom:0;font-weight:700}
+.asideNote{font:italic 16px/1.45 var(--serif);margin-top:12px}
+.plot{margin:14px 0 0;break-inside:avoid}
+svg{display:block;width:100%;overflow:visible}
+.brand svg{width:29px;flex:none}
+svg text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.target{cursor:crosshair}
+.target:hover,g:focus .target{fill:#4a3926;fill-opacity:.07}
+.legend{row-gap:5px;column-gap:19px;color:#413c36;font-size:14px;padding-bottom:7px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;flex:none}
+.exact{margin-top:6px}
+summary,.link{font-size:13px;cursor:pointer}
+.footline{border-top:1px solid var(--rule);margin-top:6px;padding-top:6px}
+.footline:has(+details:not([open])){float:inline-start}
+.exact:not([open]) summary{text-align:end;padding-top:7px}
+.plot:after{display:block;content:"";clear:both}
+section,footer{margin-top:48px;border-top:2px solid var(--ink);padding-top:14px}
+.chapter{margin-bottom:13px}
+h2{font-size:clamp(32px,3.55vw,52px);letter-spacing:-.038em;line-height:1.1;margin-bottom:20px}
+.intro{font:20px/1.5 var(--serif);max-width:830px;margin:-6px 0 22px}
+.duo{grid-template-columns:minmax(0,1.68fr) minmax(0,1fr);align-items:start}
+.duo .small{margin-top:10px}
+.barrow{display:grid;grid-template-columns:minmax(96px,1.25fr) minmax(85px,2fr) minmax(82px,auto);align-items:center;gap:12px;padding:7px 0;line-height:1.25;font-size:15px;border-bottom:1px solid #e6d7ca;break-inside:avoid}
+.track{position:relative;height:14px;direction:ltr}
+.track i,.track u{position:absolute;height:100%}
+.track u{width:1px;background:var(--ink)}
+.barrow bdi{font-size:14px;min-width:96px}
+.driver,.experiment{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);padding:24px 0 0;margin-top:27px;border-top:1px solid var(--ink);align-items:start;break-inside:avoid}
+.driver .stat{font:36px/1.25 var(--serif);color:var(--wine);margin-top:6px;display:block;letter-spacing:-1px}
+.experiment{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);background:#f7e6d6;padding:20px}
+.experiment select{color:var(--teal);width:100%;font-weight:600}
+#tiles,.subhead,.notes,#comparison{margin-top:28px}
+.controls{padding:12px 0 7px;gap:6px;border-top:1px solid var(--ink)}
+.controls h3{margin:0}
+.switcher{gap:0;border:1px solid var(--teal)}
+.switcher button{font-size:13px;padding:6px 12px}
+.switcher button[aria-pressed=true]{color:var(--paper);background:var(--teal)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 32px;margin:20px 0 8px}
+.mini{color:var(--ink);text-align:start;font-weight:400;border-top:1px solid #afa094;align-self:start;break-inside:avoid}
+.mini .row{border:0;flex-wrap:wrap}
+.mini[aria-pressed=true]{border-top:3px solid var(--wine);color:var(--wine);background:#fae3d6}
+.mini:hover{color:var(--teal);text-decoration:none}
+.scroll{overflow-x:auto;margin:12px 0 9px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.35}
+th,td{text-align:end;white-space:nowrap;font-weight:450;padding:9px 8px;border-block-end:1px solid var(--rule)}
+th:first-child{text-align:start;white-space:normal;min-width:105px;padding-inline-start:0}
+thead th{font-weight:600;color:var(--muted);font-size:13px;border-block-end:1px solid var(--ink)}
+td:last-child,th:last-child{padding-inline-end:0}
+tbody tr:hover{background:#f7e5d6}
+.calendar,.audit{font-size:13px}
+.calendar th,.audit th,.calendar td,.audit td{text-align:center;padding:6px 3px}
+.calendar td span{display:block;padding:5px;cursor:crosshair}
+.calendar th:first-child,.audit th:first-child{text-align:start}
+.calendar th:first-child{width:16%}
+.audit th:first-child{min-width:48px}
+.cascade{max-width:960px}
+.cascade .barrow{grid-template-columns:minmax(125px,1fr) minmax(180px,3fr) minmax(100px,.65fr);padding:10px 0}
+.cascade .track{height:20px}
+.cascade .guide{height:100%;top:100%;background:transparent;border-left:1px dotted #98877a}
+.cascade .sub{font-weight:700;border-bottom:1px solid var(--ink)}
+.sub .guide{display:none}
+.notes{border-inline-start:3px solid var(--wine);padding-inline-start:18px;max-width:810px}
+.notes p{font:18px/1.5 var(--serif);margin-top:6px}
+footer p{margin-top:14px}
+#tip{position:fixed;pointer-events:none;z-index:5;white-space:pre-line;background:#232825;color:#fff4ea;max-width:min(350px,96vw);padding:10px 14px;font-size:13px;line-height:1.6;box-shadow:0 2px 6px #0001}
+@media screen and (max-width:1000px){
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .barrow,.cascade .barrow{grid-template-columns:1fr auto;gap:4px}
+ .barrow .track{grid-row:2;grid-column:1/-1;height:10px}
+ .cascade .guide{display:none}
 }
-function range(){
- const n=Number($('period').value);month=n;
- $('mast').textContent=spanText()==='Весь год'?'Год в деньгах':'Личный отчёт';$('period').options[0].textContent=spanText();$('stamp').textContent=spanText()==='Весь год'?'Годовой разбор':'Часть года · '+spanText();
- M=!n?all:n<=12?[n-1]:all.filter(i=>Math.floor(i/3)===n-13);
- periodLabel=!n?(spanText()==='Весь год'?'':spanText()+' · ')+String(raw.year):n<=12?names[n-1]+' '+raw.year:(n-12)+' квартал '+raw.year;
+@media screen and (max-width:850px){
+ .lead,.duo,.experiment,.driver{grid-template-columns:1fr;gap:18px}
+ .lead>div,aside{border-top-width:1px}
+ nav{width:100%;gap:16px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+ .toolbar{display:block}
+ .tools{margin-top:7px}
+ #issue{font-size:14px;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+ .brand{font-size:26px;flex-shrink:0}
+ #issue span{width:100%;text-align:end}
+ .mast{gap:5px}
+ .calendar th:first-child,.audit th:first-child{position:sticky;inset-inline-start:0;background:var(--paper);z-index:1}
 }
-function tip(text){return ' data-tip="'+e(text)+'" aria-label="'+e(text)+'"'}
-function t(x,y,txt,a='middle',col=ink,fs=12,bold=400){
- return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+col+'" font-size="'+fs+'" font-weight="'+bold+'">'+e(txt)+'</text>'
+@media screen and (max-width:540px){
+ body{padding-top:14px}
+ .brand{font-size:21px;gap:7px;letter-spacing:-.6px}
+ .brand svg{width:19px;height:21px}
+ .mast{align-items:flex-start}
+ #issue{font-style:normal;font-size:0;display:block;text-align:end}
+ #issue span{font:600 9px var(--sans);letter-spacing:.3px;display:block}
+ #issue strong{border:0;padding:0;font-size:18px}
+ h1{font-size:clamp(34px,9vw,46px);margin:10px 0 14px;line-height:1.07;text-wrap:pretty}
+ h2{font-size:32px;text-wrap:pretty}
+ .deck,.intro{font-size:18px}
+ .eyebrow,.chapter{font-size:11px;letter-spacing:1.1px}
+ .tiles{grid-template-columns:1fr;gap:16px}
+ .legend{font-size:12px;gap:8px 12px}
+ .small,.limits{font-size:12px}
+ section,footer{margin-top:32px}
+ .tools{gap:10px}
+ .switcher button{padding:7px 9px}
+ .footline:has(+details:not([open])){float:none}
+ .exact:not([open]) summary{text-align:start}
+ #print{padding-inline-start:8px}
 }
-function rect(x,y,w,h,c,o=1){return '<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" fill="'+c+'" opacity="'+o+'"/>'}
-function legend(a){return '<div class="legend">'+a.map(([name,color])=>'<span><i style="background:'+color+'"></i>'+e(name)+'</span>').join('')+'</div>'}
+@page{size:A4;margin:13mm 13mm 15mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{padding:0;max-width:none;font-size:11px}
+ .toolbar,#tip,.switcher,.link,.exact,.experiment,.uncertain button{display:none!important}
+ .brand{font-size:21px}
+ .mast{padding:6px 0}
+ #issue strong{font-size:19px}
+ #overview{padding-top:14px}
+ h1{font-size:38px;line-height:1.06;margin:8px 0 9px}
+ h2{font-size:27px;margin-bottom:9px}
+ h3{font-size:16px}
+ .deck,.intro,.asideNote,.notes p{font-size:14px;line-height:1.35}
+ .lead,.duo,.driver{gap:17px}
+ .lead{margin-top:15px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+ .lead>div,aside{padding-top:8px}
+ .row,.barrow,.barrow bdi,.legend,.large,.small,.limits,.uncertain,footer p,.eyebrow,.chapter{font-size:11px}
+ .row,.barrow,.cascade .barrow{padding:4px 0}
+ .large bdi{font-size:17px}
+ .legend i{width:8px;height:8px}
+ .driver,.controls{margin-top:14px;padding-top:10px}
+ .driver .stat{font-size:21px}
+ section,footer{padding-top:9px;margin-top:19px}
+ .chapter{margin-bottom:6px}
+ .subhead,.notes,#tiles,.tiles,#comparison,.plot,.scroll,.limits,.uncertain{margin-top:10px}
+ .tiles{gap:12px 15px}
+ .tiles .mini{padding:0}
+ th,td,.calendar th,.calendar td,.audit th,.audit td{font-size:10px;padding:4px 2px;white-space:normal;min-width:0}
+ .calendar td span{padding:2px 0}
+ .calendar,.audit{table-layout:fixed}
+ .calendar th:first-child,.audit th:first-child{min-width:0}
+ .audit th:last-child{width:16%}
+ .scroll{overflow:visible}
+ section,footer,.notes,.duo,.lead,.cascade,.tiles,.driver,tr,.subhead,.intro{break-inside:avoid}
+ h2,h3,.chapter,.subhead{break-after:avoid}
+ .footline:has(+details:not([open])){float:none}
+ .uncertain{padding:5px 0}
+ .controls{border-top:0;padding:0}
+ #paper .footline{clear:both}
+ .legend{padding-bottom:1px}
+ .plot svg{max-height:232px}
+}
 
-function chart(ds,lines=false,stack=null){
- const mob=!print&&innerWidth<620,W=mob?355:694,H=mob?237:280,L=W*.095,R=W*.984,U=26,B=H-35,step=(R-L)/12,X=i=>L+(i+.5)*step;
- let values=ds.flatMap(d=>d.a.filter((_,i)=>valid(i))),max=Math.max(0,...values),min=Math.min(0,...values);
- if(!max&&!min)max=scale;
- let approx=(max-min)/4,pow=10**Math.floor(Math.log10(approx)),u=Math.max(1,Math.ceil([1,1.5,2,2.5,3,4,5,6,8,10].find(v=>v*pow>=approx)*pow)),top=Math.ceil(max/u)*u,low=Math.floor(min/u)*u;
- let Y=n=>U+(B-U)*(top-n)/(top-low);
- const mag=Math.max(top,-low)/scale,unit=mag>=1000000000?1e9:mag>=1000000?1e6:mag>=10000?1000:1,unitText=unit===1?'':unit===1000?'тыс. ':unit===1e6?'млн ':'млрд ';
- const short=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:unit===1?Math.max(C.digits,0):2}).format(n/scale/unit).replace('-','−');
- let z='<svg aria-hidden="true" viewBox="0 0 '+W+' '+H+'">',zones='';
- for(let v=low;v<=top;v+=u){
- const s=short(v);
- z+=rect(L,Y(v),R-L,v===0?1.3:.7,v===0?'#786957':'#cfbfad')+t(L-5,Y(v)+3,s,'end',gray,Math.min(mob?10:12,(L-6)*1.6/s.length))
+.trajectory{margin-top:32px;padding-top:18px;border-top:1px solid var(--ink)}
+.trajectory svg{margin-top:10px}
+nav a{white-space:nowrap}
+@media screen and (max-width:850px){
+ nav{flex-wrap:wrap;gap:6px 15px}
+}
+@media screen and (max-width:520px){
+ nav{display:grid;grid-template-columns:repeat(3,auto);width:100%;justify-content:space-between;font-size:12px;gap:6px 10px}
+ nav a{white-space:normal}
+ .deck,h1{text-wrap:balance}
+}
+@media print{
+ html,body{background:var(--paper)}
+ .trajectory{margin-top:12px;padding-top:8px}
+ .trajectory svg{margin-top:3px}
+ .large{font-size:11px}
+ .asideNote{font-size:12px}
+ section,footer{margin-top:14px;padding-top:8px}
+ #balance{break-inside:auto}
+ #balance .cascade,#balance .notes{break-inside:avoid}
+ #balance h3{margin-top:9px}
+ .scroll{margin:5px 0}
+ .small{font-size:10px}
+ .notes p{font-size:12px;line-height:1.28}
+ .cascade .barrow{padding:3px 0}
+ .cascade .track{height:16px}
+ .lead>div>h3{margin-bottom:4px}
+ #projects h2{margin-bottom:6px}
+ .driver{margin-top:12px}
+ .barrow{gap:7px;grid-template-columns:minmax(90px,1.3fr) minmax(83px,2fr) minmax(66px,auto)}
+ .barrow bdi{min-width:66px}
+ .experiment{display:none}
+}
+
+@media print{
+ @page{margin:11mm 12mm}
+ #balance{break-inside:avoid}
+ #earnings:has(.matrix){display:grid;grid-template-columns:38% minmax(0,1fr);grid-column-gap:18px;align-items:start}
+ #earnings:has(.matrix)>*{grid-column:1/-1}
+ #earnings:has(.matrix)>.duo{grid-column:1;display:block}
+ #earnings:has(.matrix)>.plot{grid-column:2;margin-top:0;align-self:center}
+ #earnings:has(.matrix)>.duo .barrow{font-size:10px;grid-template-columns:1.55fr 1fr 54px}
+ #earnings:has(.matrix)>.duo .barrow bdi{min-width:0}
+ #earnings:has(.matrix)>.duo .track{height:9px}
+ #earnings .small{margin-top:5px}
+ #earnings .barrow{padding-block:3px}
+ #earnings .row{padding-block:3px}
+ th,td,.calendar th,.calendar td,.audit th,.audit td{font-size:10px;padding-block:3px}
+ .calendar td span{padding-block:1px}
+}
+
+#projectcal{margin-top:24px}
+@media screen and (max-width:680px){
+ #projectcal .switcher{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #projectcal button{padding:7px 3px;line-height:1.24;font-size:12px}
+}
+@media print{#projectcal{margin-top:7px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="mast">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 34 31" width="32" height="31"><path fill="currentColor" d="M1 30V17h6v13zM10 30V8h6v22zM19 30V12h6v18zM28 30V0h6v30z"/></svg><strong id="name"></strong></div>
+  <div id="issue"></div>
+ </div>
+ <div class="toolbar">
+  <nav id="nav"></nav>
+  <div class="tools">
+   <select id="currency"></select><select id="period"></select>
+   <label id="switch"><input type="checkbox" id="strict"><span></span></label>
+   <button id="print" type="button"></button>
+  </div>
+ </div>
+</header>
+<main id="paper"></main>
+<div id="tip" hidden role="tooltip"></div>
+<script id="data" type="application/json">{"year":2025,"scope":"personal","demo":true,"omissions":["\u041d\u0435\u0442 \u0432\u044b\u043f\u0438\u0441\u043a\u0438 \u043f\u043e \u0441\u0447\u0451\u0442\u0443, \u043d\u0430 \u043a\u043e\u0442\u043e\u0440\u044b\u0439 \u0432 \u0441\u0435\u043d\u0442\u044f\u0431\u0440\u0435 \u0443\u0448\u043b\u0438 640 \u20ac."],"suspects":0,"panels":[{"currency":"EUR","digits":2,"accounts":[{"months":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"],"checked":true,"count":95,"full":true},{"months":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"],"checked":true,"count":24,"full":true}],"cells":[[0,"capital","","",false,false,-40000],[0,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[0,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-32000],[0,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-12400],[0,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-8400],[0,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[0,"internal","","",false,false,-33000],[0,"internal","","",false,true,33000],[1,"capital","","",false,false,-40000],[1,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[1,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-29500],[1,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-16800],[1,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6000],[1,"income","\u0413\u043e\u043d\u043e\u0440\u0430\u0440\u044b \u0437\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,true,80000],[1,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[1,"internal","","",false,false,-33000],[1,"internal","","",false,true,33000],[1,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,false,-9500],[2,"capital","","",false,false,-40000],[2,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[2,"expense","\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430","",false,false,-210000],[2,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-34000],[2,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-25000],[2,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-5500],[2,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[2,"internal","","",false,false,-33000],[2,"internal","","",false,true,33000],[3,"capital","","",false,false,-40000],[3,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[3,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-31500],[3,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-10400],[3,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-9000],[3,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[3,"income","\u041f\u0440\u0435\u043f\u043e\u0434\u0430\u0432\u0430\u043d\u0438\u0435","\u041a\u0443\u0440\u0441 \u043f\u043e \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044e",false,true,95000],[3,"internal","","",false,false,-33000],[3,"internal","","",false,true,33000],[3,"tax","\u041d\u0430\u043b\u043e\u0433 \u0441 \u0433\u043e\u043d\u043e\u0440\u0430\u0440\u043e\u0432","",false,false,-28000],[3,"work","\u0410\u0440\u0435\u043d\u0434\u0430 \u0441\u0442\u0443\u0434\u0438\u0438","\u041a\u0443\u0440\u0441 \u043f\u043e \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044e",false,false,-21500],[4,"capital","","",false,false,-40000],[4,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[4,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-28500],[4,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-22000],[4,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-4500],[4,"income","\u0413\u043e\u043d\u043e\u0440\u0430\u0440\u044b \u0437\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,true,110000],[4,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[4,"internal","","",false,false,-33000],[4,"internal","","",false,true,33000],[4,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,false,-9500],[5,"capital","","",false,false,-40000],[5,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[5,"expense","\u041f\u043e\u0435\u0437\u0434\u043a\u0438","",false,false,-168000],[5,"expense","\u041f\u043e\u0435\u0437\u0434\u043a\u0438","",false,true,32000],[5,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-30100],[5,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-12200],[5,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6800],[5,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[5,"internal","","",false,false,-33000],[5,"internal","","",false,true,33000],[6,"capital","","",false,false,-40000],[6,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[6,"expense","\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430","",true,false,-199000],[6,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-35700],[6,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-13400],[6,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6000],[6,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[6,"internal","","",false,false,-33000],[6,"internal","","",false,true,33000],[7,"capital","","",false,false,-40000],[7,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[7,"expense","\u041f\u043e\u0435\u0437\u0434\u043a\u0438","",false,false,-92000],[7,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-35500],[7,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-9100],[7,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-7600],[7,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[7,"internal","","",false,false,-33000],[7,"internal","","",false,true,33000],[8,"capital","","",false,false,-40000],[8,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[8,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-34600],[8,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-20900],[8,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-7100],[8,"income","\u0413\u043e\u043d\u043e\u0440\u0430\u0440\u044b \u0437\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,true,135000],[8,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[8,"internal","","",false,false,-33000],[8,"internal","","",false,true,33000],[8,"outside","","",false,false,-64000],[8,"unknown","","",false,false,-24500],[8,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,false,-9500],[9,"capital","","",false,false,-40000],[9,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[9,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-34900],[9,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-11100],[9,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-8000],[9,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[9,"income","\u041f\u0440\u0435\u043f\u043e\u0434\u0430\u0432\u0430\u043d\u0438\u0435","\u041a\u0443\u0440\u0441 \u043f\u043e \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044e",false,true,95000],[9,"internal","","",false,false,-33000],[9,"internal","","",false,true,33000],[9,"tax","\u041d\u0430\u043b\u043e\u0433 \u0441 \u0433\u043e\u043d\u043e\u0440\u0430\u0440\u043e\u0432","",false,false,-28000],[9,"work","\u0410\u0440\u0435\u043d\u0434\u0430 \u0441\u0442\u0443\u0434\u0438\u0438","\u041a\u0443\u0440\u0441 \u043f\u043e \u0440\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u0438\u044e",false,false,-21500],[10,"capital","","",false,false,-40000],[10,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[10,"expense","\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430","",false,false,-127000],[10,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-33000],[10,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-13300],[10,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-4000],[10,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[10,"internal","","",false,false,-33000],[10,"internal","","",false,true,33000],[11,"capital","","",false,false,-40000],[11,"expense","\u0416\u0438\u043b\u044c\u0451","",false,false,-96000],[11,"expense","\u041f\u0440\u043e\u0434\u0443\u043a\u0442\u044b","",false,false,-38800],[11,"expense","\u0421\u043f\u043e\u0440\u0442 \u0438 \u0434\u043e\u0441\u0443\u0433","",false,false,-11700],[11,"expense","\u0422\u0440\u0430\u043d\u0441\u043f\u043e\u0440\u0442","",false,false,-6500],[11,"income","\u0413\u043e\u043d\u043e\u0440\u0430\u0440\u044b \u0437\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,true,67000],[11,"income","\u041e\u043a\u043b\u0430\u0434","",false,true,270000],[11,"income","\u041f\u0440\u0435\u043c\u0438\u044f","",false,true,69000],[11,"internal","","",false,false,-33000],[11,"internal","","",false,true,33000],[11,"work","\u0420\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u0430","\u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044f",false,false,-9500]],"verified":true,"positions":[[510000,13000],[1125800,15100]],"months":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"],"net":613700,"editorial":{"headline":"\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430 \u043e\u0431\u043e\u0448\u043b\u043e\u0441\u044c \u0434\u043e\u0440\u043e\u0436\u0435 \u0434\u0432\u0443\u0445 \u043f\u043e\u0435\u0437\u0434\u043e\u043a","deck":"\u0414\u0430\u0436\u0435 \u0431\u0435\u0437 \u0441\u043f\u043e\u0440\u043d\u043e\u0439 \u043f\u043e\u043a\u0443\u043f\u043a\u0438 \u0432 \u0438\u044e\u043b\u0435 \u0440\u0430\u0437\u043d\u0438\u0446\u0430 \u0441\u043e\u0441\u0442\u0430\u0432\u0438\u043b\u0430 1 090 \u20ac. \u041d\u0430 \u0434\u043e\u043c \u0443\u0448\u043b\u043e 3 370 \u20ac, \u0430 \u043d\u0430 \u043f\u043e\u0435\u0437\u0434\u043a\u0438 \u043f\u043e\u0441\u043b\u0435 \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u0430 2 280 \u20ac. \u0415\u0441\u043b\u0438 \u0438\u044e\u043b\u044c\u0441\u043a\u0438\u0439 \u043f\u043b\u0430\u0442\u0451\u0436 \u043d\u0430 1 990 \u20ac \u0431\u044b\u043b \u0437\u0430 \u043c\u0435\u0431\u0435\u043b\u044c, \u0440\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u043e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0432\u044b\u0440\u0430\u0441\u0442\u0443\u0442 \u0434\u043e 5 360 \u20ac.","notes":["\u041f\u043e\u043a\u0443\u043f\u043a\u0438 \u0434\u043b\u044f \u0434\u043e\u043c\u0430 \u043f\u0440\u0438\u0448\u043b\u0438\u0441\u044c \u043d\u0430 \u043c\u0430\u0440\u0442, \u0438\u044e\u043b\u044c \u0438 \u043d\u043e\u044f\u0431\u0440\u044c. \u0412 \u043a\u0430\u0436\u0434\u043e\u043c \u0438\u0437 \u044d\u0442\u0438\u0445 \u043c\u0435\u0441\u044f\u0446\u0435\u0432 \u0440\u0430\u0441\u0445\u043e\u0434\u044b \u043f\u0440\u0435\u0432\u044b\u0441\u0438\u043b\u0438 \u0434\u043e\u0445\u043e\u0434. \u0418\u044e\u043b\u044c\u0441\u043a\u0438\u0439 \u043f\u043b\u0430\u0442\u0451\u0436 \u0443\u0447\u0442\u0451\u043d \u043f\u0440\u0435\u0434\u043f\u043e\u043b\u043e\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u043e.","\u041d\u0430 \u043f\u043e\u043a\u0443\u043f\u043a\u0443 \u0430\u043a\u0442\u0438\u0432\u043e\u0432 \u0443\u0445\u043e\u0434\u0438\u043b\u043e \u043f\u043e 400 \u20ac \u0432 \u043c\u0435\u0441\u044f\u0446. \u0421\u043a\u043e\u043b\u044c\u043a\u043e \u044d\u0442\u0438 \u0430\u043a\u0442\u0438\u0432\u044b \u0441\u0442\u043e\u0438\u043b\u0438 \u0432 \u043a\u043e\u043d\u0446\u0435 \u0433\u043e\u0434\u0430, \u043f\u043e \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u043c \u043d\u0435 \u0432\u0438\u0434\u043d\u043e.","\u0412 \u0441\u0435\u043d\u0442\u044f\u0431\u0440\u0435 640 \u20ac \u0443\u0448\u043b\u0438 \u043d\u0430 \u0434\u0440\u0443\u0433\u043e\u0439 \u0441\u0432\u043e\u0439 \u0441\u0447\u0451\u0442. \u041d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u0435\u0449\u0451 \u043e\u0434\u043d\u043e\u0433\u043e \u043f\u043b\u0430\u0442\u0435\u0436\u0430 \u043d\u0430 245 \u20ac \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e."],"lead":"spending","focus":["\u041e\u0431\u0443\u0441\u0442\u0440\u043e\u0439\u0441\u0442\u0432\u043e \u0434\u043e\u043c\u0430","\u041f\u043e\u0435\u0437\u0434\u043a\u0438"],"annotation":{"month":7,"text":"\u0418\u044e\u043b\u044c \u00b7 \u0432\u043e\u0437\u043c\u043e\u0436\u043d\u043e, 1 990 \u20ac \u0437\u0430 \u043c\u0435\u0431\u0435\u043b\u044c"},"chapters":{"spending":{"title":"\u041d\u0430 \u0436\u0438\u043b\u044c\u0451 \u0443\u0448\u043b\u043e 45% \u043b\u0438\u0447\u043d\u043e\u0433\u043e \u0431\u044e\u0434\u0436\u0435\u0442\u0430","body":"\u041a\u0430\u0436\u0434\u044b\u0439 \u043c\u0435\u0441\u044f\u0446 \u0437\u0430 \u0436\u0438\u043b\u044c\u0451 \u043f\u043b\u0430\u0442\u0438\u043b\u0438 960 \u20ac. \u0417\u0430 \u0433\u043e\u0434 \u043d\u0430\u0431\u0440\u0430\u043b\u043e\u0441\u044c 11 520 \u20ac. \u041e\u0441\u0442\u0430\u043b\u044c\u043d\u0430\u044f \u0447\u0430\u0441\u0442\u044c \u0431\u044e\u0434\u0436\u0435\u0442\u0430 \u043c\u0435\u043d\u044f\u043b\u0430\u0441\u044c \u0433\u043e\u0440\u0430\u0437\u0434\u043e \u0441\u0438\u043b\u044c\u043d\u0435\u0435."},"earnings":{"title":"\u041e\u043a\u043b\u0430\u0434 \u043e\u0431\u0435\u0441\u043f\u0435\u0447\u0438\u043b 83% \u0434\u043e\u0445\u043e\u0434\u0430","body":"\u041a\u0430\u0436\u0434\u044b\u0439 \u043c\u0435\u0441\u044f\u0446 \u043f\u0440\u0438\u0445\u043e\u0434\u0438\u043b\u043e \u043f\u043e 2 700 \u20ac. \u0412 \u0448\u0435\u0441\u0442\u0438 \u043c\u0435\u0441\u044f\u0446\u0430\u0445 \u043a \u043e\u043a\u043b\u0430\u0434\u0443 \u0434\u043e\u0431\u0430\u0432\u043b\u044f\u043b\u0438\u0441\u044c \u0433\u043e\u043d\u043e\u0440\u0430\u0440\u044b. \u0412 \u0434\u0435\u043a\u0430\u0431\u0440\u0435 \u043e\u0434\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e \u043f\u0440\u0438\u0448\u043b\u0438 \u043e\u043f\u043b\u0430\u0442\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u0430 \u0438 \u043f\u0440\u0435\u043c\u0438\u044f."},"projects":{"title":"\u041f\u0443\u0442\u0435\u0432\u043e\u0434\u0438\u0442\u0435\u043b\u044c \u043f\u0440\u0438\u043d\u0451\u0441 \u043d\u0430 2 070 \u20ac \u0431\u043e\u043b\u044c\u0448\u0435, \u0447\u0435\u043c \u043a\u0443\u0440\u0441","body":"\u041f\u043e\u0441\u043b\u0435 \u043e\u043f\u043b\u0430\u0442\u044b \u0440\u0435\u0434\u0430\u043a\u0442\u0443\u0440\u044b \u043e\u0442 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u0430 \u043e\u0441\u0442\u0430\u043b\u043e\u0441\u044c 3 540 \u20ac. \u041e\u0442 \u043f\u0440\u0435\u043f\u043e\u0434\u0430\u0432\u0430\u043d\u0438\u044f \u0437\u0430 \u0432\u044b\u0447\u0435\u0442\u043e\u043c \u0430\u0440\u0435\u043d\u0434\u044b \u0441\u0442\u0443\u0434\u0438\u0438 \u043e\u0441\u0442\u0430\u043b\u043e\u0441\u044c 1 470 \u20ac. \u0427\u0430\u0441\u043e\u0432 \u0440\u0430\u0431\u043e\u0442\u044b \u0432 \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u0445 \u043d\u0435\u0442."},"balance":{"title":"\u041f\u043e\u0447\u0435\u043c\u0443 \u043d\u0430 \u0441\u0447\u0435\u0442\u0430\u0445 \u043f\u0440\u0438\u0431\u0430\u0432\u0438\u043b\u043e\u0441\u044c \u0442\u043e\u043b\u044c\u043a\u043e 6 137 \u20ac","body":"\u041f\u043e\u0441\u043b\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432 \u0438 \u043d\u0430\u043b\u043e\u0433\u043e\u0432 \u043e\u0441\u0442\u0430\u0432\u0430\u043b\u043e\u0441\u044c 11 822 \u20ac. \u0418\u0437 \u043d\u0438\u0445 4 800 \u20ac \u0443\u0448\u043b\u0438 \u043d\u0430 \u043f\u043e\u043a\u0443\u043f\u043a\u0443 \u0430\u043a\u0442\u0438\u0432\u043e\u0432. \u0420\u0430\u0437\u043d\u0438\u0446\u0443 \u0432 885 \u20ac \u043e\u0431\u044a\u044f\u0441\u043d\u044f\u044e\u0442 \u0434\u0432\u0430 \u0441\u0435\u043d\u0442\u044f\u0431\u0440\u044c\u0441\u043a\u0438\u0445 \u0441\u043f\u0438\u0441\u0430\u043d\u0438\u044f."}}}}],"locale":"ru-RU","text":{"name":"\u0413\u043e\u0434 \u0432 \u0434\u0435\u043d\u044c\u0433\u0430\u0445","personal":"\u041b\u0438\u0447\u043d\u044b\u0435 \u0444\u0438\u043d\u0430\u043d\u0441\u044b","household":"\u0421\u0435\u043c\u0435\u0439\u043d\u044b\u0439 \u0431\u044e\u0434\u0436\u0435\u0442","combined":"\u041b\u0438\u0447\u043d\u044b\u0435 \u0444\u0438\u043d\u0430\u043d\u0441\u044b \u0438 \u0431\u0438\u0437\u043d\u0435\u0441","demo":"\u0412\u044b\u043c\u044b\u0448\u043b\u0435\u043d\u043d\u044b\u0439 \u043f\u0440\u0438\u043c\u0435\u0440","print":"\u041f\u0435\u0447\u0430\u0442\u044c","year":"\u0412\u0435\u0441\u044c \u0433\u043e\u0434","period":"\u041f\u0435\u0440\u0438\u043e\u0434","seen":"\u0412\u0441\u0435 \u0432\u044b\u043f\u0438\u0441\u043a\u0438","currency":"\u0412\u0430\u043b\u044e\u0442\u0430","strict":"\u0411\u0435\u0437 \u043e\u0446\u0435\u043d\u043e\u043a","included":"\u0421 \u043e\u0446\u0435\u043d\u043a\u0430\u043c\u0438","quarter":"\u041a\u0432\u0430\u0440\u0442\u0430\u043b {q}","overview":"\u0413\u043b\u0430\u0432\u043d\u043e\u0435","earnings":"\u0414\u043e\u0445\u043e\u0434\u044b","income":"\u0414\u043e\u0445\u043e\u0434","spending":"\u0420\u0430\u0441\u0445\u043e\u0434\u044b","expense":"\u041b\u0438\u0447\u043d\u044b\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","familycost":"\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u0441\u0435\u043c\u044c\u0438","projects":"\u041f\u0440\u043e\u0435\u043a\u0442\u044b","balance":"\u0421\u0432\u0435\u0440\u043a\u0430","coverage":"\u041e\u0445\u0432\u0430\u0442 \u0432\u044b\u043f\u0438\u0441\u043e\u043a","work":"\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u043d\u0430 \u0440\u0430\u0431\u043e\u0442\u0443","tax":"\u041d\u0430\u043b\u043e\u0433\u0438","internal":"\u041c\u0435\u0436\u0434\u0443 \u0441\u0432\u043e\u0438\u043c\u0438 \u0441\u0447\u0435\u0442\u0430\u043c\u0438","unknown":"\u0411\u0435\u0437 \u043e\u0431\u044a\u044f\u0441\u043d\u0435\u043d\u0438\u044f","outside":"\u0417\u0430 \u0433\u0440\u0430\u043d\u0438\u0446\u0430\u043c\u0438 \u043e\u0431\u0437\u043e\u0440\u0430","capital":"\u0414\u0432\u0438\u0436\u0435\u043d\u0438\u0435 \u043a\u0430\u043f\u0438\u0442\u0430\u043b\u0430","settlement":"\u0420\u0430\u0441\u0447\u0451\u0442\u044b \u0441 \u0434\u0440\u0443\u0433\u0438\u043c\u0438","financing":"\u0417\u0430\u0439\u043c\u044b \u0438 \u043f\u043e\u0433\u0430\u0448\u0435\u043d\u0438\u044f","net":"\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","margin":"\u0414\u043e\u0445\u043e\u0434 \u043c\u0438\u043d\u0443\u0441 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","after":"\u0414\u043e\u0445\u043e\u0434 \u0437\u0430 \u0432\u044b\u0447\u0435\u0442\u043e\u043c \u0440\u0430\u0431\u043e\u0447\u0438\u0445 \u0437\u0430\u0442\u0440\u0430\u0442 \u0438 \u043d\u0430\u043b\u043e\u0433\u043e\u0432","remaining":"\u041f\u043e\u0441\u043b\u0435 \u043f\u0440\u044f\u043c\u044b\u0445 \u0437\u0430\u0442\u0440\u0430\u0442","direct":"\u041f\u0440\u044f\u043c\u044b\u0435 \u0437\u0430\u0442\u0440\u0430\u0442\u044b","source":"\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a","sources":"\u041e\u0442\u043a\u0443\u0434\u0430 \u043f\u0440\u0438\u0448\u043b\u0438 \u0434\u0435\u043d\u044c\u0433\u0438","others":"\u041e\u0441\u0442\u0430\u043b\u044c\u043d\u044b\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","out":"\u0421\u043f\u0438\u0441\u0430\u043d\u0438\u044f","in":"\u041f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f","end":"\u041a\u043e\u043d\u0435\u0446","start":"\u041d\u0430\u0447\u0430\u043b\u043e","cash":"\u0414\u0435\u043d\u044c\u0433\u0438 \u043d\u0430 \u0441\u0447\u0435\u0442\u0430\u0445","debt":"\u0414\u043e\u043b\u0433 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","accounts":"\u0421\u0447\u0435\u0442\u0430","count":"\u041e\u043f\u0435\u0440\u0430\u0446\u0438\u0438","before":"\u0414\u043e \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u043e\u0432","returns":"\u0412\u043e\u0437\u0432\u0440\u0430\u0442\u044b","subtotal":"\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442","note":"\u0427\u0442\u043e \u0432\u0430\u0436\u043d\u043e \u0443\u0447\u0435\u0441\u0442\u044c","missing":"\u041d\u0435\u0442 \u0432\u044b\u043f\u0438\u0441\u043a\u0438","partial":"\u0427\u0430\u0441\u0442\u044c \u0434\u0430\u043d\u043d\u044b\u0445","checked":"\u041e\u0441\u0442\u0430\u0442\u043a\u0438 \u0441\u043e\u0448\u043b\u0438\u0441\u044c","unchecked":"\u0421\u0432\u0435\u0440\u043a\u0430 \u043e\u0441\u0442\u0430\u0442\u043a\u043e\u0432 \u043d\u0435\u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430","coverageKey":"\u2713 \u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0435 \u0434\u043d\u0438 \u043e\u0445\u0432\u0430\u0447\u0435\u043d\u044b   * \u0447\u0430\u0441\u0442\u044c \u043f\u0435\u0440\u0438\u043e\u0434\u0430   \u00d7 \u043d\u0435\u0442 \u0432\u044b\u043f\u0438\u0441\u043a\u0438   \u00b7 \u0441\u0447\u0451\u0442 \u043d\u0435 \u0434\u0435\u0439\u0441\u0442\u0432\u043e\u0432\u0430\u043b","noData":"\u0417\u0430 \u044d\u0442\u043e\u0442 \u043f\u0435\u0440\u0438\u043e\u0434 \u0432\u044b\u043f\u0438\u0441\u043e\u043a \u043d\u0435\u0442","zero":"\u041f\u043e \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u043c \u0437\u0430 \u044d\u0442\u043e\u0442 \u043f\u0435\u0440\u0438\u043e\u0434 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0439 \u043d\u0435\u0442","partialNote":"\u041f\u043e\u043a\u0430\u0437\u0430\u043d\u0430 \u0442\u043e\u043b\u044c\u043a\u043e \u0434\u043e\u0441\u0442\u0443\u043f\u043d\u0430\u044f \u0447\u0430\u0441\u0442\u044c \u043f\u0435\u0440\u0438\u043e\u0434\u0430. \u041f\u0440\u043e\u0431\u0435\u043b\u044b \u0432 \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u0445 \u043d\u0435 \u0440\u0430\u0432\u043d\u044b \u043d\u0443\u043b\u044e.","sumTitle":"\u041f\u043e \u0441\u0447\u0435\u0442\u0430\u043c \u0437\u0430 \u043f\u0435\u0440\u0438\u043e\u0434 {n}","squeeze":"\u0412 {n} \u0438\u0437 {total} \u043f\u043e\u043b\u043d\u044b\u0445 \u043c\u0435\u0441\u044f\u0446\u0435\u0432 \u0434\u043e\u0445\u043e\u0434 \u043d\u0435 \u043f\u043e\u043a\u0440\u044b\u043b \u0440\u0430\u0441\u0445\u043e\u0434\u044b","noIncome":"\u0412 \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u0445 \u043d\u0435\u0442 \u043f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0451\u043d\u043d\u043e\u0433\u043e \u0434\u043e\u0445\u043e\u0434\u0430","openTitle":"\u041d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u0441\u043f\u0438\u0441\u0430\u043d\u0438\u0439 \u043d\u0430 {n} \u043e\u0441\u0442\u0430\u0451\u0442\u0441\u044f \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u044b\u043c","gapTitle":"\u041f\u043e\u043b\u043d\u044b\u0445 \u043c\u0435\u0441\u044f\u0446\u0435\u0432 \u0432 \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u0445 \u0432\u0441\u0435\u0433\u043e {n} \u0438\u0437 {total}","central":"\u041d\u0430 \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a \u00ab{name}\u00bb \u043f\u0440\u0438\u0448\u043b\u043e\u0441\u044c {n} \u0434\u043e\u0445\u043e\u0434\u0430","topSpend":"\u0411\u043e\u043b\u044c\u0448\u0435 \u0432\u0441\u0435\u0433\u043e \u0443\u0448\u043b\u043e \u043d\u0430 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044e \u00ab{name}\u00bb","best":"\u0411\u043e\u043b\u044c\u0448\u0435 \u0432\u0441\u0435\u0433\u043e \u043f\u043e\u0441\u043b\u0435 \u043f\u0440\u044f\u043c\u044b\u0445 \u0437\u0430\u0442\u0440\u0430\u0442 \u043f\u0440\u0438\u043d\u0451\u0441 \u043f\u0440\u043e\u0435\u043a\u0442 \u00ab{name}\u00bb","known":"\u041f\u043e \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u043c \u0434\u043e\u0445\u043e\u0434 \u0441\u043e\u0441\u0442\u0430\u0432\u0438\u043b {inc}. \u041f\u043e\u0441\u043b\u0435 \u0432\u0441\u0435\u0445 \u0443\u0447\u0442\u0451\u043d\u043d\u044b\u0445 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432 \u043e\u0441\u0442\u0430\u043b\u043e\u0441\u044c {net}.","difference":"\u0420\u0430\u0437\u043d\u0438\u0446\u0430 \u043c\u0435\u0436\u0434\u0443 \u0434\u043e\u0445\u043e\u0434\u043e\u043c \u0438 \u0432\u0441\u0435\u043c\u0438 \u0443\u0447\u0442\u0451\u043d\u043d\u044b\u043c\u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u0430\u043c\u0438 \u0441\u043e\u0441\u0442\u0430\u0432\u0438\u043b\u0430 {net}. \u041d\u0430 \u043f\u0440\u043e\u0447\u0438\u0435 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u044f \u043f\u0440\u0438\u0448\u043b\u043e\u0441\u044c {other}.","flowNote":"\u0417\u0434\u0435\u0441\u044c \u0443\u0447\u0442\u0435\u043d\u044b \u0432\u0441\u0435 \u043f\u0440\u043e\u0432\u043e\u0434\u043a\u0438 \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0445 \u0441\u0447\u0435\u0442\u043e\u0432. \u041f\u0435\u0440\u0435\u0432\u043e\u0434\u044b \u0437\u0430 \u043f\u0440\u0435\u0434\u0435\u043b\u044b \u043e\u0431\u0437\u043e\u0440\u0430 \u0438 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0435 \u0434\u043e\u043b\u0433\u0430 \u043c\u043e\u0433\u0443\u0442 \u0437\u0430\u043c\u0435\u0442\u043d\u043e \u043c\u0435\u043d\u044f\u0442\u044c \u0438\u0442\u043e\u0433.","chartSpend":"\u041b\u0438\u0447\u043d\u044b\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u044b \u043f\u043e \u043c\u0435\u0441\u044f\u0446\u0430\u043c","chartEarn":"\u041a\u0430\u043a \u0441\u043e\u043e\u0442\u043d\u043e\u0441\u0438\u043b\u0438\u0441\u044c \u0434\u043e\u0445\u043e\u0434 \u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","chartMargin":"\u0427\u0442\u043e \u043e\u0441\u0442\u0430\u0432\u0430\u043b\u043e\u0441\u044c \u043a \u043a\u043e\u043d\u0446\u0443 \u043c\u0435\u0441\u044f\u0446\u0430","chartBalance":"\u041a\u0430\u043a \u043c\u0435\u043d\u044f\u043b\u0441\u044f \u0438\u0442\u043e\u0433 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","chartProjects":"\u041a\u0430\u043a\u0438\u0435 \u043f\u0440\u043e\u0435\u043a\u0442\u044b \u043f\u0440\u0438\u043d\u0435\u0441\u043b\u0438 \u0431\u043e\u043b\u044c\u0448\u0435","month":"\u041c\u0435\u0441\u044f\u0446","fullN":"\u041f\u043e\u043b\u043d\u044b\u0445 \u043c\u0435\u0441\u044f\u0446\u0435\u0432","legend":"\u00d7 \u043d\u0435\u0442 \u0434\u0430\u043d\u043d\u044b\u0445 \u00b7 * \u0447\u0430\u0441\u0442\u044c \u043c\u0435\u0441\u044f\u0446\u0430 \u0438\u043b\u0438 \u0441\u0447\u0435\u0442\u043e\u0432","typical":"\u041c\u0435\u0434\u0438\u0430\u043d\u0430","compare":"\u0421\u0440\u0430\u0432\u043d\u0438\u0442\u044c","inspect":"\u041f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u0447\u0438\u0441\u043b\u0430","onMonth":"\u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u043d\u0430 \u043c\u0435\u0441\u044f\u0446, \u0447\u0442\u043e\u0431\u044b \u0443\u0432\u0438\u0434\u0435\u0442\u044c \u0441\u0443\u043c\u043c\u044b.","change":"\u0414\u0438\u043d\u0430\u043c\u0438\u043a\u0430 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0439","shared":"\u041e\u0431\u0449\u0430\u044f \u0448\u043a\u0430\u043b\u0430","own":"\u0421\u0432\u043e\u044f \u0448\u043a\u0430\u043b\u0430","ownNote":"\u0421\u0440\u0430\u0432\u043d\u0438\u0432\u0430\u0439\u0442\u0435 \u0440\u0438\u0442\u043c \u0442\u0440\u0430\u0442. \u0423 \u043a\u0430\u0436\u0434\u043e\u0439 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438 \u0441\u0432\u043e\u0439 \u043c\u0430\u0441\u0448\u0442\u0430\u0431.","sharedNote":"\u0423 \u0432\u0441\u0435\u0445 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0439 \u043e\u0434\u043d\u0430 \u0448\u043a\u0430\u043b\u0430. \u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0434\u0432\u0435 \u0434\u043b\u044f \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f.","select":"\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u043e\u0434\u043d\u0443 \u0438\u043b\u0438 \u0434\u0432\u0435 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438 \u0434\u043b\u044f \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044f","clear":"\u0421\u0431\u0440\u043e\u0441\u0438\u0442\u044c \u0432\u044b\u0431\u043e\u0440","peak":"\u041f\u0438\u043a","driver":"\u0427\u0442\u043e \u0438\u0437\u043c\u0435\u043d\u0438\u043b\u043e\u0441\u044c \u0432 \u0441\u0430\u043c\u043e\u043c \u0434\u043e\u0440\u043e\u0433\u043e\u043c \u043c\u0435\u0441\u044f\u0446\u0435","vs":"{month} \u043f\u043e \u0441\u0440\u0430\u0432\u043d\u0435\u043d\u0438\u044e \u0441\u043e \u0441\u0440\u0435\u0434\u043d\u0438\u043c \u0437\u0430 \u043e\u0441\u0442\u0430\u043b\u044c\u043d\u044b\u0435 \u043f\u043e\u043b\u043d\u044b\u0435 \u043c\u0435\u0441\u044f\u0446\u044b ({n})","costs":"\u041b\u0438\u0447\u043d\u044b\u0435 \u0442\u0440\u0430\u0442\u044b \u043f\u043e \u043c\u0435\u0441\u044f\u0446\u0430\u043c","negative":"\u041e\u0442\u0440\u0438\u0446\u0430\u0442\u0435\u043b\u044c\u043d\u0430\u044f \u0441\u0443\u043c\u043c\u0430 \u043e\u0437\u043d\u0430\u0447\u0430\u0435\u0442, \u0447\u0442\u043e \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u044b \u043f\u0440\u0435\u0432\u044b\u0441\u0438\u043b\u0438 \u0442\u0440\u0430\u0442\u044b.","single":"\u041a\u0430\u043a \u043c\u0435\u043d\u044f\u043b\u0441\u044f \u0434\u043e\u0445\u043e\u0434","earned":"\u0414\u043e\u0445\u043e\u0434\u044b \u043f\u043e \u043c\u0435\u0441\u044f\u0446\u0430\u043c","paid":"\u041f\u043e\u043b\u0443\u0447\u0435\u043d\u043e","singleNote":"\u041c\u0435\u0434\u0438\u0430\u043d\u0430 \u0434\u043e\u0445\u043e\u0434\u0430 \u0437\u0430 \u043f\u043e\u043b\u043d\u044b\u0435 \u043c\u0435\u0441\u044f\u0446\u044b ({n}) \u0441\u043e\u0441\u0442\u0430\u0432\u0438\u043b\u0430 {v}. \u0412 \u0440\u0430\u0441\u0447\u0451\u0442 \u0432\u0445\u043e\u0434\u044f\u0442 \u043c\u0435\u0441\u044f\u0446\u044b \u0431\u0435\u0437 \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u0439.","shortfall":"\u041c\u0435\u0441\u044f\u0446\u044b \u0441 \u0434\u0435\u0444\u0438\u0446\u0438\u0442\u043e\u043c","share":"\u0414\u043e\u043b\u044f \u043f\u0435\u0440\u0432\u043e\u0433\u043e \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430","incomeRows":"\u041f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f \u043f\u043e \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0430\u043c","monthly":"\u041f\u043e\u043c\u0435\u0441\u044f\u0447\u043d\u043e","total":"\u0418\u0442\u043e\u0433\u043e","project":"\u041f\u0440\u043e\u0435\u043a\u0442","projectNote":"\u0423\u0447\u0438\u0442\u044b\u0432\u0430\u044e\u0442\u0441\u044f \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u043f\u0440\u044f\u043c\u044b\u0435 \u0437\u0430\u0442\u0440\u0430\u0442\u044b \u043f\u043e \u0434\u0430\u0442\u0435 \u043e\u043f\u043b\u0430\u0442\u044b. \u041e\u0431\u0449\u0438\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u044b, \u043d\u0430\u043b\u043e\u0433\u0438 \u0438 \u0441\u0442\u043e\u0438\u043c\u043e\u0441\u0442\u044c \u0441\u0432\u043e\u0435\u0433\u043e \u0432\u0440\u0435\u043c\u0435\u043d\u0438 \u043d\u0435 \u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0435\u043d\u044b.","unassigned":"\u0411\u0435\u0437 \u043f\u0440\u0438\u0432\u044f\u0437\u043a\u0438 \u043a \u043f\u0440\u043e\u0435\u043a\u0442\u0443","proceeds":"\u041f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f \u0438 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u043f\u0440\u043e\u0435\u043a\u0442\u043e\u0432","timeline":"\u041a\u043e\u0433\u0434\u0430 \u0448\u043b\u0438 \u0440\u0430\u0441\u0447\u0451\u0442\u044b \u043f\u043e \u043f\u0440\u043e\u0435\u043a\u0442\u0430\u043c","onePeriod":"\u0421\u0432\u043e\u0434\u043a\u0430 \u0437\u0430 \u043c\u0435\u0441\u044f\u0446","bridge":"\u041a\u0430\u043a \u0441\u043a\u043b\u0430\u0434\u044b\u0432\u0430\u0435\u0442\u0441\u044f \u0438\u0442\u043e\u0433 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","ledger":"\u0414\u0432\u0438\u0436\u0435\u043d\u0438\u044f \u0437\u0430 \u043f\u0440\u0435\u0434\u0435\u043b\u0430\u043c\u0438 \u0434\u043e\u0445\u043e\u0434\u043e\u0432 \u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432","diff":"\u0420\u0430\u0437\u043d\u0438\u0446\u0430","changeTotal":"\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u0437\u0430 \u043f\u0435\u0440\u0438\u043e\u0434","position":"\u041e\u0441\u0442\u0430\u0442\u043a\u0438 \u043f\u043e \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u043c","scopeText":"\u041e\u0441\u0442\u0430\u0442\u043a\u0438 \u043f\u043e\u043a\u0430\u0437\u0430\u043d\u044b \u043d\u0430 \u0433\u0440\u0430\u043d\u0438\u0446\u0430\u0445 \u043e\u0431\u0449\u0435\u0433\u043e \u043f\u0435\u0440\u0438\u043e\u0434\u0430 \u0432\u044b\u043f\u0438\u0441\u043e\u043a. \u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c \u0443\u0447\u0438\u0442\u044b\u0432\u0430\u0435\u0442 \u0438 \u0434\u0435\u043d\u044c\u0433\u0438, \u0438 \u0434\u043e\u043b\u0433. \u0421\u0442\u043e\u0438\u043c\u043e\u0441\u0442\u044c \u0434\u0440\u0443\u0433\u0438\u0445 \u0430\u043a\u0442\u0438\u0432\u043e\u0432 \u0441\u044e\u0434\u0430 \u043d\u0435 \u0432\u0445\u043e\u0434\u0438\u0442.","knownOnly":"\u0412 \u044d\u0442\u043e\u043c \u0440\u0435\u0436\u0438\u043c\u0435 \u043f\u0440\u0435\u0434\u043f\u043e\u043b\u043e\u0436\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u0441\u0443\u043c\u043c\u044b \u043f\u0435\u0440\u0435\u043d\u0435\u0441\u0435\u043d\u044b \u0432 \u043d\u0435\u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d\u043d\u044b\u0435. \u0418\u0442\u043e\u0433 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d.","estimate":"\u0421\u0443\u043c\u043c\u0430 \u043e\u043f\u0435\u0440\u0430\u0446\u0438\u0439 \u0441 \u043e\u0446\u0435\u043d\u043e\u0447\u043d\u043e\u0439 \u043a\u043b\u0430\u0441\u0441\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u0435\u0439","sourceNote":"\u0418\u0441\u0442\u043e\u0447\u043d\u0438\u043a \u0434\u0430\u043d\u043d\u044b\u0445 \u00b7 \u0431\u0430\u043d\u043a\u043e\u0432\u0441\u043a\u0438\u0435 \u0432\u044b\u043f\u0438\u0441\u043a\u0438. \u0412\u043e\u0437\u0432\u0440\u0430\u0442\u044b \u0443\u043c\u0435\u043d\u044c\u0448\u0430\u044e\u0442 \u0440\u0430\u0441\u0445\u043e\u0434\u044b. \u041f\u0435\u0440\u0435\u0432\u043e\u0434\u044b \u043c\u0435\u0436\u0434\u0443 \u0441\u0432\u043e\u0438\u043c\u0438 \u0441\u0447\u0435\u0442\u0430\u043c\u0438 \u0438\u0441\u043a\u043b\u044e\u0447\u0435\u043d\u044b \u0438\u0437 \u0434\u043e\u0445\u043e\u0434\u043e\u0432 \u0438 \u0442\u0440\u0430\u0442.","sensitive":"\u0412 \u0444\u0430\u0439\u043b\u0435 \u043e\u0441\u0442\u0430\u044e\u0442\u0441\u044f \u0434\u0430\u043d\u043d\u044b\u0435 \u0432\u0441\u0435\u0445 \u043f\u0435\u0440\u0438\u043e\u0434\u043e\u0432 \u0438 \u0432\u0430\u043b\u044e\u0442. \u0425\u0440\u0430\u043d\u0438\u0442\u0435 \u0435\u0433\u043e \u043a\u0430\u043a \u043b\u0438\u0447\u043d\u044b\u0439 \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442.","gap":"\u041d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e","totalCost":"\u0412\u0441\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u044b","surplus":"\u041f\u043b\u044e\u0441","deficit":"\u041c\u0438\u043d\u0443\u0441","separate":"\u041a\u0430\u0436\u0434\u0430\u044f \u0432\u0430\u043b\u044e\u0442\u0430 \u043f\u043e\u043a\u0430\u0437\u0430\u043d\u0430 \u043e\u0442\u0434\u0435\u043b\u044c\u043d\u043e.","periodEnd":"\u0418\u0442\u043e\u0433 \u043f\u0435\u0440\u0438\u043e\u0434\u0430","cutoff":"\u0412\u043d\u0443\u0442\u0440\u0435\u043d\u043d\u0438\u0435 \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u044b \u043c\u043e\u0433\u0443\u0442 \u043d\u0435 \u0441\u043e\u0432\u043f\u0430\u0441\u0442\u044c \u0432\u043d\u0443\u0442\u0440\u0438 \u043c\u0435\u0441\u044f\u0446\u0430 \u0438\u043b\u0438 \u0432\u0430\u043b\u044e\u0442\u044b.","focus":"\u0421\u0442\u0430\u0442\u044c\u044f","average":"\u0421\u0440\u0435\u0434\u043d\u0435\u0435","expand":"\u041e\u0441\u0442\u0430\u043b\u044c\u043d\u044b\u0435 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u0438","sumOther":"\u041f\u0440\u043e\u0447\u0438\u0435 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u044f","afterTax":"\u0417\u0430 \u0432\u044b\u0447\u0435\u0442\u043e\u043c \u0440\u0430\u0431\u043e\u0447\u0438\u0445 \u0437\u0430\u0442\u0440\u0430\u0442 \u0438 \u043d\u0430\u043b\u043e\u0433\u043e\u0432","withheld":"\u041d\u0435\u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d\u043d\u044b\u0435 \u0441\u043f\u0438\u0441\u0430\u043d\u0438\u044f","unknownIn":"\u041d\u0435\u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u0451\u043d\u043d\u044b\u0435 \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u044f","excl":"\u0418\u0441\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u0438\u0437 \u0440\u0430\u0441\u0447\u0451\u0442\u0430","whatIf":"\u0427\u0442\u043e \u0438\u0437\u043c\u0435\u043d\u0438\u0442\u0441\u044f \u0431\u0435\u0437 \u043e\u0434\u043d\u043e\u0439 \u0441\u0442\u0430\u0442\u044c\u0438","whatIfNote":"\u041f\u0440\u043e\u0431\u043d\u044b\u0439 \u0440\u0430\u0441\u0447\u0451\u0442 \u0431\u0435\u0437 \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u043e\u0439 \u0441\u0442\u0430\u0442\u044c\u0438 \u0441 \u0435\u0451 \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u0430\u043c\u0438. \u0424\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0438\u0442\u043e\u0433 \u043f\u043e \u0441\u0447\u0435\u0442\u0430\u043c \u043d\u0435 \u043c\u0435\u043d\u044f\u0435\u0442\u0441\u044f.","actual":"\u041f\u043e \u0432\u044b\u043f\u0438\u0441\u043a\u0430\u043c","scenario":"\u0411\u0435\u0437 \u044d\u0442\u043e\u0439 \u0441\u0442\u0430\u0442\u044c\u0438","reset":"\u0421\u0431\u0440\u043e\u0441\u0438\u0442\u044c","pick":"\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u043a\u0430\u0442\u0435\u0433\u043e\u0440\u0438\u044e","noActive":"\u041d\u0435\u0442 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u044f","help":"\u0421\u0432\u0435\u0434\u0435\u043d\u0438\u044f \u043e \u0440\u0430\u0441\u0447\u0451\u0442\u0435","trajectory":"\u041f\u043e\u0447\u0435\u043c\u0443 \u043c\u0435\u043d\u044f\u043b\u0438\u0441\u044c \u043e\u0441\u0442\u0430\u0442\u043a\u0438","rolling":"\u041d\u0430\u0440\u0430\u0441\u0442\u0430\u044e\u0449\u0438\u043c \u0438\u0442\u043e\u0433\u043e\u043c \u0441 \u043d\u0430\u0447\u0430\u043b\u0430 \u043f\u0435\u0440\u0438\u043e\u0434\u0430, {currency}. \u0421\u0442\u0430\u0440\u0442\u043e\u0432\u0430\u044f \u0442\u043e\u0447\u043a\u0430 \u0440\u0430\u0432\u043d\u0430 \u043d\u0443\u043b\u044e.","netShort":"\u041f\u043e \u0441\u0447\u0435\u0442\u0430\u043c","marginShort":"\u041f\u043e\u0441\u043b\u0435 \u0440\u0430\u0441\u0445\u043e\u0434\u043e\u0432","nominal":"\u0427\u0438\u0441\u0442\u044b\u0439 \u0434\u043e\u0445\u043e\u0434 \u0441 \u0443\u0447\u0451\u0442\u043e\u043c \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u043e\u0432 \u043a\u043b\u0438\u0435\u043d\u0442\u0430\u043c","strictNote":"\u0428\u0442\u0440\u0438\u0445\u043e\u0432\u043a\u0430 \u043e\u0442\u043c\u0435\u0447\u0430\u0435\u0442 \u043f\u0440\u0435\u0434\u0432\u0430\u0440\u0438\u0442\u0435\u043b\u044c\u043d\u0443\u044e \u0441\u0443\u043c\u043c\u0443.","missingIn":"\u041d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u043f\u043e\u0441\u0442\u0443\u043f\u043b\u0435\u043d\u0438\u0439 \u043d\u0430 {n} \u0435\u0449\u0451 \u043d\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u043d\u043e","householdLimit":"\u0423\u0447\u0442\u0435\u043d\u044b \u0440\u0430\u0441\u0445\u043e\u0434\u044b \u0432\u0441\u0435\u0445 \u0432\u043a\u043b\u044e\u0447\u0451\u043d\u043d\u044b\u0445 \u0443\u0447\u0430\u0441\u0442\u043d\u0438\u043a\u043e\u0432.","blankNet":"\u041d\u0435\u0442 \u0441\u043e\u043f\u043e\u0441\u0442\u0430\u0432\u0438\u043c\u044b\u0445 \u043f\u043e\u043b\u043d\u044b\u0445 \u043c\u0435\u0441\u044f\u0446\u0435\u0432","accountsChart":"\u041e\u0434\u0438\u043d \u0441\u0447\u0451\u0442 \u0438 \u0432\u0441\u0435 \u0441\u0447\u0435\u0442\u0430 \u0432\u043c\u0435\u0441\u0442\u0435","combinedTotal":"\u0412\u0441\u0435 \u0441\u0447\u0435\u0442\u0430 \u0432\u043c\u0435\u0441\u0442\u0435","accountInfo":"\u0418\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u0437\u0430 \u043c\u0435\u0441\u044f\u0446. \u0412\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u0439 \u0441\u0447\u0451\u0442 \u0443\u0436\u0435 \u0432\u043a\u043b\u044e\u0447\u0451\u043d \u0432 \u043e\u0431\u0449\u0438\u0439 \u0438\u0442\u043e\u0433.","netSpending":"\u041f\u043e\u0441\u043b\u0435 \u0432\u043e\u0437\u0432\u0440\u0430\u0442\u043e\u0432"},"dir":"ltr"}</script>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const D=JSON.parse($('data').textContent), L=D.locale, rtl=D.dir==='rtl';
+document.documentElement.lang=L; document.documentElement.dir=D.dir;
+const tr=(k,v={})=>D.text[k].replace(/\{([a-z]+)\}/g,(_,name)=>v[name]);
+const e=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const prose=x=>e(x).replace(/(?<=\d) (?=\d{3}(?:\D|$)|[€$£₽¥%])/g,'\u00a0');
+const T=(k,v)=>e(tr(k,v)), title=tr('name')+' · '+D.year;
+document.title=title;
+const months=Array.from({length:12},(_,i)=>i), days=months.map(i=>new Date(Date.UTC(2000,i,10)));
+const mo=mode=>days.map(d=>new Intl.DateTimeFormat(L,{month:mode,calendar:'gregory',timeZone:'UTC'}).format(d));
+const names=mo('long'), shorts=mo('short'), letters=mo('narrow');
+const sea='#006c72',rose='#a3264b',clay='#c35525',fog='#b2c5c6',blue='#41678d',ink='#212521';
+const helper=(s,cl='')=>'<div class="small '+cl+'">'+s+'</div>';
+const sum=a=>a.reduce((x,y)=>x+y,0), maxA=a=>a.reduce((m,v)=>Math.max(m,Math.abs(v)),1);
+const median=a=>{let b=a.slice().sort((x,y)=>x-y),n=b.length;return n?(b[(n-1)>>1]+b[n>>1])/2:0};
+const opt=(i,x)=>'<option value="'+i+'">'+e(x)+'</option>';
+const row=(a,b,cl='')=>'<div class="row '+cl+'"><span>'+a+'</span><bdi>'+b+'</bdi></div>';
+const tip=s=>' data-tip="'+e(s)+'" aria-label="'+e(s)+'"';
+const arraySum=(...a)=>months.map(i=>sum(a.map(s=>s[i])));
+const neg=a=>a.map(v=>-v);
+const mapLabel=k=>k==='expense'&&D.scope==='household'?'familycost':k;
+const flows=['financing','capital','settlement','internal','outside','unknown'];
+let C,R,A,M,F,period,strict,costs,incomes,pr,notes,scale,ed,cur,amt,fmt,view,lead,custom,print=false;
+let projectMode='remaining',selected=[],independent=false,chartID=0,expanded=false;
+const valid=i=>C.months[i]!=='gap';
+const lab=i=>e(shorts[i])+(C.months[i]==='partial'?'*':'');
+const money=(n,signed=false)=> (signed&&n>0?'+':'')+fmt.format((n||0)/scale);
+const num=(n,signed=false)=> (signed&&n>0?'+':'')+amt.format((n||0)/scale);
+const pct=x=>new Intl.NumberFormat(L,{style:'percent',maximumFractionDigits:1}).format(x);
+const kind=k=>R.filter(r=>r.k===k);
+const value=(rs,idx=M)=>sum(rs.filter(r=>idx.includes(r.m)).map(r=>r.v));
+const arr=(rs,s=1)=>{let a=months.map(()=>0);for(let r of rs)a[r.m]+=r.v*s;return a};
+const total=a=>sum(M.map(i=>a[i]));
+function groups(rs,key='name',sign=1){
+ const bins=new Map();
+ for(const r of rs){if(!bins.has(r[key]))bins.set(r[key],[]);bins.get(r[key]).push(r)}
+ return Array.from(bins,([name,items])=>({name,items,a:arr(items,sign),v:sign*value(items)}))
+   .sort((a,b)=>b.v-a.v||a.name.localeCompare(b.name,L));
+}
+function selectView(){
+ C=D.panels[+$('currency').value];cur=C.currency;scale=10**C.digits;
+ const f={minimumFractionDigits:0,maximumFractionDigits:C.digits};
+ fmt=new Intl.NumberFormat(L,{style:'currency',currency:cur,...f});amt=new Intl.NumberFormat(L,f);
+ period=+$('period').value;
+ let allData=C.months.every(x=>x==='ok');
+ $('period').options[0].textContent=tr(allData?'year':'seen')+' '+D.year;
+ M=period===0?months:period<=4?months.slice((period-1)*3,period*3):[period-5];
+ if(!period&&months.some(valid))M=months.slice(months.find(valid),months.filter(valid).at(-1)+1);
+ F=M.filter(i=>C.months[i]==='ok');
+ view=$('period').selectedOptions[0].textContent;
+ if(period)view+=' '+D.year;
+ else if(M.length<12)view=names[M[0]]+(M.length>1?' – '+names[M.at(-1)]:'')+' '+D.year;
+ let has=C.cells.some(a=>a[4]);
+ $('switch').hidden=!has;strict=has&&$('strict').checked;custom=!period&&!strict;
+ ed=custom?C.editorial:C.editorial.account?{lead:'accounts',account:C.editorial.account}:{};
+ R=C.cells.filter(a=>M.includes(a[0])).map(([m,k,name,project,est,pos,v])=>
+   ({m,k:strict&&est?'unknown':k,name,project:strict&&est?'':project,est,v}));
+ incomes=groups(kind('income'));costs=groups(kind('expense'),'name',-1);
+ pr=groups(R.filter(r=>r.project),'project');
+ A=Object.fromEntries(['income','expense','work','tax',...flows].map(k=>[k,arr(kind(k),['expense','work','tax'].includes(k)?-1:1)]));
+ A.totalCost=arraySum(A.expense,A.work,A.tax); A.margin=arraySum(A.income,neg(A.totalCost));A.net=arr(R);
+ if((!period&&total(A.net)!==C.net)||total(A.margin)+sum(flows.map(k=>total(A[k])))!==total(A.net))throw Error('Reconciliation failed');
+ const spec=ed.lead||'auto';
+ lead=spec==='auto'? (pr.length>2?'projects':!incomes.length?'balance':incomes.length===1?'earnings':costs.length?'spending':'margin'):spec;
+ if((lead==='projects'&&!pr.length)||(lead==='spending'&&!costs.length)||(lead==='earnings'&&!incomes.length))lead='balance';
+ notes=ed.notes||[];
+}
+function table(headers,lines,cl=''){
+ return '<div class="scroll"><table class="'+cl+'"><thead><tr>'+headers.map(a=>'<th scope="col">'+a+'</th>').join('')+'</tr></thead><tbody>'+
+ lines.map(r=>'<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+const legend=ds=>'<div class="legend">'+ds.map(d=>'<span><i style="background:'+d.c+'"></i>'+e(d.n)+'</span>').join('')+'</div>';
+function exact(ds){
+ return '<details class="exact"><summary>'+T('inspect')+'</summary>'+table([T('month'),...ds.map(d=>e(d.n))],M.map(i=>[lab(i),...ds.map(d=>valid(i)?num(d.a[i]):'×')]))+'</details>';
+}
+function tidy(v){
+ if(v<=0)return 1;
+ const order=10**Math.floor(Math.log10(v));
+ return [1,2,2.5,5,10].find(n=>n*order>=v)*order||10*order;
+}
+const rect=(x,y,w,h,c,more='')=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+Math.max(0,h)+'" fill="'+c+'" '+more+'/>';
+const path=(d,c,w=1,attr='')=>'<path stroke="'+c+'" d="'+d+'" stroke-width="'+w+'" fill="none" '+attr+'/>';
+const txt=(x,y,v,anchor='middle',col=ink,w=400,size=12)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+col+'" font-weight="'+w+'" text-anchor="'+anchor+'">'+e(v)+'</text>';
+// Columns encode interval totals. All values in a chart share one linear scale.
+function stripes(x,y,w,h){
+ let d='';
+ for(let n=0;n<w+h;n+=6){
+   let y0=Math.min(h,n),x0=n-y0,x1=Math.min(w,n);
+   d+='M'+(x+x0)+' '+(y+y0)+'L'+(x+x1)+' '+(y+n-x1)
  }
- all.forEach(i=>{
- let x=X(i),a=ds.map(d=>d.a[i]),n=a[0],op=M.includes(i)?1:.33;
- if(month&&M.includes(i))z+=rect(x-step*.48,8,step*.96,B-8,ink,.05);
- if(!valid(i)){z+=rect(x-step*.46,U,step*.92,B-U,'#9b8c81',.14)+t(x,(U+B)/2,'×','middle',gray,16)}
- else if(!lines){
- let col=n<0?wine:ds[0].color;
- if(stack){let from=0;stack.forEach((g,j)=>{let end=from+g.a[i];z+=rect(x-step*.315,Y(end),step*.63,Y(from)-Y(end),stackColors[j],op);from=end});if(from!==n)throw Error('Не сошлись категории')}else z+=rect(x-step*.315,Math.min(Y(n),Y(0)),step*.63,Math.abs(Y(n)-Y(0)),col,op);
- let show=n!==0&&((!mob&&short(n).length<8)||n===max||n===min||M.length===1&&M[0]===i);
- if(show&&short(n).length*(mob?5:6)<step*1.5)z+=t(x,Y(n)+(n<0?14:-6),short(n),'middle',op===1?col:gray,mob?10:11,600)
+ return d;
+}
+function columns(ds,mode='pair',hero=false){
+ if(!ds.length)return '';
+ ds=ds.map(d=>({...d}));
+ if(M.length===1)return ds.map(d=>row(e(d.n),money(d.a[M[0]]))).join('');
+ const stack=mode==='stack',diff=mode==='diff',ref=mode==='med'&&F.length>=3?median(F.map(i=>ds[0].a[i])):null;
+ const w=print?(hero?540:650):Math.max(260,Math.floor($('paper').clientWidth*(hero&&innerWidth>850?.65:1)));
+ const h=print?218:w<470?245:hero?310:256,small=w<510,top=hero?48:30,bot=h-28;
+ let vals=M.filter(valid).flatMap(i=>stack?[sum(ds.map(d=>d.a[i]))]:ds.map(d=>d.a[i]));
+ const step=tidy((Math.max(...vals,0)-Math.min(...vals,0))/4);
+ const upper=Math.max(Math.min(...vals,0)===0?step:0,Math.ceil(Math.max(0,...vals)/step)*step),lower=Math.floor(Math.min(0,...vals)/step)*step;
+ const ticks=Array.from({length:Math.round((upper-lower)/step)+1},(_,j)=>lower+step*j);
+ const tickFmt=new Intl.NumberFormat(L,{notation:Math.max(upper,-lower)/scale>=10000?'compact':'standard',maximumSignificantDigits:4});
+ const tick=n=>tickFmt.format(Math.abs(n)<step/100?0:n/scale);
+ const left=Math.max(29,Math.max(...ticks.map(v=>tick(v).length))*6.8+10),right=w-6,dx=(right-left)/M.length;
+ const X=i=>left+(M.indexOf(i)+.5)*dx,Y=v=>bot-(v-lower)/(upper-lower)*(bot-top);
+ let hinted=false,hatched=false,svg='',over='',id='stripe'+(++chartID);
+ svg+='<defs><pattern id="'+id+'" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#887b72" opacity=".42"/></pattern></defs>';
+ for(let v of ticks)svg+=path('M'+left+' '+Y(v)+'H'+right,v===0?ink:'#d9cbbf',v===0?1.2:.9)+txt(left-7,Y(v)+4,tick(v),'end','#655c53',400,11.5);
+ const rank=i=>stack?sum(ds.map(d=>d.a[i])):Math.max(...ds.map(d=>Math.abs(d.a[i])));
+ const bestF=F.filter(i=>rank(i)===Math.max(...F.map(rank)));
+ const best=bestF.length===1?bestF[0]:null;
+ const hi=hero&&ed.annotation?ed.annotation.month-1:best;
+ for(let i of M){
+   const x=X(i),gap=!valid(i),partial=C.months[i]==='partial',bw=Math.min(64,dx*(small?.74:.67));
+   if(gap||partial)svg+=rect(x-dx*.42,top,dx*.84,bot-top,'url(#'+id+')');
+   let base=0;
+   if(gap)svg+=txt(x,(top+bot)/2,'×','middle','#55493c',600,16);
+   else ds.forEach((d,j)=>{
+     let v=d.a[i],b=stack?base:0,y1=Y(b),y2=Y(b+v);
+     let ww=stack?bw:bw/ds.length,xx=x-bw/2+(stack?0:j*ww);
+     svg+=rect(xx+0.5,Math.min(y1,y2),ww-1,Math.abs(y1-y2),diff&&v<0?rose:d.c,partial?'opacity=".65"':'');
+     const est=d.estimated?.[i];
+     if(stack&&est>0&&est<=v){
+      hatched=true;
+      svg+='<path stroke="#fff1e5" stroke-width="1.5" opacity=".8" d="'+
+       stripes(xx+.5,Y(b+v),ww-1,Y(b+v-est)-Y(b+v))+'"/>';
+     }
+     base+=v
+   });
+   const label=(dx<40?letters:shorts)[i]+(partial?'*':'');
+   svg+=txt(x,bot+18,label,'middle',i===hi?ink:'#645b52',i===hi?700:400,dx<36?11:12);
+   let msg=names[i]+(gap?' · '+tr('missing'):partial?' · '+tr('partial'):'');
+   if(!gap)msg+='\n'+ds.map(d=>d.n+'  '+money(d.a[i])).join('\n')+(stack?'\n'+tr('total')+'  '+money(base):'');
+   over+='<g tabindex="0" role="img" '+tip(msg)+'>'+rect(x-dx/2,top-5,dx,bot-top+26,'transparent','class="target"')+'</g>';
  }
- z+=t(x,H-7,m[i]+pctLabel(i),'middle',op===1?ink:gray,mob?10:12,month&&M.includes(i)?700:400);
- const details=names[i]+(valid(i)?(C.months[i]==='partial'?' · частично':'')+'\n'+(stack?[...stack,...ds]:ds).map(d=>d.n+'  '+money(d.a[i])).join('\n'):' · нет выписки');
- zones+='<button type="button" data-month="'+(i+1)+'"'+tip(details)+'></button>';
- });
- if(lines)ds.forEach((d,j)=>{
-  let path='',dots='';
-  for(let i of all)if(valid(i)){
-   const x=X(i),y=Y(d.a[i]);path+=(i&&valid(i-1)?'L':'M')+x+' '+y+' ';dots+='<circle cx="'+x+'" cy="'+y+'" r="3.3" fill="'+cols[j]+'" stroke="#fff1e5"/>';
+ if(ref!==null&&ref>0){
+   svg+=path('M'+left+' '+Y(ref)+'H'+right,ink,1.3,'stroke-dasharray="4 3"');
+ }
+ if(hero&&hi!==null&&valid(hi)&&rank(hi)>0){
+   const peakIndex=stack?0:ds.findIndex(d=>Math.abs(d.a[hi])===rank(hi));
+   const v=stack?rank(hi):ds[peakIndex].a[hi],x=X(hi)+(stack?0:Math.min(64,dx*(small?.74:.67))*((peakIndex+.5)/ds.length-.5));
+   const label=ed.annotation?ed.annotation.text:shorts[hi]+'  ·  '+money(v);
+   const tooLong=label.length*7.7>right-left;
+   const callout=tooLong?shorts[hi]+'  ·  '+money(v):label;
+   const tx=Math.max(left+callout.length*3.9,Math.min(right-callout.length*3.9,x));
+   if(callout.length*7.9<right-left){ hinted=!tooLong;
+     svg+=txt(tx,15,callout,'middle',ink,650,12.5)+path('M'+tx+' 21 L'+x+' 33 V'+(Y(Math.max(0,v))-4),ink,.9);
+   }
+ }
+ let hint=ref!==null&&ref>0?' · '+T('typical')+' '+money(ref):'';
+ return '<div class="plot">'+legend(diff?[{n:tr('surplus'),c:sea},{n:tr('deficit'),c:rose}]:ds)+
+ '<svg role="group" direction="ltr" aria-label="'+e(ds.map(d=>d.n).join(', ')+' · '+cur)+'" viewBox="0 0 '+w+' '+h+'">'+svg+over+'</svg>'+
+ helper(cur+hint+(M.length!==F.length?' · '+T('legend'):'')+(hero&&ed.annotation&&!hinted?' · '+e(ed.annotation.text):'')+(hatched?' · '+T('strictNote'):''),'footline')+exact(ds)+'</div>';
+}
+function bars(groups,signed=false){
+ const low=Math.min(0,...groups.map(g=>g.v)),high=Math.max(0,...groups.map(g=>g.v));
+ const pos=v=>100*(v-low)/(high-low||1),zero=pos(0);
+ return groups.map(g=>'<div class="barrow"><span>'+e(g.name)+'</span><div class="track">'+
+ '<i style="left:'+Math.min(zero,pos(g.v))+'%;width:'+Math.abs(pos(g.v)-zero)+'%;background:'+(g.v<0?rose:sea)+'"></i>'+
+ '<u style="left:'+zero+'%"></u></div><bdi>'+money(g.v,signed)+'</bdi></div>').join('');
+}
+function projectRows(){
+ const extra=R.filter(r=>!r.project&&['income','work'].includes(r.k));
+ return table([T('project')+' · '+cur,T('paid'),T('direct'),T('remaining')],[...pr,...(extra.length?[{name:tr('unassigned'),items:extra}]:[])].map(g=>{
+ let rev=value(g.items.filter(r=>r.k==='income')),paid=-value(g.items.filter(r=>r.k==='work'));
+ return [e(g.name),num(rev),num(paid),'<strong>'+num(rev-paid,true)+'</strong>']
+ }));
+}
+function matrix(gs,project=false){
+ const size=maxA(gs.flatMap(g=>g.a));
+ return '<div class="matrix">'+table([T(project?'project':'source')+' · '+cur,...M.map(lab),T('total')],gs.map(g=>[e(g.name),...M.map(i=>{
+ let v=g.a[i],content=!valid(i)?'×':v?num(v):'·';
+ const a=.1+.45*Math.abs(v)/size,clr=v<0?'168,38,77':'0,125,133';
+ let msg=names[i]+(C.months[i]==='partial'?' *':'')+'\n'+g.name+'  '+(valid(i)?money(v):tr('missing'));
+ if(project&&valid(i))msg+='\n'+tr('paid')+'  '+money(value(g.items.filter(r=>r.k==='income'),[i]))+'\n'+tr('direct')+'  '+money(-value(g.items.filter(r=>r.k==='work'),[i]));
+ return '<span tabindex="0"'+tip(msg)+' style="background:rgba('+clr+','+(v?a:0)+')">'+content+'</span>';
+ }),'<strong>'+num(g.v)+'</strong>']),'calendar')+'</div>';
+}
+function bridge(){
+ let steps=[],last=0;
+ function add(k,v,sub=false){if(v||sub)steps.push({k:mapLabel(k),from:sub?0:last,to:sub?v:last+v,v,sub});
+ if(!sub)last+=v}
+ for(const k of ['income','work','tax','expense'])add(k,total(A[k])*(k==='income'?1:-1));
+ if(flows.some(k=>total(A[k]))&&last)add('margin',last,true);
+ for(const k of flows)add(k,total(A[k]));
+ add('net',last,true);
+ const lo=Math.min(...steps.map(d=>d.to),0),hi=Math.max(...steps.map(d=>d.to),0),x=v=>100*(v-lo)/(hi-lo||1);
+ return '<div class="cascade">'+steps.map(s=>'<div class="barrow '+(s.sub?'sub':'')+'"><span>'+T(s.k)+'</span><div class="track">'+
+ '<i style="left:'+Math.min(x(s.from),x(s.to))+'%;width:'+Math.abs(x(s.from)-x(s.to))+'%;background:'+(s.sub?ink:s.v<0?rose:sea)+'"></i>'+
+ '<u style="left:'+x(0)+'%"></u><u class="guide" style="left:'+x(s.to)+'%"></u></div><bdi>'+money(s.v,true)+'</bdi></div>').join('')+'</div>';
+}
+function chapter(k,ttl,body,content){
+ const part=ed.chapters?.[k];
+ return '<section id="'+k+'"><div class="chapter">'+T(k)+'</div><h2>'+(part?prose(part.title):ttl)+'</h2>'+
+ (part?'<p class="intro">'+prose(part.body)+'</p>':'')+body+content+'</section>';
+}
+const asSeries=(k,c)=>({n:tr(mapLabel(k)),a:A[k],c});
+const pair=()=>[asSeries('income',sea),asSeries('totalCost',rose)];
+function coverArt(){
+ if(M.length===1&&lead!=='accounts')return '<h3>'+T('onePeriod')+'</h3>'+bridge();
+ let series=[],mode='pair';
+ if(lead==='accounts'){
+  const acct=ed.account;
+  return '<h3>'+T('accountsChart')+'</h3>'+helper(T('accountInfo'))+
+   columns([{n:acct.label,a:acct.series,c:rose},{n:tr('combinedTotal'),a:A.net,c:sea}],'pair',true);
+ }
+ if(lead==='projects')return '<h3>'+T('chartProjects')+'</h3>'+helper(T('remaining')+' · '+cur)+bars(pr.slice(0,7),true)+(pr.length>7?'<a class="link" href="#projects">'+T('projects')+' ('+pr.length+') ↓</a>':'');
+ if(lead==='spending'){
+   const picks=ed.focus?.length?ed.focus.map(n=>costs.find(g=>g.name===n)).filter(Boolean):costs.slice(0,1);
+   const other=costs.filter(g=>!picks.includes(g));
+   if(other.length)series.push({n:tr('others'),a:months.map(i=>sum(other.map(g=>g.a[i]))),c:fog});
+   series.push(...picks.map((g,i)=>({n:g.name,a:g.a,c:i?sea:rose,estimated:strict?null:arr(g.items.filter(r=>r.est),-1)})));
+   mode='stack';
+   if(series.some(d=>d.a.some(v=>v<0))||series.length<2){series=[asSeries('expense',sea)];mode='med'}
+ }else if(lead==='earnings')series=pair();
+ else {series=[asSeries(lead==='balance'?'net':'margin',sea)];mode='diff'}
+ return '<h3>'+T(lead==='spending'&&D.scope==='household'?'familycost':{spending:'chartSpend',earnings:'chartEarn',margin:'chartMargin',balance:'chartBalance'}[lead])+'</h3>'+columns(series,mode,true);
+}
+// Paths describe a stock-like cumulative change, never the isolated monthly amounts.
+function trajectory(){
+ if(M.length<4||F.length!==M.length||!R.length||M.every(i=>A.net[i]===A.margin[i]))return '';
+ const running=a=>{let v=0;return a.map(n=>v+=n)};
+ const ds=[{a:running(A.margin),n:tr('marginShort'),c:sea},{a:running(A.net),n:tr('netShort'),c:rose}];
+ const w=print?665:$('paper').clientWidth,small=w<630||ds.some(d=>d.n.length>28||money(d.a[M.at(-1)]).length>28),h=print?151:small?219:260,b=h-27,t=18;
+ const values=ds.flatMap(d=>d.a),hi=Math.max(0,...values),lo=Math.min(0,...values),step=tidy((hi-lo)/4);
+ const min=Math.floor(lo/step)*step,max=Math.ceil(hi/step)*step;
+ const fmtAxis=new Intl.NumberFormat(L,{notation:Math.max(-min,max)/scale>=10000?'compact':'standard',maximumSignificantDigits:4});
+ const ticks=Array.from({length:Math.round((max-min)/step)+1},(_,i)=>min+i*step);
+ const left=Math.max(...ticks.map(v=>fmtAxis.format(v/scale).length))*6.5+11;
+ const x2=w-(small?7:Math.min(w*.45,Math.max(145,...ds.map(d=>Math.max(d.n.length,money(d.a[M.at(-1)]).length)*8.5+24))));
+ const dx=(x2-left)/M.length,X=i=>left+dx*(i+1),Y=v=>t+(max-v)*(b-t)/(max-min||1);
+ let s='',targets='';
+ for(let v of ticks)s+=path('M'+left+' '+Y(v)+'H'+x2,v===0?ink:'#d9cbbf')+txt(left-7,Y(v)+4,fmtAxis.format(v/scale),'end','#655c53',400,11);
+ const last=M.at(-1),order=ds.slice().sort((a,b)=>b.a[last]-a.a[last]);
+ let labelY=Math.max(14,Math.min(b-47,Y(order[0].a[last])-3));
+ for(const [j,d] of order.entries()){
+  const end=Y(d.a[last]);
+  let curve='M'+left+' '+Y(0);
+  M.forEach((i,k)=>curve+='L'+X(k)+' '+Y(d.a[i]));
+  s+=path(curve,d.c,2.5,d===ds[1]?'stroke-dasharray="6 3"':'');
+  M.forEach((i,k)=>s+='<circle cx="'+X(k)+'" cy="'+Y(d.a[i])+'" r="'+(i===last?4:2.6)+'" fill="'+d.c+'"/>');
+  if(!small){
+   let y=j?Math.min(b-4,Math.max(labelY+38,end-3)):labelY;
+   s+=path('M'+(x2+5)+' '+end+' L'+(x2+15)+' '+(y+2),d.c)+txt(x2+19,y,d.n,'start',d.c,650,12)+txt(x2+19,y+16,money(d.a[last],true),'start',d.c,600,13);
   }
-  z+='<path d="'+path+'" stroke="'+cols[j]+'" fill="none" stroke-width="2.3" stroke-dasharray="'+['none','7 3','2 3','11 3 2 3'][j]+'"/>'+dots
+ }
+ M.forEach((i,k)=>{
+  s+=txt(X(k),b+18,(dx<40?letters:shorts)[i],i===last&&small?'end':'middle','#645b52',400,11);
+  const msg=names[i]+'\n'+ds.map(d=>d.n+'  '+money(d.a[i],true)).join('\n');
+  targets+='<g role="img" tabindex="0"'+tip(msg)+'>'+rect(X(k)-dx/2,t,Math.min(dx,w-X(k)+dx/2),b-t,'transparent','class="target"')+'</g>';
  });
- return '<div class="small">'+unitText+C.currency+' · '+raw.year+' · по датам проведения</div><div class="chart">'+z+'</svg><div class="zones">'+zones+'</div></div>'
+ return '<div class="plot trajectory"><h3>'+T('trajectory')+'</h3>'+helper(T('rolling',{currency:cur}))+
+ (small?legend(ds.map(d=>({...d,n:d.n+' '+money(d.a[last],true)}))):'')+
+ '<svg direction="ltr" role="group" aria-label="'+T('trajectory')+'" viewBox="0 0 '+w+' '+h+'">'+s+targets+'</svg>'+exact(ds)+'</div>';
 }
-function rank(gs){
- let peak=biggest(gs.map(q=>q.v));
- return gs.filter(q=>q.v).map(q=>'<div class="rank">'+line(e(q.n),amount(q.v))+'<span class="rail"><i style="width:'+100*Math.abs(q.v)/peak+'%;background:'+(q.v<0?wine:sea)+'"></i></span></div>').join('')||'<p class="small pad">Нет ненулевых сумм за выбранный период.</p>'
+function synopsis(){
+ const net=total(A.net),margin=total(A.margin),inc=total(A.income),other=net-margin;
+ const un=-value(kind('unknown').filter(r=>r.v<0));
+ const gaps=F.filter(i=>A.margin[i]<0);
+ const incoming=value(kind('unknown').filter(r=>r.v>0));
+ let headline;
+ if(F.length<M.length)headline=T('gapTitle',{n:F.length,total:M.length});
+ else if(incoming>0&&incoming>=Math.max(Math.abs(margin),un))headline=T('missingIn',{n:money(incoming)});
+ else if(un>0&&un>=Math.abs(margin))headline=T('openTitle',{n:money(un)});
+ else if(lead==='accounts')headline=T('sumTitle',{n:money(net,true)});
+ else if(!incomes.length)headline=T('noIncome');
+ else if(lead==='projects'&&pr[0]?.v>0&&pr[0].v!==pr[1]?.v)headline=T('best',{name:pr[0].name});
+ else if(gaps.length&&F.length>=3)headline=T('squeeze',{n:gaps.length,total:F.length});
+ else if(costs[0]?.v>0&&costs[0].v!==costs[1]?.v)headline=T('topSpend',{name:costs[0].name});
+ else headline=T('sumTitle',{n:money(net,true)});
+ const deck=(!inc&&!costs.length)?T('flowNote'):other||margin<0?
+ T('difference',{net:money(margin,true),other:money(other,true)}):T('known',{inc:money(inc),net:money(margin)});
+ let side=lead==='spending'&&ed.focus?.length?ed.focus.map(n=>costs.find(g=>g.name===n)).filter(Boolean):[];
+ if(lead==='accounts'&&M.length>1)side=[{name:ed.account.label,v:total(ed.account.series)},{name:tr('combinedTotal'),v:total(A.net)}];
+ let prominent=side.length?side.map(g=>row(e(g.name),money(g.v,lead==='accounts'),'large')).join(''):
+ row(T(M.length===1?'margin':lead==='balance'?'net':'margin'),money(lead==='balance'&&M.length>1?net:margin,true),'large');
+ let amountEst=sum(R.filter(r=>r.est).map(r=>Math.abs(r.v)));
+ const fact=notes.length?'<p class="asideNote">'+prose(notes[0])+'</p>':'';
+ let sideDetail=row(T('income'),money(inc))+row(T(mapLabel('expense')),money(total(A.expense)))+
+   (kind('work').length?row(T('work'),money(total(A.work))):'')+
+   (kind('tax').length?row(T('tax'),money(total(A.tax))):'')+
+   (side.length?row(T('margin'),money(margin,true)):'')+
+   (other?row(T('sumOther'),money(other,true)):'')+
+   (lead==='balance'&&M.length>1?'':row(T('net'),money(net,true),'last'))+
+   (un?helper(T('withheld')+' · '+money(un)):'')+(incoming?helper(T('unknownIn')+' · '+money(incoming)):'');
+ return '<h1>'+(ed.headline?prose(ed.headline):headline)+'</h1><p class="deck">'+(ed.deck?prose(ed.deck):deck)+'</p>'+
+ '<div class="lead"><div>'+coverArt()+'</div><aside><div class="eyebrow">'+T('periodEnd')+' · '+cur+'</div>'+prominent+sideDetail+fact+'</aside></div>'+
+ (amountEst?'<div class="uncertain">'+T('estimate')+' <bdi>'+money(amountEst)+'</bdi>. '+(strict?T('knownOnly'):'<button data-toggle="strict">'+T('strict')+' ↗</button>')+'</div>':'');
 }
-function tile(d,i){
- const a=d.a,x=i=>14+26.4*i,top=Math.max(0,...a),bottom=Math.min(0,...a),y=v=>9+60*(top-v)/(top-bottom||1),s=all.filter(i=>C.months[i]==='ok'),avg=s.length?sum(s.map(i=>a[i]))/s.length:0;
- const peak=Math.max(...a.filter((_,i)=>valid(i))),peakMonth=a.findIndex((v,i)=>v===peak&&valid(i));
- let z='<svg viewBox="0 0 319 91" aria-hidden="true">';
- all.forEach(i=>{
- let v=a[i],c=v<0?wine:v===peak?sea:'#81b4ad';
- if(valid(i))z+=rect(x(i)-8.8,Math.min(y(v),y(0)),17.6,v?Math.max(.7,Math.abs(y(v)-y(0))):0,c,M.includes(i)?1:.32);
- else z+=t(x(i),44,'×','middle',gray);
- z+=t(x(i),85,m[i]+pctLabel(i),'middle',v===peak&&v?ink:gray,10,v===peak&&v?700:400)
+function driver(){
+ if(F.length<3||costs.length<2)return '';
+ const high=Math.max(...F.map(i=>A.expense[i])),peaks=F.filter(i=>A.expense[i]===high);
+ if(peaks.length!==1||high<=0)return '';
+ const p=peaks[0],others=F.filter(i=>i!==p),avg=a=>sum(others.map(i=>a[i]))/others.length;
+ let groups=costs.map(g=>({name:g.name,v:g.a[p]-avg(g.a)})).filter(d=>Math.abs(d.v)>=.5).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v));
+ if(!groups.length)return '';
+ let top=groups.slice(0,4);
+ if(groups.length>4)top.push({name:tr('others'),v:sum(groups.slice(4).map(g=>g.v))});
+ return '<div class="driver"><div><h3>'+T('driver')+'</h3>'+helper(T('vs',{month:names[p],n:others.length}))+
+ '<bdi class="stat">'+money(high-avg(A.expense),true)+'</bdi></div><div>'+bars(top,true)+'</div></div>';
+}
+function mini(g,j,lo,hi){
+ const x=i=>7+(M.indexOf(i)+.5)*286/M.length,y=v=>8+58*(hi-v)/(hi-lo||1);
+ let w=Math.min(30,193/M.length),peak=Math.max(...F.map(i=>g.a[i]));
+ let chart=path('M6 '+y(0)+'H294',ink);
+ for(let i of M){
+ let n=g.a[i],h=Math.abs(y(n)-y(0));
+ if(valid(i))chart+=rect(x(i)-w/2,Math.min(y(n),y(0)),w,h,n<0?rose:n===peak&&peak>0&&F.includes(i)?sea:'#7fa7ab');
+ else chart+=txt(x(i),35,'×');
+ chart+=txt(x(i),83,C.months[i]==='partial'?'*':letters[i],'middle','#605951',400,11);
+ }
+ const hint=g.name+'\n'+M.map(i=>shorts[i]+(C.months[i]==='partial'?'*':'')+'   '+(valid(i)?money(g.a[i]):'×')).join('\n');
+ return '<button class="mini" aria-pressed="'+selected.includes(j)+'" data-idx="'+j+'"'+tip(hint)+'><span class="row"><strong>'+e(g.name)+'</strong><bdi>'+money(g.v)+'</bdi></span><svg direction="ltr" viewBox="0 0 300 88">'+chart+'</svg></button>';
+}
+function tiles(){
+ const top=costs.slice(0,expanded||print?costs.length:6),vals=costs.flatMap(g=>g.a);
+ const one=selected.map(i=>costs[i]);
+ return '<div class="controls"><h3>'+T('change')+'</h3><div class="switcher">'+['shared','own'].map((k,i)=>'<button data-scale="'+i+'" aria-pressed="'+(!!i===independent)+'">'+T(k)+'</button>').join('')+'</div></div>'+
+ helper((print?T(independent?'own':'shared'):T(independent?'ownNote':'sharedNote'))+(!print&&independent?' '+T('select')+'.':'')+(F.length<M.length?' '+T('legend'):''))+
+ '<div class="tiles">'+top.map((g,j)=>{const a=independent?g.a:vals;return mini(g,j,Math.min(0,...a),Math.max(0,...a))}).join('')+'</div>'+
+ (costs.length>6&&!expanded?'<button class="link" data-expand="1">'+T('expand')+' ('+(costs.length-6)+') ↓</button>':'')+
+ (one.length?'<div id="comparison"><div class="controls"><h3>'+T('compare')+'</h3><button class="link" data-clear="1">'+T('clear')+'</button></div>'+columns(one.map((g,i)=>({a:g.a,n:g.name,c:i?rose:sea})))+'</div>':'');
+}
+function scenario(){
+ if(costs.length<2||!costs.some(g=>g.v>0))return '';
+ return '<div class="experiment"><div><h3>'+T('whatIf')+'</h3>'+helper(T('whatIfNote'))+'</div><div><select id="omit" aria-label="'+T('excl')+'">'+
+ opt(-1,tr('pick'))+costs.map((g,j)=>g.v>0?opt(j,g.name):'').join('')+'</select><div id="outcome" aria-live="polite"></div></div></div>';
+}
+function spending(){
+ let intro=row(T('before'),money(-value(kind('expense').filter(r=>r.v<0))))+row(T('returns'),money(value(kind('expense').filter(r=>r.v>0))))+row(T('total'),money(total(A.expense)),'last');
+ return chapter('spending',T(D.scope==='household'?'familycost':M.length===1?'expense':'costs'),'<div class="duo"><div>'+bars(costs)+'</div><div>'+intro+
+ (F.length>1?row(T('typical')+' · '+T('month'),money(median(F.map(i=>A.expense[i])))):'')+'</div></div>',
+ (lead!=='spending'&&M.length>1?columns([asSeries('expense',sea)],'med'):'')+
+ (costs.some(g=>g.a.some(n=>n<0))?helper(T('negative')):'')+driver()+
+ (M.length>1&&costs.length>1?'<div id="tiles">'+tiles()+'</div>':'')+scenario());
+}
+function earning(){
+ const single=incomes.length===1;
+ let sn=F.length>1?helper(T('singleNote',{v:money(median(F.map(i=>A.income[i]))),n:F.length})):'';
+ let detail=(incomes.length>1&&total(A.income)>0&&incomes.every(g=>g.v>=0)?row(T('share'),pct(incomes[0].v/total(A.income))):'')+
+ row(T('afterTax'),money(total(A.income)-total(A.work)-total(A.tax)))+
+ (F.length>1?row(T('shortfall'),F.filter(i=>A.margin[i]<0).length+' / '+F.length):'');
+ const work=groups([...kind('work'),...kind('tax')],'name',-1);
+ return chapter('earnings',T(M.length===1?'sources':single?'single':'sources'),
+ '<div class="duo"><div>'+(single?row(e(incomes[0].name),money(incomes[0].v),'large'):bars(incomes))+(kind('income').some(r=>r.v<0)?helper(T('nominal')):'')+sn+'</div><div>'+detail+'</div></div>',
+ (M.length>1?(lead!=='earnings'?columns(pair()):single?columns([asSeries('margin',sea)],'diff'):columns([asSeries('income',sea)],'med')):'')+
+ (!single&&M.length>1?matrix(incomes):'')+(work.length?'<h3 class="subhead">'+T('work')+' · '+T('tax')+'</h3>'+bars(work):''));
+}
+function projectCalendar(){
+ const modes=['remaining','paid','direct'];
+ const current=pr.map(g=>{
+   let items=projectMode==='remaining'?g.items:g.items.filter(r=>r.k===(projectMode==='paid'?'income':'work'));
+   let sign=projectMode==='direct'?-1:1;
+   return {...g,a:arr(items,sign),v:sign*value(items)};
  });
- z+=rect(2,y(0),315,.9,gray)+(s.length>1?'<path d="M2 '+y(avg)+'H317" stroke="#413c35" stroke-dasharray="3 3"/>':'')+'</svg>';
- let topText=peak>0?(s.length>1&&a.every(v=>v===peak)?'Без изменений · '+money(peak)+' в месяц':'Пик · '+m[peakMonth].toLowerCase()+' · '+money(peak)):bottom<0?'Преобладают возвраты':'Итог за месяцы равен нулю';
- return '<button class="tile" data-select="'+i+'" aria-pressed="'+compare.includes(i)+'"><div class="row"><b>'+e(d.n)+'</b><strong>'+amount(d.v)+'</strong></div><small>'+topText+'</small>'+z+'</button>'
+ return '<div class="controls"><h3>'+T('timeline')+'</h3><div class="switcher">'+
+ modes.map(k=>'<button data-mode="'+k+'" aria-pressed="'+(projectMode===k)+'">'+T(k)+'</button>').join('')+
+ '</div></div>'+helper(T(projectMode)+' · '+cur+(F.length===M.length?'':' · '+T('legend')))+matrix(current,true);
 }
-function matrix(title,gs,project=false){
- if(!gs.length)return '';
- let max=biggest(gs.flatMap(d=>d.a)),mag=max/scale>=10000?1000:1;
- let cash=n=>{let v=amount(n/mag,mag>1?1:C.digits);return n&&Number(v.replace('−','-').replace(',','.'))===0?(n<0?'−':'')+'&lt;0,1':v};
- const cell=(n,i)=>'<td class="mo '+(month&&M.includes(i)?'sel':'')+'"'+(valid(i)?tip(names[i]+' · '+money(n)):'')+' style="background:'+(n?'rgba('+(n<0?'149,46,76':'0,107,112')+','+(.08+.45*Math.sqrt(Math.abs(n)/max))+')':'transparent')+'">'+(valid(i)?n?cash(n):'·':'×')+'</td>';
- return '<div class="matrix"><h3>'+title+'</h3><p class="small">'+(project?'В ячейках оплата за вычетом прямых затрат. Показаны только привязанные платежи. Общие расходы и налоги не распределены. «н/д» означает, что прямые затраты не найдены. ':'')+'Месяцы в '+(mag===1000?'тысячах ':'')+C.currency+', итог за период в '+C.currency+'. Точка означает нулевой итог.</p><div class="scroll"><table><thead><tr><th>'+(project?'Проект':'Источник')+'</th>'+m.map((v,i)=>'<th class="mo">'+v+pctLabel(i)+'</th>').join('')+(project?'<th>Приход</th><th>Затраты</th>':'')+'<th>Итог</th></tr></thead><tbody>'+gs.map(d=>'<tr><td>'+e(d.n)+'</td>'+d.a.map(cell).join('')+(project?'<td>'+amount(val(d.set.filter(r=>r.type==='income')))+'</td><td>'+(d.set.some(r=>r.type==='work'&&M.includes(r.i))?amount(-val(d.set.filter(r=>r.type==='work'))):'н/д')+'</td>':'')+'<td><b>'+amount(d.v)+'</b></td></tr>').join('')+'</tbody></table></div></div>'
+function projects(){
+ return chapter('projects',T('proceeds'),helper(T('projectNote')),projectRows()+
+ (M.length>1?'<div id="projectcal">'+projectCalendar()+'</div>':''));
+}
+function balance(){
+ const other=flows.filter(k=>kind(k).length);
+ let gross=other.length?'<h3 class="subhead">'+T('ledger')+'</h3>'+table([cur,T('in'),T('out'),T('diff')],other.map(k=>{
+ let r=kind(k);
+ return [T(k),num(value(r.filter(x=>x.v>0))),num(-value(r.filter(x=>x.v<0))),num(value(r),true)];
+ }))+helper(T('cutoff')):'';
+ let pos='';
+ if(!period&&C.positions){
+ const [[c0,d0],[c1,d1]]=C.positions;
+ pos='<h3 class="subhead">'+T('position')+'</h3>'+table([cur,T('start'),T('end'),T('diff')],[[T('cash'),num(c0),num(c1),num(c1-c0,true)],[T('debt'),num(d0),num(d1),num(d1-d0,true)]])+helper(T('scopeText'));
+ }
+ let main=((M.length===1&&lead!=='accounts')||!R.length?'':bridge());
+ return chapter('balance',T(M.length===1||!R.length?'balance':'bridge'),main,
+ gross+pos+(notes.length>1?'<div class="notes"><h3>'+T('note')+'</h3>'+notes.slice(1).map(s=>'<p>'+prose(s)+'</p>').join('')+'</div>':''));
 }
 function coverage(){
- const h={'ok':'✓',partial:'*',gap:'×','-':'·'};
- return '<div class="matrix"><h3>Какие месяцы подтверждены</h3><p class="small">✓ покрыт активный период счёта &nbsp; * частично &nbsp; × нет выписки &nbsp; · счёт не действовал. Сверка проверяет остатки за доступный интервал.</p><div class="scroll"><table><thead><tr><th>Счёт</th>'+m.map(v=>'<th class="mo">'+v+'</th>').join('')+'<th>Строк</th><th>Сверка</th></tr></thead><tbody>'+C.accounts.map((a,j)=>'<tr><td>№ '+(j+1)+'</td>'+a.months.map(v=>'<td class="mo" style="background:'+(v==='ok'?'#d7e3da':v==='-'?'transparent':'#efc7b5')+'">'+h[v]+'</td>').join('')+'<td>'+a.count+'</td><td>'+(a.checked?'Сходится':'Нет контроля')+'</td></tr>').join('')+'</tbody></table></div></div>'
+ const marks={ok:'✓',gap:'×',partial:'*','-':'·'};
+ return '<footer id="coverage"><h3>'+T('coverage')+' · '+cur+'</h3>'+
+ table([T('accounts'),...M.map(lab),...(period?[]:[T('count')+' · '+D.year])],C.accounts.map((g,i)=>['#'+(i+1),...M.map(m=>marks[g.months[m]]),...(period?[]:[g.count])]),'audit')+
+ helper(T('coverageKey'))+helper(T(C.verified?'checked':'unchecked')+' · '+T('seen')+' · '+D.year)+
+ '<p>'+T('sourceNote')+' '+(D.panels.length>1?T('separate')+' ':'')+T('sensitive')+'</p></footer>';
 }
-function waterfall(){
- const steps=[];let run=0;
- function add(k){
- const rs=data(k).filter(r=>M.includes(r.i));if(!rs.length)return;
- const v=val(rs);steps.push([lbl[k],run,run+v,v,false]);run+=v
- }
- ['income','work','tax','expense'].forEach(add);
- steps.push(['После известных затрат',0,run,run,true]);
- ['financing','capital','outside','settlement','internal','unknown'].forEach(add);
- if(run!==val(rows))throw Error('Нарушена сверка');
- steps.push(['Итог по выпискам',0,run,run,true]);
- const a=steps.flatMap(d=>[d[1],d[2]]),lo=Math.min(...a),hi=Math.max(...a),X=x=>100*(x-lo)/(hi-lo||1);
- return '<div class="flow">'+steps.map(([n,s,b,v,total])=>'<div class="flowline '+(total?'subtotal':'')+'"><span>'+n+'</span><span class="line"><i style="left:'+X(0)+'%;border-left:1px solid #aa9786;height:180%;top:-40%"></i><i style="left:'+X(Math.min(s,b))+'%;width:'+Math.abs(X(s)-X(b))+'%;background:'+(total?ink:v>=0?sea:wine)+'"></i><i class="join" style="left:'+X(b)+'%"></i></span><strong class="'+(v<0?'neg':'pos')+'">'+sn(v)+'</strong></div>').join('')+'</div>'
-}
-
-function distribution(out){
- if(!out.length)return '';
- let personal=series(data('expense')).map(v=>-v),catsBySize=out.slice().sort((a,b)=>sum(b.a)-sum(a.a)),main=catsBySize.slice(0,3),rest=catsBySize.slice(3);
- if(rest.length)main.push({n:'Остальные',a:all.map(i=>sum(rest.map(q=>q.a[i])))});
- let positive=out.every(d=>d.a.every(v=>v>=0));
- const title=positive?'Структура личных трат':'Личные траты с учётом возвратов';
- let graphic=positive?chart([{a:personal,color:sea,n:'Личные расходы'}],false,main):chart([{a:personal,color:blue,n:'Личные расходы'}]);
- return '<div class="duo spending"><article><h3>'+title+'</h3>'+(positive?legend(main.map((d,i)=>[d.n,stackColors[i]])):'')+graphic+'</article><aside><h3>Личные категории</h3><div class="small">'+periodLabel+' · '+C.currency+'</div>'+rank(out.filter(d=>d.v).slice(0,6))+(out.filter(d=>d.v).length>6?'<p class="small">Показаны первые шесть по сумме.</p>':'')+'</aside></div>';
-}
-const stackColors=[sea,'#54759b','#c46232','#c3ab97'];
-function trajectory(){
- if(C.months.some(v=>v!=='ok')||month||C.accounts.some(a=>a.months.includes('-')))return '';
- let current=0;const rolling=series(rows).map(v=>current+=v),low=Math.min(...rolling),high=Math.max(...rolling);
- if(high===0&&low===0)return '';
- return '<div class="duo trail"><article><h3>Итог с начала года</h3>'+chart([{n:'Накопленное изменение',a:rolling,color:sea}],true)+'</article><aside><h3>На конец месяца</h3>'+line('Минимум · '+m[rolling.indexOf(low)],money(low))+line('Максимум · '+m[rolling.indexOf(high)],money(high))+line('Декабрь',money(current))+'<p class="small pad">Линия показывает накопленное изменение по выпискам относительно начала года. Чтобы узнать доступные деньги, нужны начальные остатки и отдельный учёт долгов.</p></aside></div>'
-}
-function spanText(){
- const ok=all.filter(valid);
- if(!ok.length)return 'Нет покрытия';
- if(ok.length===12&&C.months.every(v=>v==='ok'))return 'Весь год';
- if(ok.length===1)return names[ok[0]]+(C.months[ok[0]]==='partial'?' · часть':'');
- if(ok[ok.length-1]-ok[0]+1!==ok.length)return 'С пропусками';
- return m[ok[0]]+' – '+m[ok[ok.length-1]]+(ok.some(i=>C.months[i]==='partial')?' *':'');
-}
-
-function positionPanel(){
- if(month||!C.positions)return '';
- const [[a,b],[x,y]]=C.positions;
- const entry=(n,start,end,diff)=>'<div><div class="small">'+n+'</div><strong>'+amount(start)+' → '+amount(end)+'</strong><span class="'+(diff<0?'neg':'pos')+'">'+sn(diff)+'</span></div>';
- return '<div class="positions"><h3>Остатки за период, '+C.currency+'</h3><div class="pgrid">'+entry('Средства на счетах',a,x,x-a)+entry('Задолженность по счетам',b,y,b-y)+entry('Средства за вычетом долга',a-b,x-y,C.net)+'</div><p class="small">Слева и справа показаны остатки на начало и конец периода. Под ними указан вклад в итог. Уменьшение долга улучшает итог, рост долга его снижает.</p></div>'
-}
-
-let cats;
 function render(){
- C=raw.panels[Number($('currency').value)];range();scale=10**C.digits;
- const estimates=C.cells.some(a=>a[4]);
- $('est').style.display=estimates?'flex':'none';
- strict=estimates&&$('strict').checked;
- rows=C.cells.map(([i,k,n,p,flag,plus,v])=>({i,type:strict&&flag?'unknown':k,label:n,project:p,flag,plus,v}));
- if(val(rows,all)!==C.net)throw Error('Расхождение итогов');
- let gap=M.filter(i=>!valid(i)),partial=M.filter(i=>C.months[i]==='partial');
- const blank=M.length===gap.length,net=val(rows),oper=rows.filter(r=>['income','work','tax','expense'].includes(r.type)),after=val(oper),inc=val(data('income')),life=-val(data('expense')),biz=-val(data('work'))-val(data('tax')),unk=data('unknown');
- const plus=rs=>val(rs.filter(r=>r.v>0)),minus=rs=>-val(rs.filter(r=>r.v<0)),estAll=rows.filter(r=>r.flag);
- const label=periodLabel+' · '+C.currency,ed=C.editorial,custom=!strict&&!month;
- const headline=custom&&ed.headline?ed.headline:blank?'За выбранный период нет выписок':(net===0?'Приход и списания совпали':(net>0?'Поступления превысили списания на ':'Списания превысили поступления на ')+money(Math.abs(net)));
- let desc=custom&&ed.deck?ed.deck:blank?'Выберите другой месяц или годовой обзор.':'После учтённых личных и рабочих расходов и налогов разница составила '+money(after)+'. Прочие операции '+(net===after?'не изменили итог':(net>after?'увеличили':'уменьшили')+' итог на '+money(Math.abs(net-after)))+'.';
- let warnings=[...raw.omissions];
- if(C.months.includes('gap')||C.months.includes('partial'))warnings.push('На графиках × означает отсутствие данных, звёздочка означает неполное покрытие. Итоги только за видимые дни.');
- if(!C.verified)warnings.push('По части счетов нет независимой сверки остатков.');
- if(raw.panels.length>1)warnings.push('Валюты считаются раздельно. Печать сохраняет выбранную валюту.');
- if(strict)warnings.push('Оценки перенесены в нераспределённые операции. Сумма движений сохранена.');
- if(!blank&&estimates&&!strict)warnings.push('Назначение операций на '+money(plus(estAll)+minus(estAll))+' определено по оценке.');
- if(!blank&&minus(unk)+plus(unk))warnings.push('Требуют проверки '+[plus(unk)?'поступления на '+money(plus(unk)):'',minus(unk)?'списания на '+money(minus(unk)):''].filter(Boolean).join(' и ')+'.');
- let notes=custom&&ed.notes.length?'<div class="strip">'+ed.notes.map((v,i)=>'<p><em>0'+(i+1)+'</em>'+e(v)+'</p>').join('')+'</div>':'';
- let info='<div class="kicker">'+e(label)+' &nbsp; / &nbsp; '+({personal:'Личный бюджет',household:'Семейный бюджет',combined:'Личное и своё дело'}[raw.scope])+'</div><h1>'+e(headline)+'</h1><p class="dek">'+e(desc)+'</p>'+(warnings.length?'<div class="flag">'+warnings.map(e).join(' ')+'</div>':'');
- if(blank){$('paper').innerHTML='<section id="overview" class="chapter">'+info+'</section><div id="spending"></div><div id="bridge">'+coverage()+'</div>';return}
- let stats=[['Доход',inc,'Без займов и переводов'],['Работа и налоги',biz,'После возвратов'],['Личные расходы',life,'За вычетом возвратов'],['Итог по выпискам',net,'Все движения со знаком']];
- info+='<div class="kpis">'+stats.map(([n,v,h],i)=>'<div class="kpi"><b>'+n+'</b><strong class="'+(i===3?(net<0?'neg':'pos'):'')+'">'+(i===3?sn(v):amount(v))+'</strong><span class="small">'+h+' · '+C.currency+'</span></div>').join('')+'</div>';
- const salaries=group(data('income'),'label'),out=group(data('expense'),'label',-1),work=group(data('work'),'label',-1);
- cats=[...out,...work.map(d=>({...d,n:'Работа · '+d.n})),...group(data('tax'),'label',-1).map(d=>({...d,n:'Налоги · '+d.n}))];
- const seriesQ=[{n:'Итог',a:series(rows),color:sea},{n:'Доход',a:series(data('income')),color:sea},{n:'Личные расходы',a:series(data('expense')).map(z=>-z),color:blue}];
- let q=seriesQ[mode],available=q.a.filter((_,i)=>C.months[i]==='ok'),low=Math.min(...available),high=Math.max(...available);
- const find=n=>names[q.a.findIndex((v,i)=>v===n&&C.months[i]==='ok')];
- const caption=available.length>=2&&high!==low?'Минимум · '+find(low)+' · '+money(low)+'　Максимум · '+find(high)+' · '+money(high)+'.':'Для сравнения важны полные месяцы с одинаковым набором счетов.';
- const src=salaries.filter(x=>x.v>0);
- const categoryPanel=src.length?'<h3>Откуда доход</h3><div class="small">'+label+'</div>'+rank(src.slice(0,6))+'<p class="small pad">Крупнейший источник дал '+pc(src[0].v,inc)+' дохода за период.</p>':'<h3>Другие поступления</h3><p class="small">Доход не найден. Поступления от займов, переводов или продажи активов видны в сверке.</p>';
- let intro='<section id="overview" class="chapter">'+info+'<div class="duo"><article><div class="head"><h3>'+q.n+' по месяцам</h3><div class="switch">'+seriesQ.map((d,i)=>'<button data-mode="'+i+'" aria-pressed="'+(i===mode)+'">'+['Итог','Доход','Траты'][i]+'</button>').join('')+'</div></div>'+chart([q])+'<p class="small">'+caption+'</p></article><aside>'+categoryPanel+'</aside></div>'+notes+matrix('Календарь поступлений',salaries)+positionPanel()+'</section>';
- let projects=rows.some(r=>r.project)?group(rows.filter(r=>r.project&&(r.type==='income'||r.type==='work')),'project'):[];
- let main=out.find(d=>d.v>0),h=main?'Крупнейшая статья расходов · '+main.n:life<0?'Возвраты превысили личные траты':'Что видно по расходам';
- const expIntro=main?'На эту категорию пришлось '+money(main.v)+' за выбранный период. ':'';
- let section='<section id="spending" class="chapter"><div class="kicker">02 &nbsp; / &nbsp; Расходы · '+label+'</div><div class="head"><h2>'+e(h)+'</h2></div><p>'+expIntro+'Суммы приведены с учётом возвратов.</p>';
- section+=distribution(out);
- if(cats.length){
- section+='<h3>Расходы по категориям</h3><p class="small pad">У каждой категории своя шкала. Пунктир отмечает среднее месяцев с полным покрытием. Ниже нуля видны чистые возвраты. Суммы в '+C.currency+'.</p><p class="small pad screen">Выберите до четырёх категорий, чтобы сопоставить их на одной шкале. Нажмите повторно для снятия выбора.</p>';
- section+='<div class="tiles">'+cats.slice(0,expanded||print?cats.length:9).map(tile).join('')+'</div>'+(cats.length>9?'<button class="textbtn" data-expand="1">'+(expanded?'Свернуть':'Все категории · '+cats.length)+'</button>':'')+'<div id="comparison" '+(compare.length?'':'hidden')+'></div>'
- }else section+='<p class="context">Распознанных покупок и рабочих затрат нет. Проверьте неполные счета, наличные и неопределённые операции.</p>';
- section+=matrix('Что принесли проекты',projects,true)+'</section>';
- const other=['financing','settlement','capital','internal','outside','unknown'].map(k=>[k,data(k).filter(r=>M.includes(r.i))]).filter(([k,a])=>a.length);
- let trust='<aside class="trust"><h3>Обороты в обе стороны</h3><p class="small">Поступило / выбыло · '+C.currency+'</p>'+other.map(([k,a])=>line(lbl[k],amount(plus(a))+' / '+amount(minus(a)))).join('')+(!other.length?'<p>Отдельных переводов в этом срезе нет.</p>':'')+'<p class="small">Одинаковый итог могут дать разные обороты. Обмены и переводы через границу месяца видны в каждой валюте по датам выписок.</p></aside>';
- const controls='<div class="chapter" id="bridge"><div class="kicker">03 &nbsp; / &nbsp; Проверка · '+label+'</div><div class="head"><h2>Как сложился итог</h2></div><p>От дохода вычтены известные затраты. Следующие строки объясняют влияние остальных операций. Итог показывает движение по выбранным счетам. Для оценки всего имущества нужны также данные об активах и долгах.</p><div class="duo"><article><h3>От дохода к итогу, '+C.currency+'</h3>'+waterfall()+'</article>'+trust+'</div>'+trajectory()+coverage()+'<div class="context">Классификация влияет на распределение сумм по статьям. '+(estimates?'К операциям на '+money(plus(estAll)+minus(estAll))+' применена оценочная классификация. После известных расходов без этих оценок осталось бы '+money(val(oper.filter(r=>!r.flag)))+'.':'Оценочных статей в реестре этой валюты нет.')+' Переводы на отсутствующие счета и снятия наличных раскрывают только направление движения.</div><p class="small">В расчёте используются даты проведения и точные суммы. Подписи графиков округлены. Выводы ограничены поступившими выписками. В HTML хранятся агрегаты по всем валютам и месяцам.</p></div>';
- $('paper').innerHTML=intro+section+controls;
- drawCompare();
+ selectView();chartID=0;
+ const empty=!M.some(valid);
+ const body={};
+ if(!period&&C.positions)body.balance=balance;
+ if(R.length){
+ if(costs.length)body.spending=spending;
+ if(incomes.length)body.earnings=earning;
+ if(pr.length)body.projects=projects;
+ if(lead==='accounts'||M.length!==1||flows.some(k=>kind(k).length)||notes.length>1||ed.chapters?.balance)body.balance=balance
+ }
+ const keys=['balance','accounts'].includes(lead)?['balance','spending','earnings','projects']:lead==='projects'?['projects','earnings','spending','balance']:lead==='spending'?['spending','earnings','projects','balance']:['earnings','projects','spending','balance'];
+ const active=keys.filter(k=>body[k]);
+ $('nav').innerHTML=['overview',...active,'coverage'].map(k=>'<a href="#'+k+'">'+T(k)+'</a>').join('');
+ const flags=[view,cur,strict?tr('strict'):R.some(r=>r.est)?tr('included'):null].filter(Boolean).join('   /   ');
+ const warning=[...(F.length<M.length?[tr('partialNote')]:[]),...D.omissions];
+ $('paper').innerHTML='<article id="overview"><div class="eyebrow">'+e(flags)+'</div>'+
+ (R.length?synopsis():'<h1>'+T(empty?'noData':'zero')+'</h1>')+
+ (warning.length?'<p class="limits">'+warning.map(e).join(' ')+'</p>':'') +trajectory()+'</article>'+
+ active.map(k=>body[k]()).join('')+coverage();
+ document.querySelectorAll('section').forEach((s,i)=>s.querySelector('.chapter').prepend(String(i+1).padStart(2,'0')+'   /   '));
 }
-function drawCompare(){
- const node=$('comparison');if(!node)return;
- node.hidden=!compare.length;
- if(!compare.length)return;
- const ds=compare.map(i=>cats[i]);
- node.innerHTML='<div class="head"><h3>Общая шкала</h3><button class="textbtn" data-clear="1">Снять выбор</button></div>'+legend(ds.map((d,i)=>[d.n,cols[i]]))+chart(ds,true);
+function change(){
+ $('tip').hidden=true;selected=[];projectMode='remaining';independent=false;expanded=false;render();
 }
-function change(){compare=[];expanded=false;render()}
-$('currency').innerHTML=raw.panels.map((q,i)=>'<option value="'+i+'">'+q.currency+'</option>').join('');
-$('period').innerHTML='<option value="0">Весь год</option>'+names.concat([1,2,3,4].map(v=>v+' квартал')).map((n,i)=>'<option value="'+(i+1)+'">'+n+'</option>').join('');
-$('edition').textContent=raw.year+' · '+(raw.demo?'Вымышленный пример':'Личный отчёт');
-if(raw.demo)document.querySelector('footer span').textContent='Учебный пример · полностью вымышленные операции';
-$('currency').onchange=$('strict').onchange=$('period').onchange=change;
-$('print').onclick=()=>window.print();
-window.addEventListener('beforeprint',()=>{print=true;render()});
-window.addEventListener('afterprint',()=>{print=false;render()});
-const hover=$('hover');
 function pop(el,x,y){
- hover.style.display='none';if(!el)return;
- hover.textContent=el.dataset.tip;hover.style.display='block';
- hover.style.left=Math.max(5,Math.min(innerWidth-hover.offsetWidth-6,x+12))+'px';
- hover.style.top=Math.max(5,Math.min(innerHeight-hover.offsetHeight-6,y+14))+'px'
+ const node=$('tip');
+ if(!el||print){node.hidden=true;return}
+ node.textContent=el.dataset.tip;node.hidden=false;
+ const b=el.getBoundingClientRect();
+ const left=x??b.left+b.width/2,top=y??b.bottom;
+ node.style.left=Math.max(6,Math.min(innerWidth-node.offsetWidth-6,left+12))+'px';
+ node.style.top=Math.max(4,top+node.offsetHeight+14>innerHeight?top-node.offsetHeight-10:top+12)+'px';
 }
+$('name').textContent=tr('name');
+$('issue').innerHTML=(D.demo?'<span>'+T('demo')+'</span>':'')+T(D.scope)+' <strong>'+D.year+'</strong>';
+$('currency').innerHTML=D.panels.map((p,i)=>opt(i,p.currency)).join('');
+$('currency').hidden=D.panels.length===1;
+$('period').innerHTML=opt(0,tr('year'))+[1,2,3,4].map(q=>opt(q,tr('quarter',{q}))).join('')+names.map((n,i)=>opt(i+5,n)).join('');
+for(let k of ['currency','period','strict']){$(k).setAttribute('aria-label',tr(k));$(k).onchange=change}
+$('switch').querySelector('span').textContent=tr('strict');
+$('print').textContent=tr('print');$('print').onclick=()=>window.print();
+document.addEventListener('change',ev=>{
+ if(ev.target.id==='omit'){
+ const g=costs[+ev.target.value];
+ $('outcome').innerHTML=g?row(T('actual'),money(total(A.margin),true))+row(T('scenario'),money(total(A.margin)+g.v,true),'last'):'';
+ }
+});
+document.addEventListener('click',ev=>{
+ const btn=ev.target.closest('button');
+ if(!btn)return;
+ pop(null);const d=btn.dataset;
+ if(d.toggle){$('strict').checked=true;change();return}
+ if(d.mode){
+   projectMode=d.mode;$('projectcal').innerHTML=projectCalendar();
+   $('projectcal').querySelector('[data-mode="'+d.mode+'"]').focus({preventScroll:true});return
+ }
+ if(!btn.closest('#tiles'))return;
+ if(d.idx!==undefined){const j=+d.idx; selected=selected.includes(j)?selected.filter(i=>i!==j):[...selected,j].slice(-2)}
+ if(d.expand)expanded=true;
+ if(d.clear)selected=[];
+ if(d.scale!==undefined)independent=!!+d.scale;
+ $('tiles').innerHTML=tiles();
+ const focus=d.idx!==undefined?'[data-idx="'+d.idx+'"]':d.scale!==undefined?'[data-scale="'+d.scale+'"]':'.mini';
+ $('tiles').querySelector(focus)?.focus({preventScroll:true});pop(null);
+ if(selected.length&&d.idx!==undefined)$('comparison')?.scrollIntoView({block:'nearest'});
+});
 document.addEventListener('pointermove',ev=>{if(ev.pointerType==='mouse')pop(ev.target.closest('[data-tip]'),ev.clientX,ev.clientY)});
-window.addEventListener('scroll',()=>pop(null),{passive:true});
-document.addEventListener('focusin',ev=>{let el=ev.target.closest('[data-tip]');if(!el)return;let r=el.getBoundingClientRect();pop(el,r.x,r.y)});
+document.addEventListener('pointerdown',ev=>{if(ev.pointerType!=='mouse')pop(ev.target.closest('[data-tip]'),ev.clientX,ev.clientY)});
+document.addEventListener('focusin',ev=>pop(ev.target.closest('[data-tip]')));
 document.addEventListener('focusout',()=>pop(null));
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')pop(null)});
-document.addEventListener('click',ev=>{
- const el=ev.target.closest('button');if(!el)return;pop(null);let z=el.dataset;
- if(z.mode!==undefined){mode=+z.mode;render()}
- if(z.month){$('period').value=+z.month===month?'0':z.month;change()}
- if(z.select!==undefined||z.clear){
-  if(z.clear)compare=[];
-  else{let idx=+z.select;if(compare.includes(idx))compare=compare.filter(x=>x!==idx);else compare=[...compare.slice(-3),idx]}
-  document.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-pressed',String(compare.includes(+t.dataset.select))));drawCompare();
-  if(compare.length===1)$('comparison').scrollIntoView({block:'nearest'});
- }
- if(z.expand){expanded=!expanded;compare=[];render()}
-});
-window.matchMedia('(max-width:619px)').addEventListener('change',()=>{if(!print)render()});
-render();
-</script></body></html>
+addEventListener('scroll',()=>pop(null),true);
+function redraw(){
+ const current=$('omit')?.value;
+ render();
+ if(current&&$('omit')){$('omit').value=current;$('omit').dispatchEvent(new Event('change',{bubbles:true}))}
+}
+let timer,lastWidth=innerWidth;
+addEventListener('resize',()=>{if(!print&&lastWidth!==innerWidth){lastWidth=innerWidth;clearTimeout(timer);timer=setTimeout(redraw,120)}});
+addEventListener('beforeprint',()=>{print=true;redraw()});
+addEventListener('afterprint',()=>{print=false;redraw()});
+change();
+</script>
+</body>
+</html>
